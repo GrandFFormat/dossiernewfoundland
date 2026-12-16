@@ -230,12 +230,12 @@ const PAGES = [
     fil: 'Représentez votre ville', cle: 'fil.rtv', frequence: 'monthly', priorite: '0.6',
   },
   {
-    // Les lois sanctionnées depuis janvier 2026, mois par mois (14 déc. 2026, repris de DossierQuébec) :
+    // Les lois sanctionnées depuis mars 2026, mois par mois (14 déc. 2026, repris de DossierQuébec) :
     // scripts/build-nouvelles-lois.js et data/nouvelles-lois.json. Onglet « Loi + ».
     fichier: 'nouvelles-lois.html', vue: 'nouvelles-lois', onglet: 'nouvelles-lois', url: '/nouvelles-lois',
     donnees: [],
     title: "Nouvelles lois de T.-N.-L., mois par mois — DossierNewfoundland",
-    desc: "Chaque loi de Terre-Neuve-et-Labrador sanctionnée depuis janvier 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
+    desc: "Chaque loi de Terre-Neuve-et-Labrador sanctionnée depuis mars 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
     fil: "Nouvelles lois", cle: 'fil.nouvelleslois', frequence: 'weekly', priorite: '0.8',
   },
   {
@@ -797,7 +797,7 @@ const EN = {
   "/projets-de-loi": ["Newfoundland and Labrador bills — DossierNewfoundland", "Bills before Newfoundland and Labrador’s House of Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.nl.ca."],
   "/votes": ["Recorded divisions in N.L. — DossierNewfoundland", "Recorded divisions of Newfoundland and Labrador’s House of Assembly: who voted for or against, MHA by MHA, without interpretation or verdict."],
   "/represente-ta-ville": ["Represent your city — DossierNewfoundland", "Put your city council’s decisions in plain language on DossierNewfoundland: how it works, what it costs, and the price for every Newfoundland and Labrador city."],
-  "/nouvelles-lois": ["New laws in N.L., month by month — DossierNewfoundland", "Every Newfoundland and Labrador law given Royal Assent since January 2026, month by month: what it changes, what is already in force and what is still to come."],
+  "/nouvelles-lois": ["New laws in N.L., month by month — DossierNewfoundland", "Every Newfoundland and Labrador law given Royal Assent since March 2026, month by month: what it changes, what is already in force and what is still to come."],
   "/lexique": ["House of Assembly glossary — DossierNewfoundland", "First reading, royal assent, recorded division: the vocabulary of Newfoundland and Labrador’s House of Assembly explained simply, with sources."],
   "/benevoles": ["Volunteers: bill summaries — DossierNewfoundland", "Help replace AI summaries of Newfoundland and Labrador bills with summaries written and reviewed by people, on r/DossierCanada."],
   "/regles": ["DossierNewfoundland’s sourcing rules — DossierNewfoundland", "DossierNewfoundland’s nine sourcing rules: never invented data, primary sources only, no media, word-for-word quotes, no verdict."],
