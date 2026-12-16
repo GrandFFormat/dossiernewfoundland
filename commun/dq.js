@@ -262,7 +262,7 @@ const translations = {
     'chexp.p2.dissous':"<b>An account (email) is required</b> — one request per person, no anonymous requests. The Assembly is dissolved: these bills died on the order paper. Requests are still recorded and counted — when it returns on 17 November, they will show what people wanted explained.",
     'lire.h':"How to read a vote",
     'lire.1.h':"Recorded division",
-    'lire.1.p':"Each MHA stands and their choice is recorded in the Votes and Proceedings of the House of Assembly. It's the only kind of vote that can be attributed to a person.",
+    'lire.1.p':"Each MHA stands and their choice is recorded in the Hansard of the House of Assembly. It's the only kind of vote that can be attributed to a person.",
     'lire.2.h':"Passed ≠ law",
     'lire.2.p':"A winning vote moves the bill one stage forward. It only becomes law after assent by the Lieutenant-Governor.",
     'lire.3.h':"Party line",
@@ -293,7 +293,7 @@ const translations = {
     // Bills
     'proj.sub':"43rd Legislature — real status as of June 12, 2026 (adjournment)",
     // Votes
-    'votes.sub':"The current legislature — counts and names read in the official Votes and Proceedings",
+    'votes.sub':"The current General Assembly — counts and names read in the official Hansard",
     'votes.info.b':"On the \u201cwho voted what\u201d detail",
     'votes.info.text':"— the House of Assembly keeps no register of votes: each MHA's name is only written in its daily Votes and Proceedings, during a recorded division. The by-member breakdown above comes from those Journals, not an estimate. A vote where even one name can't be matched to the list of MHAs is not published. The party shown is each MHA's current party.",
     // Find your MNA
@@ -321,9 +321,9 @@ const translations = {
     'lex.6.t':"Committee", 'lex.6.d':"A smaller group of MHAs who study a subject or a bill in depth, may hear from experts and citizens, then report back to the full Assembly.",
     'lex.14.t':"Brief (to a committee)", 'lex.14.d':"A document that an organization, a business or a citizen submits to an Assembly committee to say what they think of a bill or a subject under study: what they support, what should change, what worries them. Some are invited to present it in person to the MHAs.",
     'lex.15.t':"Brief or lobbying?", 'lex.15.d':"Both try to influence a decision, but not in the same way. A <b>brief</b> is a public position, within a committee's official process: you know who is speaking and on what subject. <b>Lobbying</b> happens in private: meetings, calls or emails with a minister, a minister's office or public servants. The law only requires that it be entered in the province's lobbyists' registry, which says who is lobbying, for whom and on what subject, never what was said.",
-    'lex.7.t':"Recorded vote", 'lex.7.d':"A vote where each MHA's name and choice (for or against) are written in the Assembly's Votes and Proceedings — as opposed to a voice vote, where only the result is noted. In Newfoundland and Labrador, many bills pass by voice vote, with no recorded division.",
-    'lex.8.t':"Votes and Proceedings", 'lex.8.d':"The official, summarized record of each sitting: decisions, votes, documents tabled. It is there, and only there, that names are written down during a recorded division.",
-    'lex.9.t':"Hansard", 'lex.9.d':"The complete, word-for-word transcript of everything said in the House — unlike the Votes and Proceedings, which only summarize the decisions.",
+    'lex.7.t':"Recorded vote", 'lex.7.d':"A vote where each MHA's name and choice (for or against) are written down — as opposed to a voice vote, where only the result is noted. In Newfoundland and Labrador, those names appear only in the Hansard, in prose, not in the Votes and Proceedings. In Newfoundland and Labrador, many bills pass by voice vote, with no recorded division.",
+    'lex.8.t':"Votes and Proceedings", 'lex.8.d':"The official, summarized record of each sitting: decisions, votes, documents tabled. In Newfoundland and Labrador they do NOT give the names: for who voted which way, you need the Hansard.",
+    'lex.9.t':"Hansard", 'lex.9.d':"The complete, word-for-word transcript of everything said in the House — unlike the Votes and Proceedings, which only summarize the decisions. In Newfoundland and Labrador it is also the only place a recorded division gives the names.",
     'lex.10.t':"House leader", 'lex.10.d':"The MHA responsible for organizing their group's proceedings at the Assembly — a bit like the conductor of the calendar and debates for their party.",
     'lex.11.t':"Whip", 'lex.11.d':"The MHA in charge of making sure members of their parliamentary group are present for votes and follow the party line.",
     'lex.12.t':"Associate Minister / Minister Responsible for", 'lex.12.d':"A minister who isn't the main head of a department, but who officially holds responsibility for a specific file within or alongside it.",

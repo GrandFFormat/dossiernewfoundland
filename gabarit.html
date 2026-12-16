@@ -442,7 +442,7 @@ function goToFederal(evt){
         <li data-i18n="lp.officiel">Ce n'est pas une mesure officielle : l'Assemblée ne publie pas d'assiduité et un vote manqué n'en dit pas la raison.</li>
       </ul>
       <p class="lp-asterisque" data-i18n="lp.aster">* La présidence de l'Assemblée n'est pas la même chose que le ou la première ministre : elle dirige les débats et reste neutre, alors que le ou la première ministre dirige le gouvernement et vote comme les autres élus. <a href="/lexique#role-presidence">Voir la présidence de l'Assemblée dans le Lexique →</a></p>
-      <p class="lp-asterisque lp-asterisque-suite" data-i18n="lp.aster2">** Le site relit les votes nominatifs consignés dans les procès-verbaux de l'Assemblée et recalcule le taux de chacun, puis la médiane, les couleurs et les nombres ci-dessus. Un vote apparaît ici une fois son procès-verbal publié.</p>
+      <p class="lp-asterisque lp-asterisque-suite" data-i18n="lp.aster2">** Le site relit les votes nominatifs consignés dans le Hansard de l'Assemblée et recalcule le taux de chacun, puis la médiane, les couleurs et les nombres ci-dessus. Un vote apparaît ici une fois le Hansard de la séance publié.</p>
     </div>
 
     <div class="role-group-title" id="combinedTitle" style="display:none;"></div>
@@ -540,7 +540,7 @@ function goToFederal(evt){
     <div class="section-head">
       <div>
         <h2 data-i18n="h.votes" class="visually-hidden-title">Registre des votes</h2>
-        <div class="sub" data-i18n="votes.sub">La législature en cours — décomptes et noms lus dans les procès-verbaux officiels</div>
+        <div class="sub" data-i18n="votes.sub">La législature en cours — décomptes et noms lus dans le Hansard officiel</div>
       </div>
       <div class="toolbar">
         <input type="text" id="searchVotes" data-i18n-placeholder="ph.searchVotes" placeholder="Mot-clé : sujet, numéro de projet de loi…">
@@ -552,7 +552,7 @@ function goToFederal(evt){
     <div id="votesList"></div>
     <!--PRERENDU:votesList-->
     <div class="info-box">
-      <b data-i18n="votes.info.b">Sur le détail « qui a voté quoi »</b> <span data-i18n="votes.info.text">— la Chambre d'assemblée ne tient pas de registre des votes : le nom de chaque député·e n'est consigné que dans ses procès-verbaux quotidiens, lors d'un vote par appel nominal. Le détail nominatif ci-dessus vient de ces Journaux, pas d'une estimation. Un vote dont un seul nom ne se rattache pas à la liste des député·e·s n'est pas publié. Le parti affiché est le parti actuel de chaque député·e.</span>
+      <b data-i18n="votes.info.b">Sur le détail « qui a voté quoi »</b> <span data-i18n="votes.info.text">— la Chambre d'assemblée ne tient pas de registre des votes : le nom de chaque député·e n'est consigné que dans le Hansard, le compte rendu mot pour mot des débats, lors d'un vote par appel nominal. Le détail nominatif ci-dessus vient de ce Hansard, pas d'une estimation. Un vote dont un seul nom ne se rattache pas à la liste des député·e·s n'est pas publié. Le parti affiché est le parti actuel de chaque député·e.</span>
     </div>
 
     <!-- « Comment lire un vote » : bande bleue pédagogique (maquette) -->
@@ -561,7 +561,7 @@ function goToFederal(evt){
       <div class="lire-grid">
         <div class="lire-box">
           <h3 data-i18n="lire.1.h">Vote nominal</h3>
-          <p data-i18n="lire.1.p">Chaque député·e se lève et son choix est consigné aux procès-verbaux de l'Assemblée. C'est le seul type de vote qu'on peut attribuer à une personne.</p>
+          <p data-i18n="lire.1.p">Chaque député·e se lève et son choix est consigné au Hansard de l'Assemblée. C'est le seul type de vote qu'on peut attribuer à une personne.</p>
         </div>
         <div class="lire-box">
           <h3 data-i18n="lire.2.h">Adopté ≠ loi</h3>
@@ -838,12 +838,12 @@ function goToFederal(evt){
       <div class="lexique-item">
         <dt data-i18n="lex.7.t">Vote par appel nominal</dt>
         <span class="lex-badge cat-votes" data-i18n="lexcat.votes">Votes</span>
-        <dd data-i18n="lex.7.d">Un vote où le nom de chaque député·e et son choix (pour ou contre) sont consignés dans les procès-verbaux de l'Assemblée — par opposition à un vote de vive voix, où seul le résultat est noté. À Terre-Neuve-et-Labrador, bien des projets de loi passent de vive voix, sans vote nominatif.</dd>
+        <dd data-i18n="lex.7.d">Un vote où le nom de chaque député·e et son choix (pour ou contre) sont consignés — par opposition à un vote de vive voix, où seul le résultat est noté. À Terre-Neuve-et-Labrador, ces noms ne figurent que dans le Hansard, en prose, et non dans les procès-verbaux. À Terre-Neuve-et-Labrador, bien des projets de loi passent de vive voix, sans vote nominatif.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.8.t">Procès-verbaux (Votes and Proceedings)</dt>
         <span class="lex-badge cat-votes" data-i18n="lexcat.votes">Votes</span>
-        <dd data-i18n="lex.8.d">Le compte rendu officiel, mais résumé, de chaque séance : décisions, votes, dépôts de documents. C'est là et seulement là, que sont consignés les noms lors d'un vote par appel nominal.</dd>
+        <dd data-i18n="lex.8.d">Le compte rendu officiel, mais résumé, de chaque séance : décisions, votes, dépôts de documents. À Terre-Neuve-et-Labrador, ils ne donnent PAS les noms : pour savoir qui a voté quoi, il faut le Hansard.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.9.t">Hansard</dt>
@@ -868,7 +868,7 @@ function goToFederal(evt){
       <div class="lexique-item">
         <dt data-i18n="lex.13.t">Présence (%)</dt>
         <span class="lex-badge cat-outils" data-i18n="lexcat.outils">Outils citoyens</span>
-        <dd data-i18n="lex.13.d">Le chiffre affiché sous chaque député·e : sur les votes par appel nominal consignés dans les procès-verbaux de la législature, la part de ceux où cette personne apparaît comme pour ou contre — donc était présente pour voter, peu importe le sens de son vote. Le compte débute au premier vote de la législature, ou au premier vote de la personne si elle a été élue en cours de route (élection partielle). L'Assemblée ne publie pas d'assiduité officielle ; c'est un indicateur de présence, pas une mesure officielle. Un vote de vive voix ne laisse aucun nom : il n'entre pas dans le calcul.</dd>
+        <dd data-i18n="lex.13.d">Le chiffre affiché sous chaque député·e : sur les votes par appel nominal consignés dans le Hansard de la législature, la part de ceux où cette personne apparaît comme pour ou contre — donc était présente pour voter, peu importe le sens de son vote. Le compte débute au premier vote de la législature, ou au premier vote de la personne si elle a été élue en cours de route (élection partielle). L'Assemblée ne publie pas d'assiduité officielle ; c'est un indicateur de présence, pas une mesure officielle. Un vote de vive voix ne laisse aucun nom : il n'entre pas dans le calcul.</dd>
       </div>
     </dl>
     </div>
@@ -923,7 +923,7 @@ function goToFederal(evt){
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">2</span><span data-i18n="regles.2.h">Sources primaires seulement</span></h2>
-        <p data-i18n="regles.2.p">On cite l'institution elle-même, jamais quelqu'un qui en parle : la <b>Chambre d'assemblée de Terre-Neuve-et-Labrador</b> (assembly.nl.ca) pour les projets de loi, leurs étapes, les votes nominatifs consignés dans ses procès-verbaux, les député·e·s et le Conseil exécutif.</p>
+        <p data-i18n="regles.2.p">On cite l'institution elle-même, jamais quelqu'un qui en parle : la <b>Chambre d'assemblée de Terre-Neuve-et-Labrador</b> (assembly.nl.ca) pour les projets de loi, leurs étapes, les votes nominatifs consignés dans son Hansard, les député·e·s et le Conseil exécutif.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">3</span><span data-i18n="regles.3.h">Aucun média</span></h2>
