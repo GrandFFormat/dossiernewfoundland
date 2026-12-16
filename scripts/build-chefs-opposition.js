@@ -12,7 +12,7 @@ import { slugProjet } from './build-bill-pages.js';
 import { PAGES_EN } from './pages-en.js';
 import { slugMinistre, esc, norm, lire, dateFr, dateEn, ICONES_RESEAUX, nomReseau, citeSource, deux, PARTIS, classeurPresence, LEG, LEG_EN } from './build-minister-pages.js';
 
-const SITE = 'https://dossierterreneuve.ca';
+const SITE = 'https://dossiernewfoundland.ca';
 const DOSSIER = 'deputes';
 const NOMS_PARTIS = { NPD: 'Nouveau Parti démocratique', PTP: 'Parti tory progressiste' };
 
@@ -80,8 +80,8 @@ export function construirePagesChefs() {
     bioEn.push(`MLA for ${riding} (${partiEn})${mandats ? `, ${mandats === 1 ? 'first term' : `term no. ${mandats}`}` : ''}.`);
 
     const ligne = (lbl, val) => `<div class="m-row"><span class="m-label">${lbl}</span><span class="m-val">${val}</span></div>`;
-    const long = `${c.name}, ${c.bandeau[0].charAt(0).toLowerCase() + c.bandeau[0].slice(1)} — DossierTerre-Neuve`;
-    const titre = long.length <= 65 ? long : `${c.name}, ${c.party} — DossierTerre-Neuve`;
+    const long = `${c.name}, ${c.bandeau[0].charAt(0).toLowerCase() + c.bandeau[0].slice(1)} — DossierNewfoundland`;
+    const titre = long.length <= 65 ? long : `${c.name}, ${c.party} — DossierNewfoundland`;
     // N.-B. : pas de promesses (section retirée, Martin, 7 nov. 2026).
     let desc = `${c.name} (${c.party}, ${riding}) : ${c.roles[0].charAt(0).toLowerCase() + c.roles[0].slice(1)}. Projets de loi, présence aux votes et biographie.`;
     if (desc.length > 165) desc = `${c.name} (${c.party}, ${riding}). Projets de loi parrainés, présence aux votes et biographie.`;
@@ -93,7 +93,7 @@ export function construirePagesChefs() {
       ? `<figure class="min-photo"><img src="${base}.webp" srcset="${base}.webp 1x, ${base}@2x.webp 2x" width="200" height="200" alt="${esc(c.name)}"><figcaption>${deux('Photo :', 'Photo:')} <a href="https://www.assembly.ab.ca/" rel="noopener">${deux('Assemblée législative de l’Alberta', 'Legislative Assembly of Alberta')}</a></figcaption></figure>` : '';
     const reseaux = c.reseaux ?? [];
 
-    const fiche = `<section class="view active" id="view-ministre" data-titre-en="${esc(`${c.name}, ${c.bandeau[1]} — DossierTerre-Neuve`.length <= 65 ? `${c.name}, ${c.bandeau[1]} — DossierTerre-Neuve` : `${c.name}, ${c.party} — DossierTerre-Neuve`)}">
+    const fiche = `<section class="view active" id="view-ministre" data-titre-en="${esc(`${c.name}, ${c.bandeau[1]} — DossierNewfoundland`.length <= 65 ? `${c.name}, ${c.bandeau[1]} — DossierNewfoundland` : `${c.name}, ${c.party} — DossierNewfoundland`)}">
     <nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="/" data-i18n="fil.accueil">Accueil</a><span class="sep" aria-hidden="true">›</span><a href="/ministres" data-i18n="fil.ministres">Ministres et député·e·s</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">${esc(c.name)}</span></nav>
     <div class="view-hero min-hero">
       <div class="min-colphoto">${photo}${reseaux.length ? `<p class="min-reseaux">${reseaux.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${nomReseau(u)}" aria-label="${nomReseau(u)}">${ICONES_RESEAUX[nomReseau(u)] || nomReseau(u)}</a>`).join('')}</p>` : ''}</div>
@@ -169,12 +169,12 @@ export function construirePagesChefs() {
     adresses.push(url);
     // N.-B. (8 nov. 2026) : la page anglaise (scripts/build-en.js). Le texte anglais est déjà dans la fiche.
     const urlEn = `${SITE}/en/${DOSSIER}/${slug}`;
-    const longEn = `${c.name}, ${c.bandeau[1]} — DossierTerre-Neuve`;
+    const longEn = `${c.name}, ${c.bandeau[1]} — DossierNewfoundland`;
     let descEn = `${c.name} (${c.party === 'NPD' ? 'NDP' : c.party}, ${riding}): ${c.rolesEn[0]}. Bills sponsored, vote attendance and biography.`;
     if (descEn.length > 165) descEn = `${c.name} (${c.party === 'NPD' ? 'NDP' : c.party}, ${riding}). Bills sponsored, vote attendance and biography.`;
     if (descEn.length < 120) descEn += ' Legislative Assembly of Alberta.';
     PAGES_EN.set(`${DOSSIER}/${slug}.html`, {
-      title: longEn.length <= 65 ? longEn : `${c.name}, ${c.party === 'NPD' ? 'NDP' : c.party} — DossierTerre-Neuve`,
+      title: longEn.length <= 65 ? longEn : `${c.name}, ${c.party === 'NPD' ? 'NDP' : c.party} — DossierNewfoundland`,
       desc: descEn,
       ld: JSON.stringify({ '@context': 'https://schema.org', '@graph': [
         { '@type': 'BreadcrumbList', itemListElement: [

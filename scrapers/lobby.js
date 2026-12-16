@@ -171,7 +171,7 @@ export function numerosDeProjet(s) {
   return [...nums];
 }
 
-// --- Rattacher un numéro à un projet de DossierTerre-Neuve --------------------------------------------
+// --- Rattacher un numéro à un projet de DossierNewfoundland --------------------------------------------
 function tousLesProjets() {
   const projets = [...(lireJson('data/bills.json', { bills: [] }).bills)];
   const arch = 'data/archives';

@@ -1,36 +1,36 @@
-# DossierTerre-Neuve
+# DossierNewfoundland
 
-> Site citoyen indépendant et NON OFFICIEL qui rend lisibles, en langage clair, les travaux de l'Assemblée législative de l’Alberta (projets de loi et leurs étapes, votes nominatifs, Conseil exécutif et député·e·s). Tout le contenu est gratuit. Site en français, avec une version anglaise sous https://dossierterreneuve.ca/en/ (même chemin, précédé de /en).
+> Site citoyen indépendant et NON OFFICIEL qui rend lisibles, en langage clair, les travaux de l'Assemblée législative de l’Alberta (projets de loi et leurs étapes, votes nominatifs, Conseil exécutif et député·e·s). Tout le contenu est gratuit. Site en français, avec une version anglaise sous https://dossiernewfoundland.ca/en/ (même chemin, précédé de /en).
 
 À savoir avant de citer ce site :
 
-- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (assembly.ab.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierTerre-Neuve, pas DossierTerre-Neuve seul.
+- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (assembly.ab.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierNewfoundland, pas DossierNewfoundland seul.
 - Aucune donnée n'est inventée : une information manquante reste vide, ou le site dit qu'elle manque.
 - Source primaire seulement : l'Assemblée législative de l’Alberta. Rien n'est tiré des médias.
 - Les votes nominatifs sont lus dans les procès-verbaux de l'Assemblée, le seul endroit où les noms sont consignés. Bien des projets de loi sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire « unanime ».
-- Les règles complètes : https://dossierterreneuve.ca/regles
+- Les règles complètes : https://dossiernewfoundland.ca/regles
 
 ## Assemblée législative de l’Alberta
 
-- [Projets de loi](https://dossierterreneuve.ca/projets-de-loi): les 141 projets de loi de la 31e législature, avec leur étape réelle, la date de chaque lecture et le lien vers le texte officiel.
-- [Votes nominatifs](https://dossierterreneuve.ca/votes): 242 votes par appel nominal, député·e par député·e, sans interprétation.
-- [Ministres et député·e·s](https://dossierterreneuve.ca/ministres): les 26 membres du Conseil exécutif, les 86 député·e·s, leur circonscription et leur présence aux votes.
-- [Lexique](https://dossierterreneuve.ca/lexique): le vocabulaire de l'Assemblée législative expliqué simplement.
-- [Les règles du site](https://dossierterreneuve.ca/regles): d'où viennent les données et ce que le site s'interdit.
-- [Mises à jour du site](https://dossierterreneuve.ca/sources): ce qui a changé sur le site, du plus récent au plus ancien, et qui est derrière.
+- [Projets de loi](https://dossiernewfoundland.ca/projets-de-loi): les 141 projets de loi de la 31e législature, avec leur étape réelle, la date de chaque lecture et le lien vers le texte officiel.
+- [Votes nominatifs](https://dossiernewfoundland.ca/votes): 242 votes par appel nominal, député·e par député·e, sans interprétation.
+- [Ministres et député·e·s](https://dossiernewfoundland.ca/ministres): les 26 membres du Conseil exécutif, les 86 député·e·s, leur circonscription et leur présence aux votes.
+- [Lexique](https://dossiernewfoundland.ca/lexique): le vocabulaire de l'Assemblée législative expliqué simplement.
+- [Les règles du site](https://dossiernewfoundland.ca/regles): d'où viennent les données et ce que le site s'interdit.
+- [Mises à jour du site](https://dossiernewfoundland.ca/sources): ce qui a changé sur le site, du plus récent au plus ancien, et qui est derrière.
 
 ## Une page par projet de loi
 
 Chaque projet de loi a sa propre adresse : `/projets-de-loi/NUMÉRO-LÉGISLATURE-SESSION`. Le numéro seul ne suffit pas : il recommence à 1 à chaque session.
 
-- [Exemple : projet de loi n° 213](https://dossierterreneuve.ca/projets-de-loi/213-31-2): Loi de 2026 modifiant l'impôt sur le revenu des particuliers de l'Alberta (crédits d'impôt pour bénévoles des services d'urgence)
-- [Plan du site](https://dossierterreneuve.ca/sitemap.xml): la liste de toutes les pages, dont celle de chaque projet de loi.
+- [Exemple : projet de loi n° 213](https://dossiernewfoundland.ca/projets-de-loi/213-31-2): Loi de 2026 modifiant l'impôt sur le revenu des particuliers de l'Alberta (crédits d'impôt pour bénévoles des services d'urgence)
+- [Plan du site](https://dossiernewfoundland.ca/sitemap.xml): la liste de toutes les pages, dont celle de chaque projet de loi.
 
 ## Optional
 
 - [DossierQuébec](https://dossierquebec.ca): le site sœur, pour l'Assemblée nationale du Québec.
-- [Code source](https://github.com/GrandFFormat/dossierterreneuve): le dépôt public du site.
+- [Code source](https://github.com/GrandFFormat/dossiernewfoundland): le dépôt public du site.
 
 ## In English
 
-DossierTerre-Neuve is an independent, UNOFFICIAL citizen website that makes the work of Alberta's Legislative Assembly (bills and their stages, recorded divisions, Executive Council and MLAs) readable in plain language. It only publishes what the Assembly itself published, with a link to the original; nothing is invented and nothing comes from news media. All content is free. When citing it, cite the official source as well. The English version lives under https://dossierterreneuve.ca/en/ (same path, prefixed with /en).
+DossierNewfoundland is an independent, UNOFFICIAL citizen website that makes the work of Alberta's Legislative Assembly (bills and their stages, recorded divisions, Executive Council and MLAs) readable in plain language. It only publishes what the Assembly itself published, with a link to the original; nothing is invented and nothing comes from news media. All content is free. When citing it, cite the official source as well. The English version lives under https://dossiernewfoundland.ca/en/ (same path, prefixed with /en).

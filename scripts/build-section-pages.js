@@ -20,7 +20,7 @@ import { nouvellesLois } from './build-nouvelles-lois.js';
 import { slugMinistre } from './build-minister-pages.js';
 import { PAGES_EN } from './pages-en.js';
 
-const BASE = 'https://dossierterreneuve.ca';
+const BASE = 'https://dossiernewfoundland.ca';
 const SRC = 'gabarit.html';
 const CSS_PATH = 'commun/dq.css';
 const JS_PATH = 'commun/dq.js';
@@ -183,7 +183,7 @@ function extraireDonnees() {
 // affiche les trois compteurs partout. Elle les comptait dans les jeux complets, que la plupart
 // des pages ne chargent plus — elle affichait « 0 vote nominatif » depuis le découpage.
 //
-// RÉFÉRENCEMENT (21 sept. 2026). `title` suit la formule « Sujet — DossierTerre-Neuve », 65 caractères
+// RÉFÉRENCEMENT (21 sept. 2026). `title` suit la formule « Sujet — DossierNewfoundland », 65 caractères
 // au plus ; `desc` fait entre 120 et 165 caractères. Le <h1> de chaque page s'ouvre sur le même
 // sujet (span .hero-sujet dans gabarit.html). `fil` est le nom de la page dans le fil d'Ariane
 // (visible et JSON-LD) ; `cle` sa traduction. `frequence` et `priorite` vont au sitemap. Les
@@ -193,21 +193,21 @@ const PAGES = [
   {
     fichier: 'index.html', vue: 'apercu', onglet: 'apercu', url: '/',
     donnees: ['newsItems', 'petitions', 'apercuBills', 'deputesRaw', 'stats'],
-    title: "L'Assemblée de l’Alberta en clair — DossierTerre-Neuve",
+    title: "L'Assemblée de l’Alberta en clair — DossierNewfoundland",
     desc: "Suivez l'Assemblée législative de l’Alberta en langage clair : projets de loi et leurs étapes, votes nominatifs de chaque député·e, Conseil exécutif.",
     frequence: 'daily', priorite: '1.0',
   },
   {
     fichier: 'ministres.html', vue: 'ministres', onglet: 'ministres', url: '/ministres',
     donnees: ['ministers', 'deputesRaw', 'deputeEmails', 'presences', 'historiqueLeg', 'billsParrains'],
-    title: 'Le Conseil exécutif de l’Alberta — DossierTerre-Neuve',
+    title: 'Le Conseil exécutif de l’Alberta — DossierNewfoundland',
     desc: "Qui siège au Conseil exécutif de l’Alberta : chaque ministre et ses portefeuilles, puis les 87 député·e·s de l'Assemblée législative, parti par parti.",
     fil: 'Ministres et député·e·s', cle: 'fil.ministres', frequence: 'weekly', priorite: '0.8',
   },
   {
     fichier: 'projets-de-loi.html', vue: 'projets', onglet: 'projets', url: '/projets-de-loi',
     donnees: ['bills', 'deputesRaw'],
-    title: 'Projets de loi de l’Alberta — DossierTerre-Neuve',
+    title: 'Projets de loi de l’Alberta — DossierNewfoundland',
     desc: "Les projets de loi de l'Assemblée législative de l’Alberta, avec leur étape réelle et la date de chaque lecture, et le lien vers le texte officiel.",
     fil: 'Projets de loi', cle: 'fil.projets', frequence: 'daily', priorite: '0.9',
   },
@@ -216,7 +216,7 @@ const PAGES = [
     // La page reste en ligne et indexée, liée du pied de page et de /projets-de-loi.
     fichier: 'votes.html', vue: 'votes', onglet: null, url: '/votes',
     donnees: ['votes', 'deputesRaw', 'billsTitres'],
-    title: "Votes nominatifs en Alberta — DossierTerre-Neuve",
+    title: "Votes nominatifs en Alberta — DossierNewfoundland",
     desc: "Les votes nominatifs de l'Assemblée législative de l’Alberta, lus dans ses procès-verbaux : qui a voté pour ou contre, député·e par député·e, sans interprétation.",
     fil: 'Votes', cle: 'fil.votes', frequence: 'daily', priorite: '0.9',
   },
@@ -226,8 +226,8 @@ const PAGES = [
     // une liste de villes québécoises.
     fichier: 'represente-ta-ville.html', vue: 'represente', onglet: null, url: '/represente-ta-ville',
     donnees: [],
-    title: 'Représentez votre ville — DossierTerre-Neuve',
-    desc: "Mettez les décisions de votre conseil municipal en langage clair sur DossierTerre-Neuve : comment ça marche, ce que ça coûte, et le prix de chaque ville.",
+    title: 'Représentez votre ville — DossierNewfoundland',
+    desc: "Mettez les décisions de votre conseil municipal en langage clair sur DossierNewfoundland : comment ça marche, ce que ça coûte, et le prix de chaque ville.",
     fil: 'Représentez votre ville', cle: 'fil.rtv', frequence: 'monthly', priorite: '0.6',
   },
   {
@@ -235,7 +235,7 @@ const PAGES = [
     // scripts/build-nouvelles-lois.js et data/nouvelles-lois.json. Onglet « Loi + ».
     fichier: 'nouvelles-lois.html', vue: 'nouvelles-lois', onglet: 'nouvelles-lois', url: '/nouvelles-lois',
     donnees: [],
-    title: "Nouvelles lois de l’Alberta, mois par mois — DossierTerre-Neuve",
+    title: "Nouvelles lois de l’Alberta, mois par mois — DossierNewfoundland",
     desc: "Chaque loi de l’Alberta sanctionnée depuis janvier 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
     fil: "Nouvelles lois", cle: 'fil.nouvelleslois', frequence: 'weekly', priorite: '0.8',
   },
@@ -244,14 +244,14 @@ const PAGES = [
     // votes. La liste se dessine depuis data/archives/index.json ; vide jusqu'à la 62e législature.
     fichier: 'archives.html', vue: 'archives', onglet: 'archives', url: '/archives',
     donnees: [],
-    title: "Archives de l'Assemblée législative — DossierTerre-Neuve",
+    title: "Archives de l'Assemblée législative — DossierNewfoundland",
     desc: "Les législatures terminées de l'Assemblée législative de l’Alberta : leurs projets de loi et leurs votes nominaux, tels qu'ils étaient à la dernière séance.",
     fil: 'Archives', cle: 'fil.archives', frequence: 'monthly', priorite: '0.5',
   },
   {
     fichier: 'lexique.html', vue: 'lexique', onglet: 'lexique', url: '/lexique',
     donnees: [],
-    title: "Lexique de l'Assemblée législative — DossierTerre-Neuve",
+    title: "Lexique de l'Assemblée législative — DossierNewfoundland",
     desc: "Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l'Assemblée législative de l’Alberta expliqué simplement, sources à l'appui.",
     fil: 'Lexique', cle: 'fil.lexique', frequence: 'monthly', priorite: '0.6',
   },
@@ -263,7 +263,7 @@ const PAGES = [
     // séparés ».
     fichier: 'mon-dossier.html', vue: 'mondossier', onglet: 'mondossier', url: '/mon-dossier', prive: true,
     donnees: ['bills'],
-    title: 'Mon dossier — DossierTerre-Neuve',
+    title: 'Mon dossier — DossierNewfoundland',
     desc: "Votre espace à l'Assemblée législative : les projets de loi que vous suivez, les ministres et député·e·s suivis, vos mots-clés et votre alerte du matin.",
     fil: 'Mon dossier', cle: 'fil.mondossier', frequence: 'weekly', priorite: '0.1',
   },
@@ -272,23 +272,23 @@ const PAGES = [
     // hors du sitemap.
     fichier: '404.html', vue: 'introuvable', onglet: null, url: '/404', prive: true,
     donnees: [],
-    title: 'Page introuvable (404) — DossierTerre-Neuve',
-    desc: "Cette page n'existe pas sur DossierTerre-Neuve, ou son adresse a changé. Les projets de loi, les votes et le Conseil exécutif sont à un clic d'ici.",
+    title: 'Page introuvable (404) — DossierNewfoundland',
+    desc: "Cette page n'existe pas sur DossierNewfoundland, ou son adresse a changé. Les projets de loi, les votes et le Conseil exécutif sont à un clic d'ici.",
     fil: 'Page introuvable', cle: 'fil.introuvable', frequence: 'yearly', priorite: '0.1',
   },
   {
     // Les règles de sources du site (5 oct. 2026), lien dans le pied de page.
     fichier: 'regles.html', vue: 'regles', onglet: null, url: '/regles',
     donnees: [],
-    title: 'Les règles de sources du site — DossierTerre-Neuve',
-    desc: "Les neuf règles de DossierTerre-Neuve sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, citations mot pour mot, aucun verdict.",
+    title: 'Les règles de sources du site — DossierNewfoundland',
+    desc: "Les neuf règles de DossierNewfoundland sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, citations mot pour mot, aucun verdict.",
     fil: 'Les règles', cle: 'fil.regles', frequence: 'monthly', priorite: '0.5',
   },
   {
     // N.-B. (Martin, 23 nov. 2026) : la page des bénévoles, ouverte par l'icône V de l'en-tête.
     fichier: 'benevoles.html', vue: 'benevoles', onglet: null, url: '/benevoles',
     donnees: [],
-    title: 'Bénévoles : résumés de projets de loi — DossierTerre-Neuve',
+    title: 'Bénévoles : résumés de projets de loi — DossierNewfoundland',
     desc: "Aidez à remplacer les résumés IA des projets de loi de l’Alberta par des résumés écrits et relus par des personnes, sur r/DossierCanada.",
     fil: 'Bénévoles', cle: 'fil.benevoles', frequence: 'monthly', priorite: '0.4',
   },
@@ -296,8 +296,8 @@ const PAGES = [
   {
     fichier: 'sources.html', vue: 'bd', onglet: null, url: '/sources',
     donnees: ['journal'],
-    title: 'Mises à jour du site — DossierTerre-Neuve',
-    desc: "Ce qui change sur DossierTerre-Neuve, site citoyen indépendant qui rend lisible l'Assemblée législative de l’Alberta, et qui est derrière le projet.",
+    title: 'Mises à jour du site — DossierNewfoundland',
+    desc: "Ce qui change sur DossierNewfoundland, site citoyen indépendant qui rend lisible l'Assemblée législative de l’Alberta, et qui est derrière le projet.",
     fil: 'Mises à jour du site', cle: 'fil.bd', frequence: 'weekly', priorite: '0.4',
   },
 ];
@@ -315,10 +315,10 @@ const ht = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<'
 const ORGANISATION = {
   '@type': 'Organization',
   '@id': `${BASE}/#organisation`,
-  name: 'DossierTerre-Neuve',
+  name: 'DossierNewfoundland',
   url: `${BASE}/`,
   logo: { '@type': 'ImageObject', url: `${BASE}/commun/nl-512.png`, width: 512, height: 512 },
-  sameAs: ['https://github.com/GrandFFormat/dossierterreneuve'],
+  sameAs: ['https://github.com/GrandFFormat/dossiernewfoundland'],
 };
 function jsonLd(page) {
   const donnees = page.url === '/'
@@ -326,7 +326,7 @@ function jsonLd(page) {
       '@context': 'https://schema.org',
       '@graph': [
         {
-          '@type': 'WebSite', '@id': `${BASE}/#site`, name: 'DossierTerre-Neuve', url: `${BASE}/`,
+          '@type': 'WebSite', '@id': `${BASE}/#site`, name: 'DossierNewfoundland', url: `${BASE}/`,
           description: page.desc, inLanguage: 'fr-CA', publisher: { '@id': `${BASE}/#organisation` },
         },
         ORGANISATION,
@@ -679,7 +679,7 @@ for (const { page, html } of produites) {
     const f = page.fichier;
     const titre = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
     must(titre === page.title, `${f} : <title> inattendu`);
-    must(titre.length <= 65 && titre.endsWith(' — DossierTerre-Neuve'), `${f} : le titre doit suivre « Sujet — DossierTerre-Neuve » en 65 caractères au plus (${titre.length})`);
+    must(titre.length <= 65 && titre.endsWith(' — DossierNewfoundland'), `${f} : le titre doit suivre « Sujet — DossierNewfoundland » en 65 caractères au plus (${titre.length})`);
     must(page.desc.length >= 120 && page.desc.length <= 165, `${f} : description de ${page.desc.length} caractères (attendu 120 à 165)`);
     const h1 = html.match(/<h1[\s>][\s\S]*?<\/h1>/g) || [];
     must(h1.length === 1, `${f} : ${h1.length} <h1> (attendu 1)`);
@@ -830,17 +830,17 @@ console.log(`✓ sitemap.xml : ${sitemap.n} adresses (${sitemap.n - sitemap.vill
 // scripts/build-en.js à la fin du build. Titre et description anglais ici ; les listes écrites dans
 // le HTML, dans leur version anglaise (preEn).
 const EN = {
-  "/": ["Alberta’s Legislative Assembly in plain language — DossierTerre-Neuve", "Follow Alberta’s Legislative Assembly in plain language: bills and their stages, how each MLA voted on recorded divisions, and the Executive Council."],
-  "/ministres": ["Alberta’s Executive Council and MLAs — DossierTerre-Neuve", "Who sits on Alberta’s Executive Council: each minister and their portfolios, then the 87 MLAs of the Legislative Assembly, party by party."],
-  "/projets-de-loi": ["Alberta bills — DossierTerre-Neuve", "Bills before Alberta’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.ab.ca."],
-  "/votes": ["Recorded divisions in Alberta — DossierTerre-Neuve", "Recorded divisions of Alberta’s Legislative Assembly, read from its Votes and Proceedings: who voted for or against, MLA by MLA, without interpretation."],
-  "/represente-ta-ville": ["Represent your city — DossierTerre-Neuve", "Put your city council’s decisions in plain language on DossierTerre-Neuve: how it works, what it costs, and the price for every Alberta city."],
-  "/nouvelles-lois": ["New laws in Alberta, month by month — DossierTerre-Neuve", "Every Alberta law given Royal Assent since January 2026, month by month: what it changes, what is already in force and what is still to come."],
-  "/archives": ["Legislative Assembly archives — DossierTerre-Neuve", "Past legislatures of Alberta’s Legislative Assembly: their bills and recorded divisions, as they stood at the last sitting."],
-  "/lexique": ["Legislative Assembly glossary — DossierTerre-Neuve", "First reading, royal assent, recorded division: the vocabulary of Alberta’s Legislative Assembly explained simply, with sources."],
-  "/benevoles": ["Volunteers: bill summaries — DossierTerre-Neuve", "Help replace AI summaries of Alberta bills with summaries written and reviewed by people, on r/DossierCanada."],
-  "/regles": ["DossierTerre-Neuve’s sourcing rules — DossierTerre-Neuve", "DossierTerre-Neuve’s nine sourcing rules: never invented data, primary sources only, no media, word-for-word quotes, no verdict."],
-  "/sources": ["Site updates — DossierTerre-Neuve", "What changes on DossierTerre-Neuve, an independent citizen site that makes Alberta’s Legislative Assembly readable, and who is behind it."],
+  "/": ["Alberta’s Legislative Assembly in plain language — DossierNewfoundland", "Follow Alberta’s Legislative Assembly in plain language: bills and their stages, how each MLA voted on recorded divisions, and the Executive Council."],
+  "/ministres": ["Alberta’s Executive Council and MLAs — DossierNewfoundland", "Who sits on Alberta’s Executive Council: each minister and their portfolios, then the 87 MLAs of the Legislative Assembly, party by party."],
+  "/projets-de-loi": ["Alberta bills — DossierNewfoundland", "Bills before Alberta’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.ab.ca."],
+  "/votes": ["Recorded divisions in Alberta — DossierNewfoundland", "Recorded divisions of Alberta’s Legislative Assembly, read from its Votes and Proceedings: who voted for or against, MLA by MLA, without interpretation."],
+  "/represente-ta-ville": ["Represent your city — DossierNewfoundland", "Put your city council’s decisions in plain language on DossierNewfoundland: how it works, what it costs, and the price for every Alberta city."],
+  "/nouvelles-lois": ["New laws in Alberta, month by month — DossierNewfoundland", "Every Alberta law given Royal Assent since January 2026, month by month: what it changes, what is already in force and what is still to come."],
+  "/archives": ["Legislative Assembly archives — DossierNewfoundland", "Past legislatures of Alberta’s Legislative Assembly: their bills and recorded divisions, as they stood at the last sitting."],
+  "/lexique": ["Legislative Assembly glossary — DossierNewfoundland", "First reading, royal assent, recorded division: the vocabulary of Alberta’s Legislative Assembly explained simply, with sources."],
+  "/benevoles": ["Volunteers: bill summaries — DossierNewfoundland", "Help replace AI summaries of Alberta bills with summaries written and reviewed by people, on r/DossierCanada."],
+  "/regles": ["DossierNewfoundland’s sourcing rules — DossierNewfoundland", "DossierNewfoundland’s nine sourcing rules: never invented data, primary sources only, no media, word-for-word quotes, no verdict."],
+  "/sources": ["Site updates — DossierNewfoundland", "What changes on DossierNewfoundland, an independent citizen site that makes Alberta’s Legislative Assembly readable, and who is behind it."],
 };
 const JEU_DE = { apercuBills: "apercuBills", newsList: "newsItems", ministresGrid: "ministers", deputesList: "deputesRaw", billsList: "bills", votesList: "votes", journal: "journal" };
 for (const { page, html } of produites) {

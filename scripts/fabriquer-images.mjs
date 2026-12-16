@@ -1,9 +1,9 @@
-// Fabrique l'icône et l'image de partage de DossierTerre-Neuve, avec Chromium (Playwright).
+// Fabrique l'icône et l'image de partage de DossierNewfoundland, avec Chromium (Playwright).
 //
 //   commun/nl.svg                        l'icône vectorielle (onglet du navigateur)
 //   commun/nl-48.png, nb-180.png, nb-512.png
 //   favicon.ico                          un .ico qui contient le PNG de 48 px
-//   dossierterreneuve-partage.png        l'image de partage, 1200 × 630 (format exact de Facebook, Reddit, X ;
+//   dossiernewfoundland-partage.png        l'image de partage, 1200 × 630 (format exact de Facebook, Reddit, X ;
 //                                        )
 //
 // Même mise en page que l'image de partage de DossierQuébec. Alberta (3 déc. 2026) : la fleur de lys
@@ -21,7 +21,7 @@ const LYS = `data:image/png;base64,${readFileSync('commun/lys-franco-albertain.p
 
 // L'icône : la fleur de lys blanche sur la tuile bleue, coins carrés comme le monogramme de DQ.
 // (258 × 374 : la lys est plus haute que large ; 34 × 49 dans une tuile de 64.)
-const ICONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DossierTerre-Neuve">
+const ICONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DossierNewfoundland">
   <rect width="64" height="64" fill="${BLEU}"/>
   <image href="${LYS}" x="15" y="7.5" width="34" height="49"/>
 </svg>
@@ -78,8 +78,8 @@ try {
   await page.goto(pathToFileURL('scripts/').href);   // les polices locales se chargent depuis file://
   await page.setContent(COUVERTURE, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: 'dossierterreneuve-partage.png' });
-  console.log('images faites : commun/nl.svg, nb-48/180/512.png, favicon.ico, dossierterreneuve-partage.png');
+  await page.screenshot({ path: 'dossiernewfoundland-partage.png' });
+  console.log('images faites : commun/nl.svg, nb-48/180/512.png, favicon.ico, dossiernewfoundland-partage.png');
 } finally {
   await navigateur.close();
 }

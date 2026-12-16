@@ -18,7 +18,7 @@ const HTML_PATH = 'gabarit.html';   // le MODÈLE, jamais servi : les pages en s
 // avant les réécritures, donc un /feed.xml statique court-circuiterait la
 // fonction api/feed.js qui compte les lectures. api/ n'est pas servi tel quel.
 const FEED_PATH = 'api/feed-data.xml';
-const SITE = 'https://dossierterreneuve.ca';
+const SITE = 'https://dossiernewfoundland.ca';
 const START_MARKER = '/* NEWS_DATA_START';
 const END_MARKER = '/* NEWS_DATA_END */';
 const MAX_ITEMS = 80; // le front paginera par fenêtres de 7 jours
@@ -156,7 +156,7 @@ function rss(items) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>DossierTerre-Neuve — Quoi de neuf</title>
+    <title>DossierNewfoundland — Quoi de neuf</title>
     <link>${SITE}/</link>
     <atom:link href="${SITE}/${FEED_PATH}" rel="self" type="application/rss+xml"/>
     <description>Les motions de l'Assemblée législative de l’Alberta : inscrites au Feuilleton, adoptées, rejetées ou retirées. Site citoyen indépendant, données publiques officielles.</description>

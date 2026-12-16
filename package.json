@@ -1,8 +1,8 @@
 {
-  "name": "dossierterreneuve",
+  "name": "dossiernewfoundland",
   "version": "0.1.0",
   "private": true,
-  "description": "Scrapers et pages de DossierTerre-Neuve, la veille citoyenne de l'Assemblée législative de l'Alberta",
+  "description": "Scrapers et pages de DossierNewfoundland, la veille citoyenne de l'Assemblée législative de l'Alberta",
   "type": "module",
   "scripts": {
     "refresh": "node scripts/refresh.js",
