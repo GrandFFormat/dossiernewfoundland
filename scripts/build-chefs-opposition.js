@@ -14,7 +14,7 @@ import { slugMinistre, esc, norm, lire, dateFr, dateEn, ICONES_RESEAUX, nomResea
 
 const SITE = 'https://dossiernewfoundland.ca';
 const DOSSIER = 'deputes';
-const NOMS_PARTIS = { NPD: 'Nouveau Parti démocratique', PTP: 'Parti tory progressiste' };
+const NOMS_PARTIS = { PC: 'Parti progressiste-conservateur', LIB: 'Parti libéral', NPD: 'Nouveau Parti démocratique', IND: 'Indépendant·e / non inscrit·e' };
 
 // « pharmacien ou pharmacienne » → la forme qui convient ; doublons et « candidat » retirés.
 const metier = (m, femme) => m.replace(/^(\S+) ou (\S+)/, (_, a, b) => (femme ? b : a));

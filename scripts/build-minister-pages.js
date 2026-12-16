@@ -59,7 +59,7 @@ export const citeSource = (p) => {
 export const LEG = Math.max(0, ...(() => { try { return JSON.parse(readFileSync('data/site/bills.json', 'utf8')); } catch { return []; } })().map((b) => Number(b.legislature) || 0));
 export const LEG_EN = LEG + ({ 1: 'st', 2: 'nd', 3: 'rd' }[(LEG % 100 >= 11 && LEG % 100 <= 13) ? 0 : LEG % 10] || 'th');
 export const deux = (fr, en) => `<span class="fr-txt">${fr}</span><span class="en-txt">${en}</span>`;
-export const PARTIS = { UCP: ['Parti conservateur uni', 'United Conservative Party'], NPD: ['Nouveau Parti démocratique', 'New Democratic Party'], PTP: ['Parti tory progressiste', 'Progressive Tory Party'], IND: ['Indépendant·e', 'Independent'] };
+export const PARTIS = { PC: ['Parti progressiste-conservateur', 'Progressive Conservative'], LIB: ['Parti libéral', 'Liberal'], NPD: ['Nouveau Parti démocratique', 'New Democrat'], IND: ['Indépendant·e / non inscrit·e', 'Independent/Non-Affiliated'] };
 
 
 // Pastille de présence (partagée avec scripts/build-chefs-opposition.js).
