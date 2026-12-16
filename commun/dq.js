@@ -128,7 +128,7 @@ async function chargerArchive(){
 const legislatureFinie = () => ASSEMBLY.dissolved || archiveLeg !== null;
 // « 43e législature » / « 43rd legislature ».
 function nomLegislature(l, isEn){
-  return isEn ? `${l}${l % 10 === 1 && l % 100 !== 11 ? 'st' : l % 10 === 2 && l % 100 !== 12 ? 'nd' : l % 10 === 3 && l % 100 !== 13 ? 'rd' : 'th'} legislature` : `${l}<sup>e</sup> législature`;
+  return isEn ? `${l}${l % 10 === 1 && l % 100 !== 11 ? 'st' : l % 10 === 2 && l % 100 !== 12 ? 'nd' : l % 10 === 3 && l % 100 !== 13 ? 'rd' : 'th'} General Assembly` : `${l}<sup>e</sup> législature`;
 }
 // La bande « vous êtes dans les archives », au-dessus de la liste des projets ou des votes. Hors
 // archives, rien : l'onglet Archives mène aux législatures terminées (30 oct. 2026).
@@ -194,7 +194,7 @@ const translations = {
     'btn.follow':"+ Suivre",'btn.following':"✓ Suivi",
     'btn.viewSummary':"+ Voir le résumé",'btn.hideSummary':"− Masquer le résumé",
     'btn.viewFull':"Voir la fiche officielle sur assembly.nl.ca →",
-    'footer.left':"Site non officiel — données publiques de l'Assemblée législative de l’Alberta ·",
+    'footer.left':"Site non officiel — données publiques de la Chambre d'assemblée de Terre-Neuve-et-Labrador ·",
     'footer.right':"Une réalisation de",
     'footer.source':"Code source",
   },
@@ -236,7 +236,7 @@ const translations = {
     'hero.l1':"Who sits,",
     'hero.l2':"who legislates,",
     'hero.l3':"who votes what.",
-    'hero.manifesto':"Alberta's Legislative Assembly, reorganized <b>by person</b> and translated into <b>plain language</b> — <b>no judgment, no verdict</b>. Independent citizen site, real public data.",   // N.-B. : passages surlignés comme en français
+    'hero.manifesto':"Newfoundland and Labrador's House of Assembly, reorganized <b>by person</b> and translated into <b>plain language</b> — <b>no judgment, no verdict</b>. Independent citizen site, real public data.",   // N.-B. : passages surlignés comme en français
     'hero.cta':"Explore →",
     'hero.cta2':"The members",
     'projhero.l1':"Bills,",
@@ -281,7 +281,7 @@ const translations = {
     'btn.follow':"+ Follow",'btn.following':"✓ Following",
     'btn.viewSummary':"+ View summary",'btn.hideSummary':"− Hide summary",
     'btn.viewFull':"See the official page on assembly.nl.ca →",
-    'footer.left':"Unofficial site — public data from Alberta's Legislative Assembly ·",
+    'footer.left':"Unofficial site — public data from Newfoundland and Labrador's House of Assembly ·",
     'footer.right':"A project by",
     'footer.source':"Source code",
 
@@ -301,7 +301,7 @@ const translations = {
     'trouve.sub':"125 ridings — full list, real National Assembly data",
     'trouve.info':"These entries come directly from the official list of sitting MLAs at Alberta's Legislative Assembly. Some seats may change between updates (resignation, by-election) — this list is a snapshot taken at the last update, not an automatically updated feed.",
     // What's new / calendar
-    'cal.status':"● Legislative Assembly of Alberta",
+    'cal.status':"● House of Assembly of Newfoundland and Labrador",
     'cal.title':"Sitting calendar",
     // Dissolution de la 43e législature (2026-08-27) — à retirer le 17 nov. 2026.
     'diss.h':"📅 New bills arrive on November 17",
@@ -366,7 +366,7 @@ const translations = {
     'apercu.composition.sub':"Seats by party",
     'apercu.recent.sub':"Click a bill to see its stage, the votes and its plain-language summary.",
     'maj.h':"Site updates",
-    'sujet.apercu':"Alberta's Legislative Assembly in plain language",
+    'sujet.apercu':"N.L.'s House of Assembly in plain language",
     'sujet.ministres':"Alberta ministers and MLAs",
     'sujet.projets':"Alberta bills",
     'sujet.votes':"Recorded divisions at the Legislative Assembly",
@@ -750,14 +750,14 @@ function poserSessionAffiche(){
   const ordFr = (n) => n === 1 ? '1<sup>re</sup>' : n + '<sup>e</sup>';
   const ordEn = (n) => n + ({1:'st', 2:'nd', 3:'rd'}[(n % 100 >= 11 && n % 100 <= 13) ? 0 : n % 10] || 'th');
   e.innerHTML = currentLang === 'en'
-    ? ordEn(leg) + ' Legislature · ' + ordEn(ses) + ' Session'
+    ? ordEn(leg) + ' General Assembly · ' + ordEn(ses) + ' Session'
     : leg + '<sup>e</sup> législature · ' + ordFr(ses) + ' session';
   e.hidden = false;
   // N.-B. : l'encadré de l'accueil (et la bande défilante, qui le lit) dit la même chose.
   const cal = document.querySelector('.calendar-box .status');
   if(cal && !ASSEMBLY.dissolved){
     cal.innerHTML = (cal.closest('.nb-etat') ? '' : '● ') + (currentLang === 'en'
-      ? ordEn(leg) + ' Legislature · ' + ordEn(ses) + ' Session under way'
+      ? ordEn(leg) + ' General Assembly · ' + ordEn(ses) + ' Session under way'
       : leg + '<sup>e</sup> législature · ' + ordFr(ses) + ' session en cours');
     if(typeof renderTicker === 'function') renderTicker();
   }

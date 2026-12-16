@@ -1078,3 +1078,4 @@ html:not([lang="en"]) #view-apercu .hero-h1::after,
 html[lang="en"] #view-apercu .hero-h1::after,
 .nb-boite.promo-accueil::after,
 html:not([lang="en"]) #view-apercu .stat-band::after{ content:none; }
+

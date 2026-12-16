@@ -192,8 +192,8 @@ const PAGES = [
   {
     fichier: 'index.html', vue: 'apercu', onglet: 'apercu', url: '/',
     donnees: ['newsItems', 'petitions', 'apercuBills', 'deputesRaw', 'stats'],
-    title: "L'Assemblée de l’Alberta en clair — DossierNewfoundland",
-    desc: "Suivez l'Assemblée législative de l’Alberta en langage clair : projets de loi et leurs étapes, votes nominatifs de chaque député·e, Conseil exécutif.",
+    title: "La Chambre d'assemblée de T.-N.-L. en clair — DossierNewfoundland",
+    desc: "Suivez la Chambre d'assemblée de Terre-Neuve-et-Labrador en langage clair : projets de loi et leurs étapes, votes nominatifs, Conseil exécutif.",
     frequence: 'daily', priorite: '1.0',
   },
   {
@@ -792,7 +792,7 @@ console.log(`✓ sitemap.xml : ${sitemap.n} adresses (${sitemap.n - sitemap.vill
 // scripts/build-en.js à la fin du build. Titre et description anglais ici ; les listes écrites dans
 // le HTML, dans leur version anglaise (preEn).
 const EN = {
-  "/": ["Alberta’s Legislative Assembly in plain language — DossierNewfoundland", "Follow Alberta’s Legislative Assembly in plain language: bills and their stages, how each MLA voted on recorded divisions, and the Executive Council."],
+  "/": ["Newfoundland and Labrador’s House of Assembly in plain language — DossierNewfoundland", "Follow Newfoundland and Labrador’s House of Assembly in plain language: bills and their stages, how each MHA voted, and the Executive Council."],
   "/ministres": ["Alberta’s Executive Council and MLAs — DossierNewfoundland", "Who sits on Alberta’s Executive Council: each minister and their portfolios, then the 87 MLAs of the Legislative Assembly, party by party."],
   "/projets-de-loi": ["Alberta bills — DossierNewfoundland", "Bills before Alberta’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.nl.ca."],
   "/votes": ["Recorded divisions in Alberta — DossierNewfoundland", "Recorded divisions of Alberta’s Legislative Assembly, read from its Votes and Proceedings: who voted for or against, MLA by MLA, without interpretation."],
