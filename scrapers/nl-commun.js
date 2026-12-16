@@ -29,8 +29,10 @@ const DELAI_MS = 5_000;
 const HOTES_PERMIS = {
   'www.assembly.nl.ca': true,
   'assembly.nl.ca': true,
-  'www.gov.nl.ca': ['/exec/', '/premier/'],
-  'gov.nl.ca': ['/exec/', '/premier/'],
+  // Sur gov.nl.ca, seuls ces chemins. ⚠ Son robots.txt interdit */cabinet-ministers/honourable-* :
+  // la LISTE du cabinet est permise, les fiches individuelles des ministres ne le sont PAS.
+  'www.gov.nl.ca': ['/exec/', '/premier/', '/cabinet-ministers/'],
+  'gov.nl.ca': ['/exec/', '/premier/', '/cabinet-ministers/'],
 };
 
 function hotePermis(url) {
