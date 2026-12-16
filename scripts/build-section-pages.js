@@ -355,7 +355,7 @@ function jsonLd(page) {
 // Même source que les cartes (les JSON de data/site/) : rien ici n'est rédigé à la main.
 // N.-B. : une seule source, l'Assemblée législative (le nom ASSNAT est gardé pour suivre DQ).
 const ASSNAT = '<a href="https://www.assembly.nl.ca/" rel="noopener">assembly.nl.ca</a>';
-const QUEBEC_CA = '<a href="https://www.assembly.nl.ca/fr/parlementaires/conseil-executif" rel="noopener">assembly.nl.ca</a>';
+const QUEBEC_CA = '<a href="https://www.gov.nl.ca/cabinet-ministers/" rel="noopener">assembly.nl.ca</a>';
 // Le mot sur JavaScript n'a sa place que là où il y a des filtres ou une recherche.
 const SANS_JS = '<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript>';
 // `jeu` : le fichier de data/site/ dont dépend la liste. commun/dq.js ne retire une liste que si

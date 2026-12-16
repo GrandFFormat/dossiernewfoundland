@@ -3411,7 +3411,7 @@ function renderPromises(){
 
 /* ---------------- RENDER ---------------- */
 const mailIconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>';
-const deputesDirectoryUrl = 'https://www.assembly.nl.ca/members/members-of-the-legislative-assembly';   // N.-B. : les courriels sont masqués sur assembly.nl.ca, la fiche reste le chemin
+const deputesDirectoryUrl = 'https://www.assembly.nl.ca/Members/members.aspx';   // N.-B. : les courriels sont masqués sur assembly.nl.ca, la fiche reste le chemin
 
 
 

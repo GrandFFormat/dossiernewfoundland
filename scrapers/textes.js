@@ -86,7 +86,7 @@ async function main() {
     }
     const t = texte(nettoyer(html));
     const p = parrainDe(t);
-    b.sponsor = p.nom;
+    b.sponsorImprime = p.nom;                 // tel qu'imprimé en tête du texte, en capitales
     b.sponsorTitre = p.titre;                 // son titre LE JOUR DU DÉPÔT, pas celui d'aujourd'hui
     b.sponsorInitiales = p.initiales;
     b.sponsorCle = p.nom ? cleNom(p.nom) : null;
@@ -101,7 +101,11 @@ async function main() {
 
   // Jonction des parrains aux député·e·s.
   const deputes = existsSync('data/deputes.json') ? JSON.parse(readFileSync('data/deputes.json', 'utf-8')).deputes : [];
-  const cles = new Set(deputes.map((d) => d.cle));
+  const parCle = new Map(deputes.map((d) => [d.cle, d]));
+  const cles = new Set(parCle.keys());
+  // sponsor porte le nom OFFICIEL de la liste des membres (« Wall, Joedy »), comme partout
+  // ailleurs dans le cadre ; sponsorImprime garde ce que le texte imprime (« JOEDY WALL »).
+  for (const b of data.bills) b.sponsor = b.sponsorCle ? (parCle.get(b.sponsorCle)?.officiel ?? null) : null;
   const parrainsInconnus = [...new Set(data.bills.filter((b) => b.sponsorCle && !cles.has(b.sponsorCle)).map((b) => `${b.sponsor} (${b.sponsorCle})`))];
 
   data.textesLuLe = new Date().toISOString();

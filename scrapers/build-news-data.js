@@ -84,7 +84,7 @@ function main() {
       date,
       text: `Motion ${m.num} (${typeFr}), ${st[0]}${sEn ? ` : « ${sEn} » (en anglais)` : ''}`,
       textEn: `Motion ${m.num} (${typeEn}), ${st[1]}${sEn ? `: ${sEn}` : ''}`,
-      link: m.sourceEn || 'https://www.assembly.nl.ca/assembly-business/assembly-records/votes-and-proceedings',
+      link: m.sourceEn || 'https://www.assembly.nl.ca/HouseBusiness/Hansard/',
       guid: `motion-${m.type}-${m.num}-${m.statut}-${date}`,
       motion: { sourceFr: m.sourceEn || '', sourceEn: m.sourceEn || '', auteur: m.auteurEn || '', texte: m.texteEn || '' },
     });

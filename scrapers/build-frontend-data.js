@@ -80,7 +80,11 @@ function omnibusToHtml(text, en) {
 
 function summaryToHtml(bill) {
   if (bill.omnibus && bill.summary) return omnibusToHtml(bill.summary, false);
-  return bulletsToHtml(bill.summary, '<p><em>Pas encore de résumé en langage clair pour ce projet : le texte officiel, sur assembly.nl.ca, fait foi.</em></p>');   // N.-B.
+  // Deux cas à ne pas confondre : « pas encore résumé » et « l'Assemblée n'a pas publié de texte ».
+  // Renvoyer au texte officiel d'un projet qui n'en a pas serait faux (n° 37 et 44 au 16 déc. 2026).
+  const sansTexte = '<p><em>L’Assemblée n’a pas encore publié le texte de ce projet de loi. Rien à résumer tant que le texte n’est pas publié.</em></p>';
+  const pasResume = '<p><em>Pas encore de résumé en langage clair pour ce projet : le texte officiel, sur assembly.nl.ca, fait foi.</em></p>';
+  return bulletsToHtml(bill.summary, bill.sansTexte ? sansTexte : pasResume);
 }
 
 function main() {
@@ -89,7 +93,9 @@ function main() {
   const bills = data.bills.map((b) => ({
     id: b.id,
     num: b.num,
-    title: b.title,
+    // Pas de titre français officiel à T.-N.-L. : tant que la traduction n’est pas faite, on
+    // affiche le titre anglais plutôt que « null ». titleFrTraduit dit lequel des deux c’est.
+    title: b.title || b.titleEn,
     status: b.status,
     step: b.step,
     note: b.note,
@@ -170,6 +176,13 @@ function main() {
     // Sans vote nominal, on explique comment la loi a été adoptée (Martin, 18 oct. 2026 : « que les
     // gens comprennent »). Le mode exact (unanimité ou majorité) est sur la fiche de l'Assemblée.
     // Un projet non sanctionné sans vote nominal n'a pas de case : il n'y a rien à expliquer.
+    // ⚠ T.-N.-L. : tant qu'AUCUN vote n'a été récolté, « pas de vote nominal » veut dire « pas
+    // encore cherché », pas « il n'en existe pas ». Les appels nominaux de T.-N.-L. ne sont que
+    // dans le Hansard, en prose, et le scraper reste à écrire : la recherche du 19 sept. 2026 en a
+    // relevé sur les PL 5 et 9 de CETTE session. On n'affirme donc rien avant de les avoir lus.
+    if (!votesNominaux.length) return b.status !== 'sanctionne' ? '' : `<details class="bill-votes"><summary>${titre}</summary><p class="bill-votes-note">${en
+      ? '<b>We have not yet collected the recorded divisions of this Assembly.</b> Votes on bills of Newfoundland and Labrador appear only in Hansard, in prose. Until they are read, we say nothing about how this bill was voted on.'
+      : '<b>Nous n’avons pas encore relevé les votes par appel nominal de cette Assemblée.</b> À Terre-Neuve-et-Labrador, ils ne figurent que dans le Hansard, en prose. Tant qu’ils ne sont pas lus, nous n’affirmons rien sur la façon dont ce projet a été voté.'}</p></details>`;
     if (!liste.length) return b.status !== 'sanctionne' ? '' : `<details class="bill-votes"><summary>${titre}</summary><p class="bill-votes-note">${en
       ? '<b>No list of names exists for this law.</b> It was passed by voice: members answer from their seats, and only the outcome is written in the Assembly’s Journal. No one is counted.'
       : '<b>Il n’existe pas de liste de noms pour cette loi.</b> Elle a été adoptée de vive voix : les député·e·s répondent de leur place, et seule l’issue est consignée au Journal de l’Assemblée. Personne n’est compté.'}</p><p class="bill-votes-note">${en
