@@ -2,7 +2,7 @@
   "name": "dossiernewfoundland",
   "version": "0.1.0",
   "private": true,
-  "description": "Scrapers et pages de DossierNewfoundland, la veille citoyenne de l'Assemblée législative de l'Alberta",
+  "description": "Scrapers et pages de DossierNewfoundland, la veille citoyenne de la Chambre d'assemblée de Terre-Neuve-et-Labrador",
   "type": "module",
   "scripts": {
     "refresh": "node scripts/refresh.js",

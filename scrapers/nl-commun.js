@@ -1,22 +1,44 @@
-// Ce que les scrapers de l’Alberta partagent (repris de ceux du Nouveau-Brunswick, 3 déc. 2026).
+// Ce que les scrapers de Terre-Neuve-et-Labrador partagent (cadre repris de l'Alberta, 16 déc. 2026).
 //
 // Règle n° 1 : jamais de donnée inventée, jamais de protection contournée. Le robot se présente
 // pour ce qu'il est (USER_AGENT). Un 403, un 404 ou un défi anti-robot est une réponse : lire()
 // lève une erreur, le scraper s'arrête sans écrire et les données de la veille restent.
 //
-// assembly.ab.ca : le robots.txt ne contient qu'un Sitemap (relu le 3 déc. 2026, rien d'interdit,
-// pas de crawl-delay). Par politesse, on garde dix secondes entre deux lectures, en file.
-// docs.assembly.ab.ca (les PDF) passe par la même file. Usage commercial permis par l'Assemblée
-// (Martin, 3 déc. 2026). Avant la première lecture d'un domaine, son robots.txt est lu, et toute
-// adresse qu'il interdit est refusée dans le code : une erreur de programmation ne peut pas le
-// violer en silence. Une seule reprise, et seulement pour une panne réseau passagère.
+// assembly.nl.ca : robots.txt relu le 16 déc. 2026 — il n'interdit que /search, pas de
+// crawl-delay. Par politesse, cinq secondes entre deux lectures, en file.
+//
+// ⚠ USAGE COMMERCIAL : l'Assemblée de T.-N.-L. exige un accord ÉCRIT de la présidence
+// (ClerkHOA@gov.nl.ca). Non obtenu au 16 déc. 2026.
+//
+// Deux garde-fous, parce qu'une erreur de programmation ne doit pas pouvoir lire le mauvais site
+// ni violer un robots.txt en silence :
+//   1. HOTES_PERMIS — tout autre domaine est refusé dans le code. Les scrapers albertains encore
+//      présents dans le dépôt échouent donc au lieu de lire l'Alberta sous le nom Newfoundland.
+//   2. Le robots.txt de chaque domaine est lu avant sa première page, et toute adresse qu'il
+//      interdit est refusée. Une seule reprise, et seulement pour une panne réseau passagère.
 
 import { load } from 'cheerio';
 
 export const USER_AGENT =
-  'dossier-alberta-scraper/0.1 (projet citoyen independant; +https://github.com/GrandFFormat/dossiernewfoundland)';
-export const HOTE = 'https://www.assembly.ab.ca';
-const DELAI_MS = 10_000;
+  'dossier-newfoundland-scraper/0.1 (projet citoyen independant; +https://dossiernewfoundland.ca)';
+export const HOTE = 'https://www.assembly.nl.ca';
+const DELAI_MS = 5_000;
+
+// Les seuls domaines que les scrapers de ce site ont le droit de lire. Sur gov.nl.ca, seules les
+// pages listées sont permises : son robots.txt porte des jokers, on ne s'y promène pas.
+const HOTES_PERMIS = {
+  'www.assembly.nl.ca': true,
+  'assembly.nl.ca': true,
+  'www.gov.nl.ca': ['/exec/', '/premier/'],
+  'gov.nl.ca': ['/exec/', '/premier/'],
+};
+
+function hotePermis(url) {
+  const permis = HOTES_PERMIS[url.hostname];
+  if (!permis) return false;
+  if (permis === true) return true;
+  return permis.some((prefixe) => url.pathname.startsWith(prefixe));
+}
 
 const dormir = (ms) => new Promise((ok) => setTimeout(ok, ms));
 let derniere = 0;
@@ -51,13 +73,16 @@ function interdit(regles, chemin) {
 }
 
 /**
- * Lit une adresse d'assembly.ab.ca (ou d'un autre domaine permis), en file, au rythme demandé.
- * @param {string} chemin  chemin absolu sur assembly.ab.ca, ou adresse complète
+ * Lit une adresse d'assembly.nl.ca (ou d'un autre domaine permis), en file, au rythme demandé.
+ * @param {string} chemin  chemin absolu sur assembly.nl.ca, ou adresse complète
  * @param {{ binaire?: boolean }} options
  */
 export function lire(chemin, options = {}) {
   const url = new URL(chemin.startsWith('http') ? chemin : HOTE + chemin);
   const tache = file.then(async () => {
+    if (!hotePermis(url)) {
+      throw new Error(`${url} : hors des domaines permis à DossierNewfoundland — on ne le lit pas`);
+    }
     const regles = await reglesDe(url.origin);
     if (interdit(regles, url.pathname + url.search)) {
       throw new Error(`${url} : interdit par le robots.txt de ${url.host} — on ne le lit pas`);
@@ -82,8 +107,8 @@ export function lire(chemin, options = {}) {
       throw new Error(`${url} : HTTP ${res.status}${defi ? ' (défi anti-robot — on ne le contourne pas)' : ''}`);
     }
     if (options.binaire) return octets;
-    // Les textes des projets de loi sont en ISO-8859-1 ; les pages du site en UTF-8. On suit ce
-    // que la réponse déclare.
+    // Les textes des projets de loi de T.-N.-L. sont servis en windows-1252 ; les pages du site
+    // en UTF-8. On suit ce que la réponse déclare.
     const latin = /charset=(iso-8859-1|windows-1252)/i.test(res.headers.get('content-type') || '')
       || /charset=["']?(iso-8859-1|windows-1252)/i.test(debut);
     return octets.toString(latin ? 'latin1' : 'utf8');
@@ -107,36 +132,36 @@ export function texte(html) {
     .trim();
 }
 
-/** Les liens de l'Assemblée utilisent parfois des antislashs (LADDAR_files\docs\...). */
 export const normaliserChemin = (href) => String(href ?? '').split('\\').join('/');
-export const absolue = (href) => {
+export const absolue = (href, base = HOTE) => {
   const h = normaliserChemin(href);
-  return !h ? null : h.startsWith('http') ? h : HOTE + (h.startsWith('/') ? '' : '/') + h;
+  return !h ? null : h.startsWith('http') ? h : new URL(h, base + '/').href;
 };
 
+const MOIS_EN = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 /**
- * Les dates de legnb.ca s'écrivent m/j/aaaa en anglais et jj/mm/aaaa en français : « 11/4/2026 »
- * vaut le 4 novembre d'un côté et le 11 avril de l'autre. On ne lit les dates que sur les pages
- * anglaises.
+ * Les dates de l'Assemblée de T.-N.-L. s'écrivent en toutes lettres : « March 2, 2026 ».
+ * Tout ce qui n'est pas une date (RSC, RRSC, RFOP, Adj., Dist., une case vide) vaut null — le
+ * texte brut est gardé à côté par le scraper, jamais deviné.
  */
-export function dateAnglaise(s) {
-  const m = String(s ?? '').match(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/);
+export function dateNL(s) {
+  const m = String(s ?? '').match(/\b([A-Z][a-z]{2})[a-z]*\.?\s+(\d{1,2}),\s*(\d{4})\b/);
   if (!m) return null;
-  const [, mois, jour, annee] = m;
-  if (+mois < 1 || +mois > 12 || +jour < 1 || +jour > 31) return null;
-  return `${annee}-${mois.padStart(2, '0')}-${jour.padStart(2, '0')}`;
+  const mois = MOIS_EN[m[1].toLowerCase()];
+  if (!mois || +m[2] < 1 || +m[2] > 31) return null;
+  return `${m[3]}-${String(mois).padStart(2, '0')}-${m[2].padStart(2, '0')}`;
 }
 
-/** Même logique que norm() côté page : sans accents, casse ni tirets. */
+/** Même logique que norm() côté page : sans accents, casse, tirets ni apostrophes. */
 export function plierNom(nom) {
   return (nom || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-    .replace(/[-–—'’.]/g, ' ').replace(/\s+/g, ' ').trim();
+    .replace(/[-–—'’.\\]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-/** Les titres professionnels que l'Assemblée intercale dans un nom (« McKee, K.C., Robert »). */
+/** Les titres professionnels que l'Assemblée intercale dans un nom (« Parsons, K.C., Andrew »). */
 const TITRES = /^(K\.C\.|Q\.C\.|C\.M\.|O\.C\.|M\.D\.|Ph\.D\.|LL\.D\.|Dr\.?)$/i;
 
-/** « Holt, Susan » → « Susan Holt » ; « McKee, K.C., Robert » → « Robert McKee ». */
+/** « Hogan, John » → « John Hogan » ; « Parsons, K.C., Andrew » → « Andrew Parsons ». */
 export function nomCourant(officiel) {
   const morceaux = String(officiel ?? '').split(',').map((s) => s.trim()).filter(Boolean);
   if (morceaux.length < 2) return String(officiel ?? '').replace(/\s+/g, ' ').trim();
@@ -145,23 +170,20 @@ export function nomCourant(officiel) {
 }
 
 /**
- * Les partis, tels que l'Assemblée les nomme sur ses cartes de député·e, et le code court que
- * la page utilise (couleurs, filtres). Le nom français est celui de la page française de
- * l'Assemblée. Un parti absent de cette table arrête deputes.js : on n'étiquette personne au hasard.
+ * La clé de jonction du guide : premier prénom + dernier mot du nom de famille, sans initiales
+ * ni titres. C'est elle qui a fait passer l'Ontario de 117/124 à 124/124.
  */
-export const PARTIS = {
-  'Liberal Party': { code: 'LIB', fr: 'Parti libéral', en: 'Liberal Party' },
-  'Progressive Conservative Party': { code: 'PC', fr: 'Parti progressiste-conservateur', en: 'Progressive Conservative Party' },
-  'Green Party': { code: 'VERT', fr: 'Parti vert', en: 'Green Party' },
-  'Independent': { code: 'IND', fr: 'Indépendant·e', en: 'Independent' },
-};
-
-const MOIS_EN = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
-/** Les dates de l'Assemblée de l’Alberta : « Oct 23, 2025 pm », « May 14, 2026, with exceptions ». */
-export function dateAlberta(s) {
-  const m = String(s ?? '').match(/\b([A-Z][a-z]{2})[a-z]*\.?\s+(\d{1,2}),\s*(\d{4})\b/);
-  if (!m) return null;
-  const mois = MOIS_EN[m[1].toLowerCase()];
-  if (!mois || +m[2] < 1 || +m[2] > 31) return null;
-  return `${m[3]}-${String(mois).padStart(2, '0')}-${m[2].padStart(2, '0')}`;
+export function cleNom(nom) {
+  const plie = plierNom(nomCourant(nom));
+  const mots = plie.split(' ').filter((m) => m.length > 1);
+  if (mots.length < 2) return plie;
+  return `${mots[0]} ${mots[mots.length - 1]}`;
 }
+
+/**
+ * Les partis siégeant à la Chambre d'assemblée, tels qu'elle les nomme. Le nom français est une
+ * TRADUCTION (aucun texte officiel français à T.-N.-L.) : titreFrOfficiel vaut false partout.
+ * Un parti absent de cette table arrête deputes.js : on n'étiquette personne au hasard.
+ * ⚠ À remplir depuis members.aspx, pas de mémoire.
+ */
+export const PARTIS = {};

@@ -1,262 +1,195 @@
-// Scraper — les projets de loi de la législature en cours de l’Alberta, au format de DossierQuébec.
+// Les projets de loi de la Chambre d'assemblée de Terre-Neuve-et-Labrador.
 //
-// Source : le tableau de bord de l'Assemblée législative de l’Alberta (assembly.ab.ca, « Assembly
-// Dashboard », onglet des projets de loi). Une seule page par session contient TOUT : titre, parrain,
-// type, amendements, PDF du projet, et chaque passage en Chambre (lecture, date, issue). Aucune
-// fiche à lire une à une.
+// Source : le tableau « Progress of Bills » d'une session, à /HouseBusiness/Bills/ga{LEG}session{SES}/.
+// La liste des sessions est LUE sur /HouseBusiness/Bills/ — jamais construite à partir d'un numéro.
 //
-// Pièges de l’Alberta, réglés ici :
-//   1. L'ASSEMBLÉE NE PUBLIE QU'EN ANGLAIS : pas de titre français officiel. Le titre français vient
-//      de data/titres-fr.json (traduction faite à part, marquée non officielle : titleFrOfficiel
-//      false) ; sans traduction, le titre anglais sert dans les deux langues.
-//   2. LE NUMÉRO N'EST PAS UNE CLÉ : chaque session repart à 1, et les projets d'intérêt privé
-//      s'écrivent « Pr1 ». La clé est législature + session + numéro.
-//   3. UNE LECTURE PEUT AVOIR PLUSIEURS LIGNES : « adjourned » plusieurs jours, puis « passed ».
-//      Une étape n'est franchie qu'à la ligne « passed… » (ou « reported… ; proceeded with »).
-//   4. UNE SESSION QUI N'EXISTE PAS RENVOIE LA SESSION EN COURS (legl=31&session=3 affiche la
-//      session 2) : on vérifie la mention « Legislature 31, Session N » de chaque projet.
-//   5. LA PAGE ANNONCE SES TOTAUX par catégorie (« Private Bills (2) ») : on les compare aux nôtres ;
-//      un écart arrête tout, les données de la veille restent.
+// Trois pièges de cette source, vérifiés le 16 déc. 2026 :
+//   1. Le tableau est mal formé : 45 balises </tr> pour 21 <tr>. On découpe donc sur </tr> et on
+//      ne garde que les blocs de 9 cellules. Un parseur qui cherche <tr>...</tr> ne voit que 19
+//      lignes sur 44.
+//   2. Le lien du texte est RELATIF (« bill2601.htm ») et son nombre est l'ANNÉE suivie du numéro,
+//      pas la session. On prend le href de la ligne, on ne le construit jamais.
+//   3. Une cellule de date peut porter autre chose qu'une date (RSC, RRSC, RFOP, Adj., Dist.) ou
+//      être vide. Elle vaut alors null, et le texte brut est gardé dans datesBrutes.
 //
-// Statuts (ceux de DossierQuébec, commun/dq.js) :
-//   - 'sanctionne'     : sanction royale reçue (ligne « RA ») ;
-//   - 'encours'        : session en cours, pas encore sanctionné ;
-//   - 'laisse_de_cote' : rejeté ou retiré (lu sur la page), ou d'une session antérieure sans sanction
-//                        (mort à la prorogation).
+// Garde-fou : si les numéros ne vont pas de 1 à N sans trou, on n'écrit rien. Mieux vaut les
+// données d'hier qu'un tableau amputé.
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { lirePage, texte, dateAlberta, absolue, HOTE } from './nl-commun.js';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { lire, lirePage, texte, absolue, dateNL } from './nl-commun.js';
 
-const OUT_PATH = 'data/bills.json';
-const TABLEAU = (leg, ses) => `/assembly-business/assembly-dashboard?legl=${leg}&session=${ses}&sectionb=d&btn=i`;
+const INDEX = '/HouseBusiness/Bills/';
+const SORTIE = 'data/bills.json';
 
-// Les lectures de la page, sur l'échelle de DossierQuébec (1 présentation … 5 sanction). Comme au
-// N.-B., la 3e lecture va dans la dernière case (« Troisième lecture / Sanction »).
-const ETAPES = {
-  '1R': { cle: 'premiere', step: 1 },
-  '2R': { cle: 'deuxieme', step: 2 },
-  CW: { cle: 'comite', step: 3 },
-  '3R': { cle: 'troisieme', step: 5 },
-  RA: { cle: 'sanction', step: 5 },
-  CF: { cle: 'vigueur', step: 5 },
-};
+// Les colonnes du tableau, dans l'ordre, telles que l'Assemblée les titre.
+const COLONNES = ['No.', 'Bill', 'First Reading', 'Second Reading', 'Committee*', 'Amendments', 'Third Reading', 'Royal Assent', 'Act'];
+const ETAPES = [
+  { col: 2, cle: 'premiere', step: 1 },
+  { col: 3, cle: 'deuxieme', step: 2 },
+  { col: 4, cle: 'comite', step: 3 },
+  { col: 6, cle: 'troisieme', step: 5 },
+  { col: 7, cle: 'sanction', step: 5 },
+];
 
-// Les catégories de l'Assemblée, traduites ici (l'Assemblée n'a pas de libellés français).
-const TYPES_FR = {
-  'Government Bills': 'Projet de loi du gouvernement',
-  "Private Members' Public Bills": "Projet de loi d'intérêt public émanant d'un député",
-  'Private Bills': "Projet de loi d'intérêt privé",
-};
-const TYPE_EN_SINGULIER = {
-  'Government Bills': 'Government Bill',
-  "Private Members' Public Bills": "Private Member's Public Bill",
-  'Private Bills': 'Private Bill',
-};
-
-/** La législature et la session en cours : ce que le tableau de bord affiche sans paramètre. */
-async function sessionEnCours() {
-  const $ = await lirePage('/assembly-business/assembly-dashboard?sectionb=d&btn=i');
-  const vus = $('#accordionBill .detail').map((_, d) => texte($(d).text())).get()
-    .map((t) => t.match(/^Legislature Legislature (\d+), Session (\d+)$/)).filter(Boolean)
-    .map((m) => ({ leg: Number(m[1]), ses: Number(m[2]) }));
-  if (!vus.length) throw new Error('tableau de bord : aucune mention « Legislature N, Session N » — gabarit changé');
-  const leg = Math.max(...vus.map((v) => v.leg));
-  const ses = Math.max(...vus.filter((v) => v.leg === leg).map((v) => v.ses));
-  return { leg, ses };
-}
-
-/** Les projets d'une session, lus sur son tableau de bord. */
-async function lireSession(leg, ses) {
-  const $ = await lirePage(TABLEAU(leg, ses));
-  const projets = [];
-  const parCategorie = {};
-  $('#accordionBill > .bill').each((_, el) => {
-    const $b = $(el);
-    const categorie = texte($b.prevAll('.head').first().text());
-    const tete = $b.find('.item').first().children('div');
-    const numTexte = texte(tete.eq(0).text()).replace(/^Bill\s*/i, '');
-    // Les pastilles « * » (amendé) et « $ » (projet financier) collées au titre : déjà dans amende / argent.
-    const titre = texte(tete.eq(1).text()).replace(/[\s*$]+$/, '');
-    const details = {};
-    const liens = {};
-    $b.find('.detail').each((__, d) => {
-      const cle = texte($(d).children().eq(0).text());
-      details[cle] = texte($(d).children().eq(1).text());
-      liens[cle] = $(d).find('a').map((___, a) => $(a).attr('href')).get();
-    });
-    const passages = $b.find('.b_entry:not(.header)').map((__, e) => ({
-      lecture: texte($(e).find('.b_reading').text()),
-      date: dateAlberta(texte($(e).find('.b_date').text())),
-      issue: texte($(e).find('.b_status').text()),
-    })).get().filter((p) => ETAPES[p.lecture]);
-    const mid = (String(liens.Sponsor?.[0] ?? '').match(/[?&]mid=(\d+)/) || [])[1] ?? null;
-    projets.push({
-      numTexte, titre, categorie,
-      session: details.Legislature,
-      parrain: details.Sponsor || null,
-      parrainMid: mid,
-      amende: /^yes/i.test(details.Amendments || ''),
-      argent: /^yes/i.test(details['Money Bill'] || ''),
-      pdf: absolue((liens.Documents || []).find((h) => /\.pdf$/i.test(h))) ?? null,
-      passages,
-    });
-    parCategorie[categorie] = (parCategorie[categorie] || 0) + 1;
+/** Les sessions publiées, lues sur la page d'index. La première est la plus récente. */
+async function sessions() {
+  const $ = await lirePage(INDEX);
+  const vues = new Map();
+  $('a[href]').each((i, e) => {
+    const href = $(e).attr('href') || '';
+    const m = href.match(/ga(\d+)session(\d+)\/?$/i);
+    if (!m) return;
+    const url = absolue(href, 'https://www.assembly.nl.ca/HouseBusiness/Bills');
+    if (!vues.has(url)) {
+      vues.set(url, { legislature: +m[1], session: +m[2], libelle: texte($(e).html()), url });
+    }
   });
-  // Les totaux annoncés par la légende (« Government Bills (52) »).
-  const legende = texte($('body').text());
-  for (const [cat, n] of Object.entries(parCategorie)) {
-    const annonce = Number((legende.match(new RegExp(cat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*\\((\\d+)\\)')) || [])[1]);
-    if (annonce && annonce !== n) throw new Error(`session ${leg}-${ses}, « ${cat} » : la page annonce ${annonce} projets, j'en lis ${n}`);
-  }
-  const autre = projets.find((p) => p.session !== `Legislature ${leg}, Session ${ses}`);
-  if (autre) throw new Error(`session ${leg}-${ses} : le projet ${autre.numTexte} dit « ${autre.session} » — la session demandée n'existe pas ou le gabarit a changé`);
-  return projets;
+  const liste = [...vues.values()];
+  if (!liste.length) throw new Error(`${INDEX} : aucune session trouvée — la page a changé de forme`);
+  return liste;
 }
 
-/** Dates franchies et issues, d'après les passages (piège 3). */
-function lireEtapes(passages) {
-  const dates = {};
-  const issues = {};
-  let loi = null;
-  for (const p of passages) {
-    const { cle } = ETAPES[p.lecture];
-    if (cle === 'vigueur') { if (p.date) dates.vigueur ??= p.date; loi = p.issue.replace(/^\s*/, '') || loi; continue; }
-    if (cle === 'sanction') { if (p.date) dates.sanction = p.date; continue; }
-    issues[cle] = p.issue;
-    if (/^passed|proceeded with/i.test(p.issue) && p.date && !(cle === 'premiere' && dates.premiere)) dates[cle] = p.date;
-    if (cle === 'premiere' && p.date && !dates.premiere) dates.premiere = p.date;
-  }
-  return { dates, issues, loi: loi && /^SA /.test(loi) ? loi : null };
+/** Les cellules d'une ligne, en HTML, ou null si le bloc n'est pas une ligne de projet. */
+function cellulesDe(bloc) {
+  const cells = [...bloc.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((c) => c[1]);
+  if (cells.length !== COLONNES.length) return null;
+  if (!/^\d+\.$/.test(texte(cells[0]))) return null;
+  return cells;
 }
 
-const fr = (d) => d ?? '(date non publiée)';
-const en = (d) => d ?? '(date not published)';
-
-function statutEtNote({ dates, issues, loi }, passages, ses, sessionFinie) {
-  const rejet = passages.find((p) => /^defeated/i.test(p.issue));
-  const retrait = passages.find((p) => /^withdrawn/i.test(p.issue));
+function statutEtNote(dates, sessionCourante, libelle) {
   if (dates.sanction) {
-    return ['sanctionne', `Sanctionné le ${dates.sanction}${loi ? ` (${loi})` : ''}`, `Received Royal Assent on ${dates.sanction}${loi ? ` (${loi})` : ''}`];
+    return ['sanctionne', `Sanctionné le ${dates.sanction}`, `Received Royal Assent on ${dates.sanction}`, false];
   }
-  if (rejet) return ['laisse_de_cote', `Rejeté le ${fr(rejet.date)}`, `Defeated on ${en(rejet.date)}`];
-  if (retrait) return ['laisse_de_cote', `Retiré le ${fr(retrait.date)}`, `Withdrawn on ${en(retrait.date)}`];
-  const derniere = Object.values(dates).sort().pop() ?? null;
-  if (sessionFinie) {
+  if (!sessionCourante) {
+    const derniere = Object.values(dates).filter(Boolean).sort().pop() ?? null;
     return ['laisse_de_cote',
-      `Mort au Feuilleton à la fin de la session ${ses}${derniere ? `, dernière activité le ${derniere}` : ''}`,
-      `Died on the Order Paper at the end of session ${ses}${derniere ? `, last activity on ${derniere}` : ''}`];
+      `Mort au Feuilleton à la fin de la session (${libelle})${derniere ? `, dernière étape le ${derniere}` : ''}`,
+      `Died on the Order Paper at the end of the session (${libelle})${derniere ? `, last stage on ${derniere}` : ''}`, true];
   }
-  const dernier = passages[passages.length - 1];
-  const renvoi = dernier && dernier.issue.match(/referred to (?:the )?(Standing Committee on [^;]+)/i);
-  if (renvoi && !/proceeded with/i.test(dernier.issue)) {
-    return ['encours', `Renvoyé le ${fr(dernier.date)} à un comité permanent (${renvoi[1]})`, `Referred on ${en(dernier.date)} to the ${renvoi[1]}`];
-  }
-  if (dates.troisieme) return ['encours', `Adopté en troisième lecture le ${dates.troisieme}, en attente de la sanction royale`, `Passed third reading on ${dates.troisieme}, awaiting Royal Assent`];
-  if (dates.comite) return ['encours', `Étude en comité plénier terminée le ${dates.comite}`, `Committee of the Whole completed on ${dates.comite}`];
-  if (dates.deuxieme) return ['encours', `Adopté en deuxième lecture le ${dates.deuxieme}`, `Passed second reading on ${dates.deuxieme}`];
-  return ['encours', `Déposé le ${fr(dates.premiere)}`, `Introduced on ${en(dates.premiere)}`];
+  if (dates.troisieme) return ['encours', `Adopté en troisième lecture le ${dates.troisieme}, en attente de la sanction royale`, `Passed third reading on ${dates.troisieme}, awaiting Royal Assent`, true];
+  if (dates.comite) return ['encours', `Étude en comité terminée le ${dates.comite}`, `Committee stage completed on ${dates.comite}`, true];
+  if (dates.deuxieme) return ['encours', `Adopté en deuxième lecture le ${dates.deuxieme}`, `Passed second reading on ${dates.deuxieme}`, true];
+  if (dates.premiere) return ['encours', `Déposé en première lecture le ${dates.premiere}`, `Introduced at first reading on ${dates.premiere}`, true];
+  return ['encours', 'Inscrit au tableau de l’Assemblée, aucune étape datée', 'Listed by the House, no stage dated yet', false];
 }
 
-// Les titres français (non officiels) et les résumés, faits à part.
-const lireJson = (p) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf-8')) : null);
-const TITRES_FR = lireJson('data/titres-fr.json');
-const RESUMES = lireJson('data/resumes.json');
-function resumeDe(leg, ses, num) {
-  const vide = { summary: null, summaryEn: null };
-  if (!RESUMES?.resumes) return vide;
-  const entree = (langue) => RESUMES.resumes[`${leg}-${ses}-${num}-${langue}`] ?? null;
-  const lire = (langue) => {
-    const r = entree(langue);
-    if (!r || r.sansContenu || !r.puces?.length) return null;
-    const tronque = r.tronque ? [langue === 'en'
-      ? '(Summary based on the start of the official text only: the bill is too long to be read in full.)'
-      : '(Résumé tiré du début du texte officiel seulement : le projet est trop long pour être lu en entier.)'] : [];
-    return [...r.puces, ...tronque].map((p) => `- ${p}`).join('\n');
-  };
-  const summary = lire('fr');
-  const summaryEn = lire('en');
-  if (!summary && !summaryEn) return vide;
-  return {
-    summary, summaryEn,
-    summaryAiGenerated: true,
-    summarySource: 'texte officiel tel que déposé (anglais) ; résumé français écrit depuis le texte anglais',
-    summaryGeneratedAt: entree('en')?.faitLe ?? entree('fr')?.faitLe ?? null,
-  };
+async function recolte(ses, sessionCourante) {
+  const html = await lire(ses.url);
+  const bills = [];
+  for (const bloc of html.split(/<\/tr>/i)) {
+    const cells = cellulesDe(bloc);
+    if (!cells) continue;
+    const num = +texte(cells[0]).replace('.', '');
+    const titleEn = texte(cells[1]);
+    const href = (cells[1].match(/href="([^"]+)"/i) || [])[1] || null;
+
+    const dates = {};
+    const datesBrutes = {};
+    for (const { col, cle } of ETAPES) {
+      const brut = texte(cells[col]);
+      const d = dateNL(brut);
+      if (d) dates[cle] = d;
+      else if (brut) datesBrutes[cle] = brut;       // RSC, RRSC, Adj., Dist. — gardé tel quel
+    }
+
+    const amendeBrut = texte(cells[5]);
+    const amende = /^yes\.?$/i.test(amendeBrut) ? true : /^no\.?$/i.test(amendeBrut) ? false : null;
+    const [status, note, noteEn, statusDeduit] = statutEtNote(dates, sessionCourante, ses.libelle);
+    const step = Math.max(0, ...ETAPES.filter((e) => dates[e.cle]).map((e) => e.step)) || null;
+    const datees = Object.values(dates).filter(Boolean).sort();
+
+    bills.push({
+      id: ses.legislature * 100000 + ses.session * 1000 + num,
+      num,
+      legislature: ses.legislature,
+      introSession: ses.session,
+      type: null,                 // gouvernement / député·e : seulement dans le texte, pas au tableau
+      typeEn: null,
+      title: null,                // aucun titre français officiel à T.-N.-L. ; la traduction vient après
+      titleEn,
+      titleFrOfficiel: false,
+      titleFrTraduit: false,
+      status,
+      statusDeduit,               // vrai = déduit de la dernière étape datée, pas d'un libellé de la source
+      step,
+      note,
+      noteEn,
+      presentedOn: dates.premiere ?? null,
+      lastActivity: datees[datees.length - 1] ?? null,
+      dates,
+      datesBrutes: Object.keys(datesBrutes).length ? datesBrutes : null,
+      loi: texte(cells[8]) || null,
+      amende,
+      amendeBrut: amende === null && amendeBrut ? amendeBrut : null,
+      projetArgent: null,
+      url: href ? absolue(href, ses.url.replace(/\/$/, '')) : null,
+      urlEn: href ? absolue(href, ses.url.replace(/\/$/, '')) : null,
+      sansTexte: !href,           // le texte n'est pas publié : la page le dira, on n'invente rien
+      sponsor: null,              // dans le texte du projet, pas au tableau
+      texteHtmlFr: null,
+      texteHtmlEn: null,
+    });
+  }
+  return bills;
+}
+
+/** Le contrôle de l'étape 4 : les numéros vont de 1 à N sans trou ni doublon. */
+function controle(bills) {
+  const nums = bills.map((b) => b.num).sort((a, b) => a - b);
+  const ecarts = [];
+  for (let i = 1; i <= (nums[nums.length - 1] ?? 0); i++) if (!nums.includes(i)) ecarts.push(i);
+  const doubles = nums.filter((n, i) => nums.indexOf(n) !== i);
+  return { total: bills.length, attendu: nums[nums.length - 1] ?? 0, ecarts, doubles };
 }
 
 async function main() {
-  const { leg, ses: derniere } = await sessionEnCours();
-  console.log(`${leg}e législature, session en cours : ${derniere}`);
-  const lus = lireJson('data/deputes.json') || {};
-  const deputes = [...(lus.deputes || []), ...(lus.anciens || [])];
-  const deputeParMid = new Map(deputes.filter((d) => d.mid).map((d) => [String(d.mid), d]));
+  const toutes = process.argv.includes('--toutes');
+  const liste = await sessions();
+  const courante = liste[0];
+  const aLire = toutes ? liste : [courante];
+  console.log(`${liste.length} sessions publiées. On lit ${aLire.length} : ${aLire.map((s) => `ga${s.legislature}session${s.session}`).join(', ')}`);
 
-  const bills = [];
-  for (let ses = 1; ses <= derniere; ses++) {
-    const projets = await lireSession(leg, ses);
-    console.log(`  session ${ses} : ${projets.length} projets, conformes aux totaux annoncés`);
-    for (const p of projets) {
-      const num = /^\d+$/.test(p.numTexte) ? Number(p.numTexte) : p.numTexte;
-      const rang = typeof num === 'number' ? num : 900 + Number(String(num).replace(/\D/g, '') || 0);
-      const id = leg * 100000 + ses * 1000 + rang;
-      const etapes = lireEtapes(p.passages);
-      const [status, note, noteEn] = statutEtNote(etapes, p.passages, ses, ses !== derniere);
-      const { dates } = etapes;
-      const step = Math.max(0, ...Object.keys(dates).map((k) => Object.values(ETAPES).find((e) => e.cle === k)?.step ?? 0)) || null;
-      const depute = p.parrainMid ? deputeParMid.get(String(Number(p.parrainMid))) ?? deputeParMid.get(p.parrainMid) : null;
-      const titreFr = TITRES_FR?.titres?.[`${leg}-${ses}-${num}`] ?? null;
-      const fiche = `${HOTE}${TABLEAU(leg, ses)}`;
-      bills.push({
-        id,
-        num,
-        legislature: leg,
-        introSession: ses,
-        type: TYPES_FR[p.categorie] ?? p.categorie,
-        typeEn: TYPE_EN_SINGULIER[p.categorie] ?? p.categorie,
-        title: titreFr || p.titre,
-        titleEn: p.titre,
-        titleFrOfficiel: false,
-        titleFrTraduit: Boolean(titreFr),
-        status,
-        step,
-        note,
-        noteEn,
-        presentedOn: dates.premiere ?? null,
-        lastActivity: Object.entries(dates).filter(([k]) => k !== 'vigueur').map(([, v]) => v).sort().pop() ?? null,
-        dates,
-        loi: etapes.loi,
-        amende: p.amende,
-        projetArgent: p.argent,
-        url: fiche,
-        urlEn: fiche,
-        sponsor: depute?.officiel ?? p.parrain,
-        sponsorId: depute ? depute.assnatId : null,
-        sponsorMid: p.parrainMid,
-        texteHtmlFr: null,
-        texteHtmlEn: null,
-        presentationPdfUrl: p.pdf,
-        passages: p.passages,
-        ...resumeDe(leg, ses, num),
-      });
+  let bills = [];
+  for (const ses of aLire) {
+    const lot = await recolte(ses, ses.url === courante.url);
+    const c = controle(lot);
+    console.log(`  ga${ses.legislature}session${ses.session} (${ses.libelle}) : ${c.total} projets, dernier n° ${c.attendu}` +
+      `${c.ecarts.length ? ` ⚠ numéros manquants : ${c.ecarts.join(', ')}` : ''}` +
+      `${c.doubles.length ? ` ⚠ doublons : ${c.doubles.join(', ')}` : ''}`);
+    if (c.ecarts.length || c.doubles.length) {
+      throw new Error(`ga${ses.legislature}session${ses.session} : la numérotation a un trou — on n'écrit rien, les données d'hier restent`);
     }
+    bills = bills.concat(lot);
   }
 
-  bills.sort((a, b) => String(b.lastActivity ?? '').localeCompare(String(a.lastActivity ?? '')) || b.id - a.id);
-  writeFileSync(OUT_PATH, JSON.stringify({
-    source: `${HOTE}${TABLEAU(leg, derniere)}`,
-    legislature: leg,
-    scrapedAt: new Date().toISOString(),
-    avis: "Seuls les documents publiés par l'Assemblée législative de l’Alberta font foi. L'Assemblée publie en anglais ; les titres français sont des traductions non officielles.",
-    count: bills.length,
-    bills,
-  }, null, 2) + '\n');
+  if (!bills.length) throw new Error('aucun projet de loi lu — on n’écrit rien');
+  const ancien = existsSync(SORTIE) ? JSON.parse(readFileSync(SORTIE, 'utf-8')) : null;
+  if (ancien?.bills?.length && bills.length < ancien.bills.length && !toutes) {
+    throw new Error(`${bills.length} projets lus contre ${ancien.bills.length} hier — on n'écrase pas, à vérifier à la main`);
+  }
 
-  const compte = (s) => bills.filter((b) => b.status === s).length;
-  console.log(`${bills.length} projets écrits dans ${OUT_PATH} — sanctionnés ${compte('sanctionne')}, en cours ${compte('encours')}, laissés de côté ${compte('laisse_de_cote')}`);
-  const manque = (f) => bills.filter(f).map((b) => `${b.introSession}-${b.num}`).join(', ');
-  if (manque((b) => !b.sponsor)) console.log(`  ⚠ sans parrain lu : ${manque((b) => !b.sponsor)}`);
-  if (manque((b) => !b.presentationPdfUrl)) console.log(`  ⚠ sans PDF : ${manque((b) => !b.presentationPdfUrl)}`);
-  if (manque((b) => !b.presentedOn)) console.log(`  ⚠ sans date de dépôt : ${manque((b) => !b.presentedOn)}`);
+  const sansTexte = bills.filter((b) => b.sansTexte);
+  if (!existsSync('data')) mkdirSync('data');
+  writeFileSync(SORTIE, JSON.stringify({
+    source: 'https://www.assembly.nl.ca' + INDEX,
+    legislature: courante.legislature,
+    session: courante.session,
+    sessionLibelle: courante.libelle,
+    scrapedAt: new Date().toISOString(),
+    avis: 'Tableau « Progress of Bills » de la Chambre d’assemblée de T.-N.-L. Aucun titre français officiel : les titres français sont des traductions non officielles. L’état est déduit de la dernière étape datée quand statusDeduit vaut true.',
+    count: bills.length,
+    sansTexte: sansTexte.length,
+    bills,
+  }, null, 1) + '\n');
+
+  console.log(`\n${bills.length} projets écrits dans ${SORTIE}`);
+  console.log(`  sanctionnés : ${bills.filter((b) => b.status === 'sanctionne').length}` +
+    ` · en cours : ${bills.filter((b) => b.status === 'encours').length}` +
+    ` · laissés de côté : ${bills.filter((b) => b.status === 'laisse_de_cote').length}`);
+  if (sansTexte.length) {
+    console.log(`  ⚠ ${sansTexte.length} sans texte publié : ${sansTexte.map((b) => `n° ${b.num} (${b.titleEn})`).join(', ')}`);
+  }
 }
 
-main().catch((e) => { console.error(`ÉCHEC : ${e.message}`); process.exit(1); });
+main().catch((e) => { console.error('bills.js :', e.message); process.exit(1); });
