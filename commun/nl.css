@@ -2,7 +2,10 @@
   --nb-bleu:#a85512;
   --nb-bleu-fonce:#8a440d;
   --nb-bleu-nuit:#243746;
-  --nb-rouge:#ed3626;   /* OFFICIEL, Pantone 485 C — il SIGNALE, jamais du texte courant (3,64) */
+  --nb-rouge:#c2410c;   /* l'accent VIF : mot-symbole, bouton principal, bande des chiffres.
+                           Dérivé, pas officiel. Blanc dessus 5,18 ✓ · sur crème 4,63 ✓.
+                           PAS le rouge officiel #ed3626 ici : c'est la couleur de DossierOntario,
+                           et elle tomberait justement sur ce qu'on voit en premier. */
   /* Le rouge quand il sert d’ENCRE (un lien, un chiffre, un filet) et non de fond plein : les
      deux usages ne peuvent pas partager un jeton, puisqu’en thème sombre l’encre doit
      s’éclaircir et le fond rester profond. */
@@ -11,7 +14,7 @@
      replis #5B6570 et #fff, les mêmes dans les deux thèmes. */
   --muted:var(--slate);
   --bg:var(--card);
-  --nb-rouge-fonce:#c42518;
+  --nb-rouge-fonce:#9c4a0e;   /* le survol de l'accent vif (6,18 sur blanc) */
   --nb-jaune:#f78e43;   /* OFFICIEL, Pantone 715 C — l'aplat qui appelle à l'action, encre noire dessus (7,02) */
   --nb-surligne:#fde3c9;   /* le surligneur et la sélection */
   --nb-filet:rgba(29,31,32,.16);
@@ -729,8 +732,8 @@ html[lang="en"]{
   --nb-bleu:#a85512;
   --nb-bleu-fonce:#8a440d;
   --nb-bleu-nuit:#243746;
-  --nb-rouge:#a85512;
-  --nb-rouge-fonce:#8a440d;
+  --nb-rouge:#c2410c;
+  --nb-rouge-fonce:#9c4a0e;
   --nb-jaune:#f78e43;
   --yellow:#f78e43;
   --sur-clair:#1d1f20;
@@ -1103,3 +1106,15 @@ html[data-theme="dark"] .th-commerce{--th:#aeadf5;}
   max-width:58%; text-align:right; line-height:1.3;}
 .nl-etude-note2{margin-top:-6px;}
 @media (max-width:600px){ .nl-etude-liste{grid-template-columns:1fr;} }
+
+/* ---------- SANS EMBLÈME : on n'affiche pas l'aplat tout seul ----------
+   Les pseudo-éléments de l'affiche et de la boîte peignent un aplat (--nb-*-couleur) découpé par
+   un masque (--nb-*-symbole). Les emblèmes albertains étant retirés et aucun emblème de T.-N.-L.
+   n'étant encore choisi, le masque vaut none — et sans masque, l'aplat se voit en ENTIER : un gros
+   rectangle blanc par-dessus le titre. Tant qu'il n'y a pas de symbole, on les cache.
+   À SUPPRIMER le jour où --nb-lys et --nb-roc reçoivent une vraie image. */
+#view-apercu .hero-h1::after,
+html:not([lang="en"]) #view-apercu .hero-h1::after,
+html[lang="en"] #view-apercu .hero-h1::after,
+.nb-boite.promo-accueil::after,
+html:not([lang="en"]) #view-apercu .stat-band::after{ content:none; }
