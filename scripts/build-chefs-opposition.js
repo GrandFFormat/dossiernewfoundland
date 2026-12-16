@@ -90,7 +90,7 @@ export function construirePagesChefs() {
 
     const base = `/${DOSSIER}/photos/${slug}`;
     const photo = existsSync(`${DOSSIER}/photos/${slug}.webp`)
-      ? `<figure class="min-photo"><img src="${base}.webp" srcset="${base}.webp 1x, ${base}@2x.webp 2x" width="200" height="200" alt="${esc(c.name)}"><figcaption>${deux('Photo :', 'Photo:')} <a href="https://www.assembly.ab.ca/" rel="noopener">${deux('Assemblée législative de l’Alberta', 'Legislative Assembly of Alberta')}</a></figcaption></figure>` : '';
+      ? `<figure class="min-photo"><img src="${base}.webp" srcset="${base}.webp 1x, ${base}@2x.webp 2x" width="200" height="200" alt="${esc(c.name)}"><figcaption>${deux('Photo :', 'Photo:')} <a href="https://www.assembly.nl.ca/" rel="noopener">${deux('Assemblée législative de l’Alberta', 'Legislative Assembly of Alberta')}</a></figcaption></figure>` : '';
     const reseaux = c.reseaux ?? [];
 
     const fiche = `<section class="view active" id="view-ministre" data-titre-en="${esc(`${c.name}, ${c.bandeau[1]} — DossierNewfoundland`.length <= 65 ? `${c.name}, ${c.bandeau[1]} — DossierNewfoundland` : `${c.name}, ${c.party} — DossierNewfoundland`)}">
@@ -126,7 +126,7 @@ export function construirePagesChefs() {
       ${bioFr.length ? `<h2>${deux('Biographie', 'Biography')}</h2><p>${deux(esc(bioFr.join(' ')), esc(bioEn.join(' ')))}</p>` : ''}
 
       <h2>${deux('Coordonnées officielles', 'Official contact')}</h2>
-      <p>${courriel ? `<a class="m-mail" href="mailto:${esc(courriel)}">✉ ${esc(courriel)}</a>` : `${deux('<a href="https://www.assembly.ab.ca/fr/parlementaires/actuel" rel="noopener">Coordonnées sur assembly.ab.ca</a>', '<a href="https://www.assembly.ab.ca//members/current" rel="noopener">Contact details on assembly.ab.ca</a>')}`}</p>
+      <p>${courriel ? `<a class="m-mail" href="mailto:${esc(courriel)}">✉ ${esc(courriel)}</a>` : `${deux('<a href="https://www.assembly.nl.ca/fr/parlementaires/actuel" rel="noopener">Coordonnées sur assembly.nl.ca</a>', '<a href="https://www.assembly.nl.ca//members/current" rel="noopener">Contact details on assembly.nl.ca</a>')}`}</p>
       ${w.url ? `<p class="min-source">${deux('Source :', 'Source:')} <a href="${esc(w.url)}" rel="noopener">Wikipédia</a></p>` : ''}
     </div></div>
   </section>`;

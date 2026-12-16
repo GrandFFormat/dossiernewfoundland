@@ -19,6 +19,7 @@ import { lire, texte, absolue, nomCourant, cleNom, PARTIS } from './nl-commun.js
 
 const SOURCE = '/js/members-index.js';
 const SORTIE = 'data/deputes.json';
+const CONTACTS = 'data/deputes-contacts.json';
 
 /** Les apostrophes et antislashs que le fichier JS échappe. */
 const desechapper = (s) => String(s ?? '').replace(/\\(['"\\])/g, '$1');
@@ -102,6 +103,15 @@ async function main() {
     parParti,
     deputes,
     anciens: [],
+  }, null, 1) + '\n');
+
+  // Les coordonnées, pour build-depute-emails-data.js. Même source : pas de seconde lecture.
+  writeFileSync(CONTACTS, JSON.stringify({
+    source: 'https://www.assembly.nl.ca' + SOURCE,
+    scrapedAt: new Date().toISOString(),
+    note: 'Courriel et téléphone officiels publiés par assembly.nl.ca, jamais de réseaux sociaux.',
+    count: deputes.length,
+    contacts: deputes.map((d) => ({ name: d.name, email: d.courriel, telephone: d.telephone, fiche: d.fiche })),
   }, null, 1) + '\n');
 
   console.log(`${deputes.length} député·e·s écrit·e·s dans ${SORTIE}`);

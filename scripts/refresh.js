@@ -39,17 +39,17 @@ const doPetitions = false;
 // 1) Scrapers (source -> data/*.json) — TOLÉRANT. L'ordre compte : les projets de loi rattachent
 // leur parrain à la liste des député·e·s, et les votes ont besoin des deux. Le Conseil exécutif vient
 // des fiches des député·e·s (deputes.js écrit aussi data/ministers.json).
-// assembly.ab.ca ne demande aucun délai ; on garde quand même 10 secondes entre deux lectures.
+// assembly.nl.ca ne demande aucun délai ; on garde quand même 10 secondes entre deux lectures.
 const SCRAPERS = [
-  ['Scrape : député·e·s et Conseil exécutif (assembly.ab.ca)', ['scrapers/deputes.js']],
+  ['Scrape : député·e·s et Conseil exécutif (assembly.nl.ca)', ['scrapers/deputes.js']],
   ['Courriels des député·e·s (fiches lues par deputes.js)', ['scrapers/depute-emails.js']],
-  ['Scrape : projets de loi (assembly.ab.ca)', ['scrapers/bills.js']],
+  ['Scrape : projets de loi (assembly.nl.ca)', ['scrapers/bills.js']],
   // Résumés en langage clair : seulement ceux qui manquent. Après bills.js (il lui faut le PDF du
   // projet) ; bills.js les verse dans les projets au passage suivant. Doux : une panne de l'API ne
   // bloque pas le reste.
   ['Résumés IA des projets qui n’en ont pas', ['scrapers/nl-resumes.js'], { soft: true }],
-  ['Scrape : votes nominatifs (Votes and Proceedings, assembly.ab.ca)', ['scrapers/votes.js']],
-  ['Scrape : motions (Votes and Proceedings, assembly.ab.ca)', ['scrapers/motions.js'], { soft: true }],
+  ['Scrape : votes nominatifs (Votes and Proceedings, assembly.nl.ca)', ['scrapers/votes.js']],
+  ['Scrape : motions (Votes and Proceedings, assembly.nl.ca)', ['scrapers/motions.js'], { soft: true }],
   // Le lobbying déclaré sur les projets de loi : le LUNDI seulement (Martin, 7 déc. 2026), dans l'envoi
   // du matin, donc sans construction Vercel de plus. LOBBY=1 force la lecture un autre jour. Après
   // bills.js : il rattache les numéros aux projets. Doux : une panne du registre ne bloque rien.

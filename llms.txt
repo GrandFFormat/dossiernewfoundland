@@ -4,7 +4,7 @@
 
 À savoir avant de citer ce site :
 
-- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (assembly.ab.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierNewfoundland, pas DossierNewfoundland seul.
+- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (assembly.nl.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierNewfoundland, pas DossierNewfoundland seul.
 - Aucune donnée n'est inventée : une information manquante reste vide, ou le site dit qu'elle manque.
 - Source primaire seulement : l'Assemblée législative de l’Alberta. Rien n'est tiré des médias.
 - Les votes nominatifs sont lus dans les procès-verbaux de l'Assemblée, le seul endroit où les noms sont consignés. Bien des projets de loi sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire « unanime ».
@@ -12,9 +12,9 @@
 
 ## Assemblée législative de l’Alberta
 
-- [Projets de loi](https://dossiernewfoundland.ca/projets-de-loi): les 141 projets de loi de la 31e législature, avec leur étape réelle, la date de chaque lecture et le lien vers le texte officiel.
-- [Votes nominatifs](https://dossiernewfoundland.ca/votes): 242 votes par appel nominal, député·e par député·e, sans interprétation.
-- [Ministres et député·e·s](https://dossiernewfoundland.ca/ministres): les 26 membres du Conseil exécutif, les 86 député·e·s, leur circonscription et leur présence aux votes.
+- [Projets de loi](https://dossiernewfoundland.ca/projets-de-loi): les 44 projets de loi de la 51e législature, avec leur étape réelle, la date de chaque lecture et le lien vers le texte officiel.
+- [Votes nominatifs](https://dossiernewfoundland.ca/votes): 0 votes par appel nominal, député·e par député·e, sans interprétation.
+- [Ministres et député·e·s](https://dossiernewfoundland.ca/ministres): les 14 membres du Conseil exécutif, les 40 député·e·s, leur circonscription et leur présence aux votes.
 - [Lexique](https://dossiernewfoundland.ca/lexique): le vocabulaire de l'Assemblée législative expliqué simplement.
 - [Les règles du site](https://dossiernewfoundland.ca/regles): d'où viennent les données et ce que le site s'interdit.
 - [Mises à jour du site](https://dossiernewfoundland.ca/sources): ce qui a changé sur le site, du plus récent au plus ancien, et qui est derrière.
@@ -23,7 +23,7 @@
 
 Chaque projet de loi a sa propre adresse : `/projets-de-loi/NUMÉRO-LÉGISLATURE-SESSION`. Le numéro seul ne suffit pas : il recommence à 1 à chaque session.
 
-- [Exemple : projet de loi n° 213](https://dossiernewfoundland.ca/projets-de-loi/213-31-2): Loi de 2026 modifiant l'impôt sur le revenu des particuliers de l'Alberta (crédits d'impôt pour bénévoles des services d'urgence)
+- [Exemple : projet de loi n° 1](https://dossiernewfoundland.ca/projets-de-loi/1-51-1): null
 - [Plan du site](https://dossiernewfoundland.ca/sitemap.xml): la liste de toutes les pages, dont celle de chaque projet de loi.
 
 ## Optional

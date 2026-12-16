@@ -354,8 +354,8 @@ function jsonLd(page) {
 //
 // Même source que les cartes (les JSON de data/site/) : rien ici n'est rédigé à la main.
 // N.-B. : une seule source, l'Assemblée législative (le nom ASSNAT est gardé pour suivre DQ).
-const ASSNAT = '<a href="https://www.assembly.ab.ca/" rel="noopener">assembly.ab.ca</a>';
-const QUEBEC_CA = '<a href="https://www.assembly.ab.ca/fr/parlementaires/conseil-executif" rel="noopener">assembly.ab.ca</a>';
+const ASSNAT = '<a href="https://www.assembly.nl.ca/" rel="noopener">assembly.nl.ca</a>';
+const QUEBEC_CA = '<a href="https://www.assembly.nl.ca/fr/parlementaires/conseil-executif" rel="noopener">assembly.nl.ca</a>';
 // Le mot sur JavaScript n'a sa place que là où il y a des filtres ou une recherche.
 const SANS_JS = '<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript>';
 // `jeu` : le fichier de data/site/ dont dépend la liste. commun/dq.js ne retire une liste que si
@@ -832,7 +832,7 @@ console.log(`✓ sitemap.xml : ${sitemap.n} adresses (${sitemap.n - sitemap.vill
 const EN = {
   "/": ["Alberta’s Legislative Assembly in plain language — DossierNewfoundland", "Follow Alberta’s Legislative Assembly in plain language: bills and their stages, how each MLA voted on recorded divisions, and the Executive Council."],
   "/ministres": ["Alberta’s Executive Council and MLAs — DossierNewfoundland", "Who sits on Alberta’s Executive Council: each minister and their portfolios, then the 87 MLAs of the Legislative Assembly, party by party."],
-  "/projets-de-loi": ["Alberta bills — DossierNewfoundland", "Bills before Alberta’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.ab.ca."],
+  "/projets-de-loi": ["Alberta bills — DossierNewfoundland", "Bills before Alberta’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.nl.ca."],
   "/votes": ["Recorded divisions in Alberta — DossierNewfoundland", "Recorded divisions of Alberta’s Legislative Assembly, read from its Votes and Proceedings: who voted for or against, MLA by MLA, without interpretation."],
   "/represente-ta-ville": ["Represent your city — DossierNewfoundland", "Put your city council’s decisions in plain language on DossierNewfoundland: how it works, what it costs, and the price for every Alberta city."],
   "/nouvelles-lois": ["New laws in Alberta, month by month — DossierNewfoundland", "Every Alberta law given Royal Assent since January 2026, month by month: what it changes, what is already in force and what is still to come."],

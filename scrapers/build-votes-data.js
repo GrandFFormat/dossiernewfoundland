@@ -71,7 +71,7 @@ function voteDivise(nominal) {
 // N.-B. : député·e·s arrivé·e·s en cours de législature, par élection partielle (numéro de fiche
 // legnb → jour de l'élection). Leur présence se compte à partir de là.
 //   209 Kevin Russell, Miramichi-Ouest : partielle du 6 oct. 2025 (rapport du directeur général
-//   des élections, déposé le 11 févr. 2026 : assembly.ab.ca/content/house_business/61/2/tabled_documents/).
+//   des élections, déposé le 11 févr. 2026 : assembly.nl.ca/content/house_business/61/2/tabled_documents/).
 const ELU_LE = {};
 
 // Taux de participation par député. L'Assemblée ne publie pas d'assiduité :

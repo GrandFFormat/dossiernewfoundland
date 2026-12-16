@@ -185,7 +185,7 @@ async function main() {
   const billDe = (ses, num) => bills.find((b) => b.introSession === ses && String(b.num) === String(num)) || null;
 
   const cache = existsSync(CACHE_PATH) ? JSON.parse(readFileSync(CACHE_PATH, 'utf-8')) : { journaux: {} };
-  if (!cache.journaux || cache.province !== 'AB') { cache.journaux = {}; cache.province = 'AB'; }
+  if (!cache.journaux || cache.province !== 'NL') { cache.journaux = {}; cache.province = 'NL'; }
   const liste = await procesVerbaux(leg, sessions);
   if (!liste.length) throw new Error(`aucun procès-verbal trouvé pour la ${leg}e législature`);
   const nouveaux = liste.filter((j) => !cache.journaux[j.url]);
