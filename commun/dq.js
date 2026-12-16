@@ -944,17 +944,24 @@ function applyAssemblyState(){
     : 'L\'Assemblée a été dissoute le 27 août 2026 : ces 125 personnes ne sont plus députées — ce sont les sortant·e·s de la 43e législature. Les personnes élues le 5 octobre paraîtront ici à l\'ouverture de la nouvelle Assemblée, le 17 novembre. Leur bilan de votes ci-dessous reste celui de cette législature.';
 }
 
-/* ALBERTA : LA BASCULE DE LANGUE EN DRAPEAUX (reprise du N.-B., Martin, 3 déc. 2026).
-   Une seule case, celle de l'AUTRE langue : FR porte le drapeau franco-albertain, EN le drapeau
-   de l’Alberta. Les deux images viennent des fichiers officiels d'alberta.ca (Alberta emblems),
-   réduites sans retouche. applyLanguage appelle cette fonction avant que le reste du fichier soit lu. */
+/* LA BASCULE DE LANGUE EN DRAPEAUX (reprise du N.-B. par l'Alberta, 3 déc. 2026).
+   Une seule case, celle de l'AUTRE langue. L'Alberta y mettait le drapeau franco-albertain côté FR
+   et le drapeau albertain côté EN, découpés dans les fichiers officiels d'alberta.ca.
+   ⚠ T.-N.-L. (Martin, 16 déc. 2026) : « les Franco-Terreneuviens ont un drapeau différent de
+   l'anglais ». Les deux images albertaines sont RETIRÉES. Le drapeau provincial est officiel
+   (gov.nl.ca/exec/files/protocol-images-nlflag.jpg) ; le franco-terreneuvien n'est sur AUCUNE
+   source officielle lue — il appartient à la Fédération des francophones de T.-N.-L. Tant que
+   Martin n'a pas dit d'où le prendre, la case montre le texte seul : afficher le drapeau d'une
+   autre province serait pire que n'en montrer aucun.
+   applyLanguage appelle cette fonction avant que le reste du fichier soit lu. */
+const DRAPEAUX_LANGUE = { fr: null, en: null };   // ex. { fr:'/commun/drapeau-franco-tnl.png', en:'/commun/drapeau-nl.png' }
 function poserBasculeLangue(b){
-  const ab = '<img class="lg-drapeau" src="/commun/drapeau-ab.png" alt="" width="28" height="14">';
-  const franco = '<img class="lg-drapeau" src="/commun/drapeau-franco-albertain.png" alt="" width="23" height="14">';
   const fr = currentLang !== 'en';
-  b.classList.add('lang-drapeaux');
-  b.innerHTML = fr ? '<span class="lg" lang="en">' + ab + '<b>EN</b></span>'
-                  : '<span class="lg" lang="fr">' + franco + '<b>FR</b></span>';
+  const src = fr ? DRAPEAUX_LANGUE.en : DRAPEAUX_LANGUE.fr;
+  const img = src ? '<img class="lg-drapeau" src="' + src + '" alt="" width="28" height="14">' : '';
+  if(src) b.classList.add('lang-drapeaux'); else b.classList.remove('lang-drapeaux');
+  b.innerHTML = fr ? '<span class="lg" lang="en">' + img + '<b>EN</b></span>'
+                  : '<span class="lg" lang="fr">' + img + '<b>FR</b></span>';
   const t = fr ? 'English version' : 'Version française';
   b.setAttribute('aria-label', t);
   b.setAttribute('title', t);

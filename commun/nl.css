@@ -1,51 +1,8 @@
-/* La feuille du Nouveau-Brunswick, posée PAR-DESSUS commun/dq.css.
- *
- * dq.css est la copie conforme de DossierQuébec et ne se modifie jamais ici : un correctif de
- * DQ se recopie tel quel. Ce fichier ne fait que redéfinir ce que le design du N.-B. montre
- * (cahier du 7 nov. 2026, design-dossiernbrunswick.zip) : la palette du drapeau, les polices
- * Barlow, des filets fins et des ombres douces au lieu des traits noirs et des ombres dures,
- * l'affiche tricolore de l'accueil et le filet tricolore du pied. Tout ce qu'il ne redéfinit
- * pas reste celui de DQ.
- *
- * Quatre blocs, dans cet ordre :
- *   1. les polices (Barlow prend la place d'Archivo, sans toucher aux règles de dq.css) ;
- *   2. la palette, en clair et en sombre ;
- *   3. les FILETS, générés par scripts/nb-filets.js à partir de dq.css ;
- *   4. les pièces que le design redessine (en-tête, affiche, cartes, pied).
- */
-
-/* ---------- 1. LES POLICES ----------
-   dq.css nomme 'Archivo' et 'Archivo Narrow' dans plus de deux cents règles. Plutôt que de
-   les réécrire, on donne ces deux noms aux fichiers Barlow : chaque règle de DQ tombe alors
-   sur la police du N.-B., y compris celles qu'un futur correctif ajoutera. Le gabarit ne
-   charge plus Archivo chez Google, sinon les deux définitions se disputeraient le nom.
-   Fichiers servis par le site (commun/polices/), licence SIL Open Font License. */
-@font-face{font-family:'Archivo'; font-weight:400; font-style:normal; font-display:swap; src:url(/commun/polices/barlow-400.woff2) format('woff2');}
-@font-face{font-family:'Archivo'; font-weight:500; font-style:normal; font-display:swap; src:url(/commun/polices/barlow-500.woff2) format('woff2');}
-@font-face{font-family:'Archivo'; font-weight:600; font-style:normal; font-display:swap; src:url(/commun/polices/barlow-600.woff2) format('woff2');}
-@font-face{font-family:'Archivo'; font-weight:700 900; font-style:normal; font-display:swap; src:url(/commun/polices/barlow-700.woff2) format('woff2');}
-@font-face{font-family:'Archivo Narrow'; font-weight:400 500; font-style:normal; font-display:swap; src:url(/commun/polices/barlow-condensed-400.woff2) format('woff2');}
-@font-face{font-family:'Archivo Narrow'; font-weight:600 900; font-style:normal; font-display:swap; src:url(/commun/polices/barlow-condensed-600.woff2) format('woff2');}
-/* 'Barlow' sous son propre nom : nb.css le nomme directement (surtitres, pied, bandeau d'état).
-   Sans ces quatre lignes, ces textes tombaient sur la police du système. */
-@font-face{font-family:'Barlow'; font-weight:400; font-style:normal; font-display:swap; src:url(/commun/polices/barlow-400.woff2) format('woff2');}
-@font-face{font-family:'Barlow'; font-weight:500; font-style:normal; font-display:swap; src:url(/commun/polices/barlow-500.woff2) format('woff2');}
-@font-face{font-family:'Barlow'; font-weight:600; font-style:normal; font-display:swap; src:url(/commun/polices/barlow-600.woff2) format('woff2');}
-@font-face{font-family:'Barlow'; font-weight:700 900; font-style:normal; font-display:swap; src:url(/commun/polices/barlow-700.woff2) format('woff2');}
-@font-face{font-family:'Barlow Condensed'; font-weight:400 500; font-style:normal; font-display:swap; src:url(/commun/polices/barlow-condensed-400.woff2) format('woff2');}
-@font-face{font-family:'Barlow Condensed'; font-weight:600 900; font-style:normal; font-display:swap; src:url(/commun/polices/barlow-condensed-600.woff2) format('woff2');}
-
-/* ---------- 2. LA PALETTE ----------
-   ALBERTA (Martin, 3 déc. 2026) : le design du N.-B., couleurs changées seulement. Français =
-   drapeau franco-albertain (bleu #030e84, rose #ca3766) ; le rôle « jaune » prend l'or officiel
-   de l'Alberta (#feba35). Anglais (plus bas) = drapeau de l'Alberta : bleu officiel #0d3692 et or.
-   Le drapeau : le bleu porte, le rouge signale, le jaune appelle à l'action. Mêmes jetons
-   que dq.css, nouvelles valeurs ; --nb-* pour ce que DQ n'a pas. */
 :root{
-  --nb-bleu:#030e84;
-  --nb-bleu-fonce:#020a5e;
-  --nb-bleu-nuit:#01063f;
-  --nb-rouge:#2546c8;   /* Alberta FR : un 2e bleu, plus vif (Martin : « bleu blanc ») */
+  --nb-bleu:#a85512;
+  --nb-bleu-fonce:#8a440d;
+  --nb-bleu-nuit:#243746;
+  --nb-rouge:#ed3626;   /* OFFICIEL, Pantone 485 C — il SIGNALE, jamais du texte courant (3,64) */
   /* Le rouge quand il sert d’ENCRE (un lien, un chiffre, un filet) et non de fond plein : les
      deux usages ne peuvent pas partager un jeton, puisqu’en thème sombre l’encre doit
      s’éclaircir et le fond rester profond. */
@@ -54,19 +11,23 @@
      replis #5B6570 et #fff, les mêmes dans les deux thèmes. */
   --muted:var(--slate);
   --bg:var(--card);
-  --nb-rouge-fonce:#1a2f95;
-  --nb-jaune:#ffffff;   /* Alberta FR : le blanc du drapeau */
-  --nb-surligne:#d6ddf8;   /* le surligneur et la sélection */
+  --nb-rouge-fonce:#c42518;
+  --nb-jaune:#f78e43;   /* OFFICIEL, Pantone 715 C — l'aplat qui appelle à l'action, encre noire dessus (7,02) */
+  --nb-surligne:#fde3c9;   /* le surligneur et la sélection */
   --nb-filet:rgba(29,31,32,.16);
   --nb-titre:'Barlow Condensed', system-ui, sans-serif;
-  /* ALBERTA (Martin, 3 déc. 2026) : la fleur de lys du drapeau franco-albertain remplace l'étoile
-     acadienne ; la rose sauvage remplace les vagues du N.-B. en anglais. Fleur de lys et rose découpées dans le drapeau franco-albertain officiel ; Rocheuses : dessin maison. Anglais (Martin) : les Rocheuses. */
-  --nb-lys:url("/commun/lys-franco-albertain.png");   /* découpée dans le drapeau officiel (alberta.ca) */
-  --nb-roc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 100'%3E%3Cpath d='M0,35 40,12 75,24 90,35 155,5 200,26 220,37 252,25 262,27 277,37 317,20 360,30 L360,100 L0,100 Z' fill='%23fff' fill-opacity='.38'/%3E%3Cg fill='%23fff'%3E%3Cpolygon points='8,30 40,12 75,24 88,34 74,37 68,31 57,33 52,41 42,38 37,46 29,40 19,44 13,38'/%3E%3Cpolygon points='98,41 155,5 200,26 184,31 176,30 170,40 161,35 151,47 141,41 127,51 119,45 105,49'/%3E%3Cpolygon points='224,38 252,25 262,27 271,34 259,36 251,43 241,38'/%3E%3Cpolygon points='283,42 317,20 357,31 342,40 327,36 319,48 306,44 295,52'/%3E%3C/g%3E%3Cpath d='M0 66C70 50 130 52 190 68S310 72 360 54V100H0Z' fill='%23082566'/%3E%3C/svg%3E");
+  /* T.-N.-L. : les emblèmes albertains (fleur de lys franco-albertaine, rose sauvage, Rocheuses)
+     acadienne ; la rose sauvage remplace les vagues sont tous retirés. Aucun n'est remplacé : inventer un emblème serait deviner. */ */
+  --nb-lys:none;   /* ⚠ la fleur de lys FRANCO-ALBERTAINE retirée. Martin (16 déc. 2026) : le
+                      drapeau franco-terreneuvien est différent de l'anglais. Aucune source
+                      officielle lue ne le publie — à remettre quand Martin dira où le prendre. */
+  --nb-roc:none;   /* ⚠ les ROCHEUSES retirées : Terre-Neuve-et-Labrador n’en a pas. Le motif
+                      géographique de la province reste à dessiner — décision de design, pas de
+                      couleur, donc elle attend Martin. */
   /* Français : la rose dans l'affiche, la fleur de lys dans la boîte et devant le nom (les 2 fleurs du drapeau). */
   --nb-hero-symbole:none;   /* la rose en couleur : voir la fin du fichier */
   --nb-hero-couleur:transparent;
-  --nb-boite-symbole:var(--nb-lys);
+  --nb-boite-symbole:none;   /* idem : attend le symbole franco-terreneuvien */
   --nb-boite-couleur:#ffffff;
 
   --ink:#1d1f20;
@@ -77,48 +38,48 @@
   --line:#1d1f20;
   --line-soft:#e1e1e4;
   --slate:#5d5d60;
-  --sur-clair:#01063f;   /* le texte sur le « jaune » (bleu pâle en français) : bleu nuit */
+  --sur-clair:#243746;   /* le texte sur le « jaune » (bleu pâle en français) : bleu nuit */
   --sur-fonce:#ffffff;
-  --gold:#030e84;
-  --gold-soft:#e7e8f6;
-  --gold-bg:#030e84;
-  --gold-hover:#020a5e;
-  --gold-pale:#b6b9e6;
-  --gold-paler:#e7e8f6;
-  --ink-bg:#01063f;
-  --yellow:#e3e8fb;
-  --green:#1f7a3f;
-  --green-soft:#d3ecdc;
-  --red:#ca3766;
-  --red-soft:#fbe6ee;
+  --gold:#a85512;
+  --gold-soft:#f9e6d6;
+  --gold-bg:#a85512;
+  --gold-hover:#8a440d;
+  --gold-pale:#e8bd92;
+  --gold-paler:#f9e6d6;
+  --ink-bg:#243746;
+  --yellow:#fdecdc;
+  --green:#2f7d2e;
+  --green-soft:#dcf0db;
+  --red:#ed3626;
+  --red-soft:#fde0dd;
   --shadow:0 1px 2px rgba(43,43,45,.14);
   --shadow-sm:0 1px 2px rgba(43,43,45,.14);
   --shadow-lg:0 3px 10px rgba(43,43,45,.16);
 }
 /* Le sombre du cahier : un bleu nuit, pas un gris. */
 html[data-theme="dark"]{
-  --nb-rouge-encre:#8fa2ff;
+  --nb-rouge-encre:#ff8f7a;
   --nb-filet:rgba(255,255,255,.18);
   --ink:#f1f1f3;
   --ink-2:#c9cbd1;
-  --paper:#060b2e;
-  --paper-2:#0a1038;
-  --card:#0f1645;
+  --paper:#121b24;
+  --paper-2:#16202a;
+  --card:#1c2832;
   --line:#f1f1f3;
-  --line-soft:#1f2766;
+  --line-soft:#2e3f4d;
   --slate:#9a9ea8;
-  --gold:#aab3ff;
-  --gold-soft:#141c63;
-  --gold-bg:#030e84;
-  --gold-hover:#020a5e;
-  --gold-pale:#b6b9e6;
-  --gold-paler:#e7e8f6;
-  --ink-bg:#01063f;
-  --yellow:#e3e8fb;
-  --green:#5fcb8a;
-  --green-soft:#123a26;
-  --red:#ff8fb3;
-  --red-soft:#4a1024;
+  --gold:#f9ae5f;
+  --gold-soft:#3a2a18;
+  --gold-bg:#a85512;
+  --gold-hover:#8a440d;
+  --gold-pale:#e8bd92;
+  --gold-paler:#f9e6d6;
+  --ink-bg:#243746;
+  --yellow:#fdecdc;
+  --green:#7dd37a;
+  --green-soft:#17351a;
+  --red:#ff9a8c;
+  --red-soft:#4a1a14;
   --shadow:0 1px 2px rgba(0,0,0,.5);
   --shadow-sm:0 1px 2px rgba(0,0,0,.5);
   --shadow-lg:0 3px 10px rgba(0,0,0,.6);
@@ -128,11 +89,11 @@ html[data-theme="dark"]{
 html[data-theme="dark"] .band-yellow{
   --ink:#1d1f20; --ink-2:#424244; --line:#1d1f20; --line-soft:#e1e1e4;
   --slate:#5d5d60; --card:#ffffff; --paper:#f2f2f3; --paper-2:#f8f8f9;
-  --gold:#030e84; --gold-soft:#e7e8f6;
-  --green:#1f7a3f; --green-soft:#d3ecdc; --red:#ca3766; --red-soft:#fbe6ee;
+  --gold:#a85512; --gold-soft:#f9e6d6;
+  --green:#2f7d2e; --green-soft:#dcf0db; --red:#ed3626; --red-soft:#fde0dd;
   --nb-filet:rgba(29,31,32,.16);
 }
-html[data-theme="dark"] .band-blue{ --slate:#c8cbee; --gold:#b6b9e6; }
+html[data-theme="dark"] .band-blue{ --slate:#c3ccd4; --gold:#e8bd92; }
 
 /* ---------- 3. LES FILETS ---------- */
 /* ==== FILETS : début (généré par scripts/nb-filets.js, ne pas modifier à la main) ==== */
@@ -340,7 +301,7 @@ h1, h2, h3, .hero-h1, .section-head h2, .view h2, .stat-cell b{
 #dq-topbar{border-bottom:1px solid var(--nb-filet);}
 .brand-text .brand-title{font-family:var(--nb-titre); font-weight:600; font-size:22px; letter-spacing:.02em; text-transform:none; white-space:nowrap;}
 .brand-blue{color:var(--nb-rouge-encre);}
-html[data-theme="dark"] .brand-blue{color:#8fa2ff;}
+html[data-theme="dark"] .brand-blue{color:#ff8f7a;}
 /* La fleur de lys dorée devant le nom (Alberta, 3 déc. 2026 ; avant, l'étoile du N.-B.), à la place de la feuille d'érable de DQ (Martin,
    7 nov. 2026). Décor seulement. La feuille d'érable reste après le nom : c'est la passerelle
    vers DossierCanada (Martin, 8 nov. 2026). */
@@ -523,7 +484,7 @@ footer::before{
   color:var(--nb-rouge-encre); background:transparent; border:0; padding:0; margin:0 0 10px;
   font-family:var(--nb-titre); font-weight:600; font-size:13px; letter-spacing:.1em;
 }
-html[data-theme="dark"] .hero-h1 .hero-sujet{color:#8fa2ff;}
+html[data-theme="dark"] .hero-h1 .hero-sujet{color:#ff8f7a;}
 .hero-outline{-webkit-text-stroke:0; color:inherit;}
 .hero-blue{color:var(--gold);}
 .hero-h1-md{
@@ -533,7 +494,7 @@ html[data-theme="dark"] .hero-h1 .hero-sujet{color:#8fa2ff;}
 
 /* Le sombre : le rouge du drapeau passe sous le seuil de lecture sur le bleu nuit, on prend
    sa version claire pour les petits textes (numéros d'onglet)  */
-html[data-theme="dark"] nav.tabs a .n{color:#8fa2ff;}
+html[data-theme="dark"] nav.tabs a .n{color:#ff8f7a;}
 html[data-theme="dark"] .hero-h1-md, html[data-theme="dark"] .section-head{border-bottom-color:var(--gold);}
 
 /* dq.css fait défiler la barre d'onglets à l'horizontale ; la liste des villes, qui s'ouvre
@@ -582,7 +543,7 @@ html[data-theme="dark"] #view-apercu .ch-card{box-shadow:0 0 0 1px rgba(255,255,
 html[data-theme="dark"] #view-apercu .ch-num,
 html[data-theme="dark"] #view-apercu .ch-demand{color:var(--gold);}
 html[data-theme="dark"] #view-apercu .ch-badge{color:#ff6b80;}
-html[data-theme="dark"] #view-apercu .ch-stage{background:#141c63; color:#c8cbee;}
+html[data-theme="dark"] #view-apercu .ch-stage{background:#3a2a18; color:#c3ccd4;}
 
 /* 3. Projets récents (2/3) et les deux boîtes (1/3). Les cartes n'ont pas de colonne de droite. */
 .nb-recents{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:48px; align-items:start; padding:48px 0 56px;}
@@ -661,7 +622,7 @@ html[data-theme="dark"] #band-mission .compare-col:last-child .tag{color:var(--g
 .nb-ligne > summary::-webkit-details-marker{display:none;}
 .nb-ligne-num{font-family:var(--nb-titre); font-weight:600; font-size:24px; color:var(--nb-bleu); white-space:nowrap;}
 .nb-ligne-titre{font-size:16px; font-weight:500; line-height:1.45; color:var(--ink);}
-.nb-ligne-etape{font-size:11px; padding:3px 10px; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; background:#e7e8f6; color:#020a5e;}
+.nb-ligne-etape{font-size:11px; padding:3px 10px; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; background:#f9e6d6; color:#8a440d;}
 .nb-ligne-etape sup{font-size:.75em; line-height:0; text-transform:none;}
 .nb-ligne-sanctionne{background:#1d1f20; color:#fff;}
 .nb-ligne-arret{background:#fbe6ee; color:#9c2049;}
@@ -748,7 +709,7 @@ html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
 
 
 /* ---------- LA BASCULE DE LANGUE EN DRAPEAUX (Martin, 9 nov. 2026) ----------
-   Une case, celle de l'autre langue (posée par commun/dq.js) : FR = drapeau franco-albertain,
+   Une case, celle de l'autre langue (posée par commun/dq.js) : FR = drapeau franco-terreneuvien (à fournir),
    EN = drapeau de l'Alberta (Alberta, 3 déc. 2026). */
 .lang-toggle.lang-drapeaux{display:inline-flex; align-items:stretch; gap:0; padding:0; border:1px solid var(--nb-filet); background:transparent;}
 .lang-toggle.lang-drapeaux:hover{background:transparent;}
@@ -760,50 +721,50 @@ html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
 
 
 /* ---------- LE DESIGN ANGLAIS : LE DRAPEAU DU NOUVEAU-BRUNSWICK (Martin, 9 nov. 2026) ----------
-   ALBERTA : l'anglais prend le bleu (#0d3692) et l'or (#feba35) officiels du drapeau de
+   ALBERTA : l'anglais prend le bleu (#a85512) et l'or (#f78e43) officiels du drapeau de
    l'Alberta ; les jetons --nb-rouge* portent aussi le bleu. Tout passe par html[lang="en"], que dq.js
    tient à jour. Les jetons --nb-bleu* gardent leur nom : ici, ils portent le rouge. */
 html[lang="en"]{
-  --nb-rouge-encre:#0d3692;
-  --nb-bleu:#0d3692;
-  --nb-bleu-fonce:#0a2a72;
-  --nb-bleu-nuit:#061a4a;
-  --nb-rouge:#0d3692;
-  --nb-rouge-fonce:#0a2a72;
-  --nb-jaune:#feba35;
-  --yellow:#feba35;
+  --nb-rouge-encre:#a85512;
+  --nb-bleu:#a85512;
+  --nb-bleu-fonce:#8a440d;
+  --nb-bleu-nuit:#243746;
+  --nb-rouge:#a85512;
+  --nb-rouge-fonce:#8a440d;
+  --nb-jaune:#f78e43;
+  --yellow:#f78e43;
   --sur-clair:#1d1f20;
-  --gold:#0d3692;
-  --gold-soft:#fff1d4;
-  --gold-bg:#0d3692;
-  --gold-hover:#0a2a72;
-  --gold-pale:#b4c1e4;
-  --gold-paler:#e7ecf7;
-  --ink-bg:#061a4a;
-  --nb-surligne:#feba35;
-  --nb-hero-symbole:var(--nb-roc);
+  --gold:#a85512;
+  --gold-soft:#f9e6d6;
+  --gold-bg:#a85512;
+  --gold-hover:#8a440d;
+  --gold-pale:#e8bd92;
+  --gold-paler:#f9e6d6;
+  --ink-bg:#243746;
+  --nb-surligne:#f78e43;
+  --nb-hero-symbole:none;
   --nb-hero-couleur:#ffffff;
-  --nb-boite-symbole:var(--nb-roc);
+  --nb-boite-symbole:none;
   --nb-boite-couleur:#ffffff;
 }
 html[lang="en"][data-theme="dark"]{
-  --nb-rouge-encre:#9db4ff;
+  --nb-rouge-encre:#f9ae5f;
   --paper:#232425;
   --paper-2:#2a2b2d;
   --card:#323336;
   --line-soft:#46484b;
   --slate:#a6a8ab;
   --nb-filet:rgba(255,255,255,.18);
-  --gold:#9db4ff;
+  --gold:#f9ae5f;
   --gold-soft:#44464a;
-  --gold-bg:#0d3692;
-  --gold-hover:#0a2a72;
+  --gold-bg:#a85512;
+  --gold-hover:#8a440d;
   --ink-bg:#1c1d1f;
   --nb-bleu-nuit:#1c1d1f;
   --red-soft:#14295e;
 }
-html[lang="en"][data-theme="dark"] .band-yellow{--gold:#0d3692; --gold-soft:#fff1d4;}
-html[lang="en"][data-theme="dark"] .band-blue{--gold:#feba35;}
+html[lang="en"][data-theme="dark"] .band-yellow{--gold:#a85512; --gold-soft:#f9e6d6;}
+html[lang="en"][data-theme="dark"] .band-blue{--gold:#f78e43;}
 
 /* L'en-tête : pas de fleur de lys devant le nom. */
 html[lang="en"] .brand-text .brand-title::before{content:none;}
@@ -819,19 +780,19 @@ html[lang="en"] #view-apercu .stat-cell span{color:#1d1f20;}
 
 /* Le bandeau d'état : jaune pâle, texte rouge foncé. */
 html[lang="en"] #view-apercu .calendar-box.nb-etat,
-html[lang="en"] #view-apercu .calendar-box.nb-etat .status{color:#0a2a72;}
+html[lang="en"] #view-apercu .calendar-box.nb-etat .status{color:#8a440d;}
 html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat{background:#44464a;}
 html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat,
 html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat .status{color:#f0f0f1;}
 
 /* Les étapes des projets récents : pastille jaune pâle. */
-html[lang="en"] .nb-ligne-etape{background:#fff1d4; color:#6b4a00;}
+html[lang="en"] .nb-ligne-etape{background:#f9e6d6; color:#8a440d;}
 html[lang="en"] .nb-ligne-sanctionne{background:#1d1f20; color:#fff;}
 
 /* Les deux boîtes : la commandite en or. */
 html[lang="en"] .nb-boite.promo-accueil .promo-compte .account-btn{background:transparent;}
 html[lang="en"] .nb-boite.nb-commandite{background:var(--nb-jaune); color:#1d1f20;}
-html[lang="en"] .nb-boite.nb-commandite .promo-sur{color:#0a2a72;}
+html[lang="en"] .nb-boite.nb-commandite .promo-sur{color:#8a440d;}
 html[lang="en"] .nb-boite.nb-commandite h2,
 html[lang="en"] .nb-boite.nb-commandite .promo-texte,
 html[lang="en"] .nb-commandite-villes{color:#1d1f20;}
@@ -840,7 +801,7 @@ html[lang="en"] #view-apercu .nb-boite.nb-commandite .hero-cta:hover{background:
 
 /* Le pied : filet rouge à gauche, jaune à droite. */
 html[lang="en"] footer::before{background:linear-gradient(90deg, var(--nb-rouge) 0 33.333%, transparent 33.333% 66.666%, var(--nb-jaune) 66.666%);}
-html[lang="en"][data-theme="dark"] .nb-ligne-sur{color:#9db4ff;}
+html[lang="en"][data-theme="dark"] .nb-ligne-sur{color:#f9ae5f;}
 
 /* « Cities » à côté du nom, en anglais : la pastille rouge, plus grosse (Martin). */
 html[lang="en"] .brand .city-flip{height:32px; padding:0 16px; border-radius:16px !important; font-size:13px; gap:7px;}
@@ -911,7 +872,7 @@ html[data-theme="dark"] #view-apercu .ch-badge.ch-rang{color:var(--gold);}
 #band-actu .nb-motion-source a{color:var(--nb-bleu);}
 
 /* Alberta FR, thème sombre : le surligneur passe au bleu vif, texte blanc (le bleu pâle manquait de contraste). */
-html[data-theme="dark"]:not([lang="en"]){--nb-surligne:#2546c8;}
+html[data-theme="dark"]:not([lang="en"]){--nb-surligne:#ed3626;}
 html[data-theme="dark"]:not([lang="en"]) #view-apercu .hero-manifesto p b{color:#fff;}
 
 /* Alberta FR (Martin, 3 déc. 2026) : la fleur de lys blanche dans l'affiche bleue ; la rose sauvage
@@ -922,7 +883,7 @@ html:not([lang="en"]) #view-apercu .stat-band{position:relative; overflow:hidden
 html:not([lang="en"]) #view-apercu .stat-band > *{position:relative; z-index:1;}
 html:not([lang="en"]) #view-apercu .stat-band::after{
   content:''; position:absolute; right:32px; bottom:32px; width:150px; height:148px; pointer-events:none;
-  background:url("/commun/rose-franco-albertain.png") center / contain no-repeat;
+  background:none;   /* la ROSE SAUVAGE d'Alberta retirée ; attend l'emblème de T.-N.-L. */
 }
 @media (max-width:900px){ html:not([lang="en"]) #view-apercu .stat-band::after{width:70px; height:69px; right:16px; bottom:16px;}
   html:not([lang="en"]) #view-apercu .hero-h1::after{width:70px; height:102px; right:16px; bottom:16px;} }
@@ -1130,7 +1091,7 @@ html[data-theme="dark"] .th-route{--th:#c6a8f2;}
 html[data-theme="dark"] .th-sante{--th:#6fd8d8;}
 html[data-theme="dark"] .th-argent{--th:#e0c158;}
 html[data-theme="dark"] .th-dates{--th:#ff9ec8;}
-html[data-theme="dark"] .th-terre{--th:#5fcb8a;}
+html[data-theme="dark"] .th-terre{--th:#7dd37a;}
 html[data-theme="dark"] .th-famille{--th:#ff9e92;}
 html[data-theme="dark"] .th-commerce{--th:#aeadf5;}
 
