@@ -28,7 +28,7 @@ function main() {
     throw new Error(`Marqueurs DEPUTES_DATA_START/END introuvables dans ${HTML_PATH}`);
   }
 
-  const block = `${START_MARKER} — généré automatiquement par scrapers/build-deputes-data.js à partir\n   de data/deputes.json (voir scrapers/deputes.js). Nom, district et parti sont\n   scrapés en direct depuis assembly.nl.ca à chaque exécution.\n   La 5e valeur (ID de fiche) est TOUJOURS null ici : /js/members-index.js n'en donne aucun.\n   Le rapprochement avec les votes se fera par le nom plié (cleNom, scrapers/nl-commun.js).\n   [Nom complet, District, Région (toujours vide ici), Parti, ID de fiche (null), mandats, Wikipédia, rôle]. Ne pas éditer ce bloc à la main.\n   Généré le ${new Date().toISOString()} */\nconst deputesRaw = [\n${rows}\n];\n`;
+  const block = `${START_MARKER} — généré automatiquement par scrapers/build-deputes-data.js à partir\n   de data/deputes.json (voir scrapers/deputes.js). Nom, district et parti sont\n   scrapés en direct depuis assembly.nl.ca à chaque exécution.\n   La 5e valeur (ID de fiche) est TOUJOURS null ici : /js/members-index.js n'en donne aucun.\n   Le rapprochement avec les votes se fera par le nom plié (cleNom, scrapers/nl-commun.js).\n   [Nom complet, Circonscription, Région (toujours vide ici), Parti, ID de fiche (null), mandats, Wikipédia, rôle]. Ne pas éditer ce bloc à la main.\n   Généré le ${new Date().toISOString()} */\nconst deputesRaw = [\n${rows}\n];\n`;
 
   const updated = html.slice(0, startIdx) + block + html.slice(endIdx);
   writeFileSync(HTML_PATH, updated);

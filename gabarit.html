@@ -442,7 +442,7 @@ function goToFederal(evt){
         <li data-i18n="lp.officiel">Ce n'est pas une mesure officielle : l'Assemblée ne publie pas d'assiduité et un vote manqué n'en dit pas la raison.</li>
       </ul>
       <p class="lp-asterisque" data-i18n="lp.aster">* La présidence de l'Assemblée n'est pas la même chose que le ou la première ministre : elle dirige les débats et reste neutre, alors que le ou la première ministre dirige le gouvernement et vote comme les autres élus. <a href="/lexique#role-presidence">Voir la présidence de l'Assemblée dans le Lexique →</a></p>
-      <p class="lp-asterisque lp-asterisque-suite" data-i18n="lp.aster2">** Le site relit les votes nominatifs consignés dans le Hansard de l'Assemblée et recalcule le taux de chacun, puis la médiane, les couleurs et les nombres ci-dessus. Un vote apparaît ici une fois le Hansard de la séance publié.</p>
+      <p class="lp-asterisque lp-asterisque-suite" data-i18n="lp.aster2">** Les votes nominatifs ne sont consignés que dans le Hansard de l'Assemblée, en prose. <b>Aucun n'y est encore relevé</b> : tant que ce relevé n'est pas fait, les taux ci-dessus restent à « n/d ».</p>
     </div>
 
     <div class="role-group-title" id="combinedTitle" style="display:none;"></div>
@@ -540,7 +540,7 @@ function goToFederal(evt){
     <div class="section-head">
       <div>
         <h2 data-i18n="h.votes" class="visually-hidden-title">Registre des votes</h2>
-        <div class="sub" data-i18n="votes.sub">La législature en cours — décomptes et noms lus dans le Hansard officiel</div>
+        <div class="sub" data-i18n="votes.sub">La législature en cours — les noms ne sont consignés que dans le Hansard, et ne sont pas encore relevés</div>
       </div>
       <div class="toolbar">
         <input type="text" id="searchVotes" data-i18n-placeholder="ph.searchVotes" placeholder="Mot-clé : sujet, numéro de projet de loi…">
@@ -552,7 +552,7 @@ function goToFederal(evt){
     <div id="votesList"></div>
     <!--PRERENDU:votesList-->
     <div class="info-box">
-      <b data-i18n="votes.info.b">Sur le détail « qui a voté quoi »</b> <span data-i18n="votes.info.text">— la Chambre d'assemblée ne tient pas de registre des votes : le nom de chaque député·e n'est consigné que dans le Hansard, le compte rendu mot pour mot des débats, lors d'un vote par appel nominal. Le détail nominatif ci-dessus vient de ce Hansard, pas d'une estimation. Un vote dont un seul nom ne se rattache pas à la liste des député·e·s n'est pas publié. Le parti affiché est le parti actuel de chaque député·e.</span>
+      <b data-i18n="votes.info.b">Sur le détail « qui a voté quoi »</b> <span data-i18n="votes.info.text">— la Chambre d'assemblée ne tient pas de registre des votes : le nom de chaque député·e n'est consigné que dans le Hansard, le compte rendu mot pour mot des débats, lors d'un vote par appel nominal. Aucun détail nominatif n'est encore publié ici : ce relevé reste à faire. Un vote dont un seul nom ne se rattache pas à la liste des député·e·s n'est pas publié. Le parti affiché est le parti actuel de chaque député·e.</span>
     </div>
 
     <!-- « Comment lire un vote » : bande bleue pédagogique (maquette) -->
@@ -691,79 +691,89 @@ function goToFederal(evt){
     <div class="role-group-title" data-i18n="pers.g1">À l'intérieur de l'Assemblée</div>
     <!-- #role-presidence : la légende de la présence aux votes (page Ministres) y renvoie, parce que
          « la présidence » s'y confondait avec la première ministre (Martin, 22 sept. 2026).
-         Alberta (3 déc. 2026) : titulaires vérifiés sur les sites officiels (assembly.ab.ca et le site de chaque bureau). -->
+         T.-N.-L. (16 déc. 2026) : les 8 titulaires lus sur le site de chaque bureau, un par un.
+         RANG : seule la lieutenante-gouverneure est numérotée par sa source (15e). Aucune autre
+         page officielle ne numérote ses titulaires — les « 12e », « 15e », « 19e » albertains sont partis.
+         GENRE : les pronoms ne sont connus que pour la lieutenante-gouverneure (son site la dit
+         « second female Lieutenant Governor »). Les titres français sont donc ceux des BUREAUX, repris
+         mot à mot de assembly.nl.ca/About/StatOffices-fr.aspx (« Bureaux mandatés par la loi »), et
+         aucune description n'emploie de pronom.
+         ⚠ NE JAMAIS prendre un nom de titulaire sur les pages FRANÇAISES de l'Assemblée : la page
+         française du président nomme encore Derek Bennett, élu en 2021. Les pages françaises servent
+         à la terminologie, jamais aux noms. -->
     <div class="role-card" id="role-presidence">
       <div>
         <div class="role" data-i18n="pers.1.role">Président de la Chambre d'assemblée</div>
-        <h3>Ric McIver</h3>
-        <p data-i18n="pers.1.desc">Élu par ses collègues le 13 mai 2025, 15<sup>e</sup> président de l'Assemblée. Il préside les débats et y fait respecter l'ordre. Député de Calgary-Hays (Parti conservateur uni), mais son rôle de présidence exige la neutralité.</p>
-        <p class="role-source"><a href="https://www.assembly.ab.ca/learn/the-legislative-assembly/roles/speaker-and-presiding-officers" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
+        <h3>Paul Lane</h3>
+        <p data-i18n="pers.1.desc">Élu à la présidence par ses collègues le 3 novembre 2025. Préside les débats et y fait respecter l'ordre. Député indépendant de Mount Pearl - Southlands, mais la présidence exige la neutralité.</p>
+        <p class="role-source"><a href="https://www.assembly.nl.ca/About/Speaker.aspx" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
       </div>
     </div>
 
     <div class="role-group-title" data-i18n="pers.g2">Représentante de la Couronne</div>
     <div class="role-card">
       <div>
-        <div class="role" data-i18n="pers.2.role">Lieutenante-gouverneure de l’Alberta</div>
-        <h3>Salma Lakhani</h3>
-        <p data-i18n="pers.2.desc">19<sup>e</sup> titulaire du poste, en fonction depuis le 26 août 2020. Elle représente le Roi en Alberta et c'est elle qui donne la sanction royale citée dans chaque fiche de projet de loi de ce site.</p>
-        <p class="role-source"><a href="https://www.lieutenantgovernor.ab.ca" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
+        <div class="role" data-i18n="pers.2.role">Lieutenante-gouverneure de Terre-Neuve-et-Labrador</div>
+        <h3>Joan Marie Aylward</h3>
+        <p data-i18n="pers.2.desc">15<sup>e</sup> titulaire du poste, installée le 14 novembre 2023. Elle représente le Roi à Terre-Neuve-et-Labrador et c'est elle qui donne la sanction royale citée dans chaque fiche de projet de loi de ce site.</p>
+        <p class="role-source"><a href="https://www.govhouse.nl.ca/her-honour-the-honourable-joan-marie-aylward/" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
       </div>
+    </div>
       <span class="role-badge" data-i18n="pers.2.badge">Cérémoniel + sanction des lois</span>
     </div>
 
-    <div class="role-group-title" data-i18n="pers.g3">Chiens de garde indépendants — nommés par l'Assemblée, pas par le gouvernement</div>
+    <div class="role-group-title" data-i18n="pers.g3">Chiens de garde indépendants — les « bureaux mandatés par la loi » qui relèvent de la Chambre d'assemblée</div>
     <div class="role-card">
       <div>
-        <div class="role" data-i18n="pers.3.role">Vérificateur général de l’Alberta</div>
-        <h3>Phillip D. Peters</h3>
-        <p data-i18n="pers.3.desc">Examine de façon indépendante les dépenses et la gestion du gouvernement. 12<sup>e</sup> titulaire, en poste depuis le 29 avril 2026.</p>
-        <p class="role-source"><a href="https://www.assembly.ab.ca/learn/the-legislative-assembly/roles/independent-officers-of-the-legislature" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
+        <div class="role" data-i18n="pers.3.role">Bureau du vérificateur général</div>
+        <h3>Denise Hanrahan</h3>
+        <p data-i18n="pers.3.desc">Examine de façon indépendante les dépenses et la gestion du gouvernement. Nommée le 22 avril 2021, pour un mandat de dix ans.</p>
+        <p class="role-source"><a href="https://www.ag.gov.nl.ca/about-us/the-auditor-general/" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
       </div>
       <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
     </div>
     <div class="role-card">
       <div>
-        <div class="role" data-i18n="pers.4.role">Ombudsman et commissaire à l'intérêt public</div>
-        <h3>Kevin Brezinski</h3>
-        <p data-i18n="pers.4.desc">Comme ombudsman, il enquête sur l'administration publique, pas sur les décisions politiques des élu·e·s. Comme commissaire, il enquête sur les actes répréhensibles dans la fonction publique et sur les représailles. Nommé pour cinq ans aux deux fonctions.</p>
-        <p class="role-source"><a href="https://www.assembly.ab.ca/learn/the-legislative-assembly/roles/independent-officers-of-the-legislature" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
+        <div class="role" data-i18n="pers.4.role">Bureau du représentant des citoyens (ombudsman)</div>
+        <h3>Bradley Moss</h3>
+        <p data-i18n="pers.4.desc">Offre un service d'ombudsman pour toute la province : enquête sur l'administration publique, pas sur les décisions politiques des élu·e·s. Assermenté le 1<sup>er</sup> mai 2019 et reconduit pour un deuxième mandat en juin 2025.</p>
+        <p class="role-source"><a href="https://www.citizensrep.nl.ca/aboutus.htm" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
       </div>
       <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
     </div>
     <div class="role-card">
       <div>
-        <div class="role" data-i18n="pers.5.role">Directeur général des élections</div>
-        <h3>Gordon McClure</h3>
-        <p data-i18n="pers.5.desc">Dirige Elections Alberta : élections générales et partielles, référendums et les lois sur le financement politique. En poste depuis novembre 2024.</p>
-        <p class="role-source"><a href="https://www.assembly.ab.ca/learn/the-legislative-assembly/roles/independent-officers-of-the-legislature" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
+        <div class="role" data-i18n="pers.5.role">Bureau du directeur général des élections — <b>par intérim</b></div>
+        <h3>Travis Wooley</h3>
+        <p data-i18n="pers.5.desc">Dirige Elections NL : élections générales et partielles, et les règles sur le financement politique. <b>Poste occupé par intérim.</b> Aucune page d'Elections NL ne nomme de titulaire : ce nom vient du rapport officiel sur la 52<sup>e</sup> élection générale, daté du 14 août 2026.</p>
+        <p class="role-source"><a href="https://www.assembly.nl.ca/business/electronicdocuments/2025GEReport.pdf" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
       </div>
       <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
     </div>
     <div class="role-card">
       <div>
-        <div class="role" data-i18n="pers.6.role">Commissaire à l'éthique</div>
-        <h3>Shawn McLeod</h3>
-        <p data-i18n="pers.6.desc">Applique la loi sur les conflits d'intérêts des député·e·s et tient le registre des lobbyistes. Mandat de cinq ans commencé le 26 mai 2024.</p>
-        <p class="role-source"><a href="https://www.assembly.ab.ca/learn/the-legislative-assembly/roles/independent-officers-of-the-legislature" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
+        <div class="role" data-i18n="pers.6.role">Commissariat aux normes législatives — <b>par intérim</b></div>
+        <h3>Ann Chafe</h3>
+        <p data-i18n="pers.6.desc">Reçoit les déclarations d'intérêts privés des élu·e·s, examine leurs gestes au regard du code de conduite et fait rapport chaque année à la présidence. <b>Poste occupé par intérim.</b> Ne s'occupe pas du lobbyisme : à Terre-Neuve-et-Labrador, c'est une charge distincte.</p>
+        <p class="role-source"><a href="https://www.legislativestandardscomm.gov.nl.ca/about.html" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
       </div>
       <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
     </div>
     <div class="role-card">
       <div>
-        <div class="role" data-i18n="pers.7.role">Commissaire à l'information et à la protection de la vie privée</div>
-        <h3>Diane McLeod</h3>
-        <p data-i18n="pers.7.desc">Protège et fait valoir le droit d'accès à l'information et le droit à la vie privée des Albertain·e·s. En poste depuis le 1<sup>er</sup> août 2022.</p>
-        <p class="role-source"><a href="https://www.assembly.ab.ca/learn/the-legislative-assembly/roles/independent-officers-of-the-legislature" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
+        <div class="role" data-i18n="pers.7.role">Commissariat à l'information et à la protection de la vie privée</div>
+        <h3>Kerry R. Hatfield</h3>
+        <p data-i18n="pers.7.desc">Protège et fait valoir le droit d'accès à l'information et le droit à la vie privée. En poste depuis le 5 décembre 2024.</p>
+        <p class="role-source"><a href="https://www.oipc.nl.ca/about-us/the-commissioner/" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
       </div>
       <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
     </div>
     <div class="role-card">
       <div>
-        <div class="role" data-i18n="pers.8.role">Défenseure des enfants et des jeunes</div>
-        <h3>Terri Pelton</h3>
-        <p data-i18n="pers.8.desc">Défend, un par un et dans l'ensemble, les enfants et les jeunes qui reçoivent certains services du gouvernement. En poste depuis le 1<sup>er</sup> avril 2022.</p>
-        <p class="role-source"><a href="https://www.assembly.ab.ca/learn/the-legislative-assembly/roles/independent-officers-of-the-legislature" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
+        <div class="role" data-i18n="pers.8.role">Bureau du défenseur des enfants et de la jeunesse</div>
+        <h3>Wilma MacInnis</h3>
+        <p data-i18n="pers.8.desc">Défend, un par un et dans l'ensemble, les enfants et les jeunes qui reçoivent certains services du gouvernement. Nommée le 15 juin 2026.</p>
+        <p class="role-source"><a href="https://www.childandyouthadvocate.nl.ca/about-us/your-advocate/" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
       </div>
       <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
     </div>
@@ -783,10 +793,10 @@ function goToFederal(evt){
 
     <div class="section-head" id="sec-lobby"><div><h2 data-i18n="h.lobby">Le registre des lobbyistes</h2><div class="sub" data-i18n="lobby.sub">Qui est payé pour influencer les décisions publiques — et comment le consulter</div></div></div>
     <div class="info-box" style="scroll-margin-top:12px;">
-      <p data-i18n="lobby.body" style="margin:0 0 8px;">Les lobbyistes visés par la loi, payés pour communiquer avec des <b>titulaires de charge publique</b> (ministres, député·e·s, hauts fonctionnaires…) afin d'influencer une décision doivent s'inscrire au <b>registre des lobbyistes de l’Alberta</b>, tenu par le <b>Bureau du commissaire à l'éthique</b>, un bureau indépendant. Les lobbyistes y déclarent pour qui ils travaillent et sur quels sujets.</p>
-      <p data-i18n="lobby.note" style="margin:0 0 10px; color:var(--slate); font-size:12.5px;">Ce site ne recopie pas tout le registre : pour une recherche, passez par l'outil officiel. Mais quand une inscription nomme un projet de loi, on l'affiche sur la page de ce projet. Le registre est relu chaque lundi.</p>
+      <p data-i18n="lobby.body" style="margin:0 0 8px;">Les lobbyistes visés par la loi, payés pour communiquer avec des <b>titulaires de charge publique</b> (ministres, député·e·s, hauts fonctionnaires…) afin d'influencer une décision doivent s'inscrire au <b>registre des lobbyistes de Terre-Neuve-et-Labrador</b>, prévu par la <i>Lobbyist Registration Act</i>. Ils y déclarent pour qui ils travaillent et sur quels sujets. La consultation est gratuite. Un commissaire aux lobbyistes, nommé par le Cabinet, enquête sur les manquements — c'est une charge distincte de celle qui veille à l'éthique des élu·e·s.</p>
+      <p data-i18n="lobby.note" style="margin:0 0 10px; color:var(--slate); font-size:12.5px;">Ce site ne recopie pas le registre : pour une recherche, passez par l'outil officiel. <b>Sa recherche ne permet pas de filtrer par projet de loi</b> — on y cherche par nom de lobbyiste, par client, par organisation ou par plage de dates. Aucune inscription n'est donc affichée sur les pages de projets de loi.</p>
       <div style="font-size:12.5px; display:flex; flex-wrap:wrap; align-items:center; gap:2px 0;">
-        <a href="https://www.albertalobbyistregistry.ca/" target="_blank" rel="noopener" style="color:var(--gold); white-space:nowrap;" data-i18n="lobby.link1">Rechercher dans le registre ↗</a><span style="color:var(--line); margin:0 8px;">·</span><a href="https://www.ethicscommissioner.ab.ca/alberta-lobbyist-registry/" target="_blank" rel="noopener" style="color:var(--gold); white-space:nowrap;" data-i18n="lobby.link3">Commissaire à l'éthique ↗</a>
+        <a href="https://cado.eservices.gov.nl.ca/Lobbyist/LobbyistSearch.aspx" target="_blank" rel="noopener" style="color:var(--gold); white-space:nowrap;" data-i18n="lobby.link1">Rechercher dans le registre ↗</a><span style="color:var(--line); margin:0 8px;">·</span><a href="https://www.gov.nl.ca/gs/registries/lobbyists/" target="_blank" rel="noopener" style="color:var(--gold); white-space:nowrap;" data-i18n="lobby.link3">Le registre, côté gouvernement ↗</a>
       </div>
     </div>
 
@@ -923,7 +933,7 @@ function goToFederal(evt){
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">2</span><span data-i18n="regles.2.h">Sources primaires seulement</span></h2>
-        <p data-i18n="regles.2.p">On cite l'institution elle-même, jamais quelqu'un qui en parle : la <b>Chambre d'assemblée de Terre-Neuve-et-Labrador</b> (assembly.nl.ca) pour les projets de loi, leurs étapes, les votes nominatifs consignés dans son Hansard, les député·e·s et le Conseil exécutif.</p>
+        <p data-i18n="regles.2.p">On cite l'institution elle-même, jamais quelqu'un qui en parle : la <b>Chambre d'assemblée de Terre-Neuve-et-Labrador</b> (assembly.nl.ca) pour les projets de loi, leurs étapes et les député·e·s, et le gouvernement lui-même (gov.nl.ca) pour le Conseil exécutif. Les votes nominatifs ne sont consignés que dans le Hansard, et ne sont pas encore relevés.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">3</span><span data-i18n="regles.3.h">Aucun média</span></h2>
@@ -2088,8 +2098,8 @@ const historiqueLeg = {"courante":null,"presences":{"presences":{}},"pl":{"51":{
    scrapés en direct depuis assembly.nl.ca à chaque exécution.
    La 5e valeur (ID de fiche) est TOUJOURS null ici : /js/members-index.js n'en donne aucun.
    Le rapprochement avec les votes se fera par le nom plié (cleNom, scrapers/nl-commun.js).
-   [Nom complet, District, Région (toujours vide ici), Parti, ID de fiche (null), mandats, Wikipédia, rôle]. Ne pas éditer ce bloc à la main.
-   Généré le 2026-12-16T22:35:55.703Z */
+   [Nom complet, Circonscription, Région (toujours vide ici), Parti, ID de fiche (null), mandats, Wikipédia, rôle]. Ne pas éditer ce bloc à la main.
+   Généré le 2026-12-16T22:47:51.697Z */
 const deputesRaw = [
 ["Riley Balsom","Carbonear - Trinity - Bay de Verde","","PC",null,null,null,null],["Andrea Barbour","St. Barbe - L'Anse aux Meadows","","PC",null,null,null,null],["Mark Butt","Lewisporte - Twillingate","","PC",null,null,null,null],["Helen Conway Ottenheimer","Harbour Main","","PC",null,null,null,null],["Hal Cormier","St. George's - Humber","","PC",null,null,null,null],["Bernard Davis","Virginia Waters - Pleasantville","","LIB",null,null,null,null],["Lisa Dempster","Cartwright - L'Anse au Clair","","LIB",null,null,null,null],["James Dinn","St. John's Centre","","NPD",null,null,null,null],["Paul Dinn","Topsail - Paradise","","PC",null,null,null,null],["Jeff Dwyer","Placentia West - Bellevue","","PC",null,null,null,null],["Lela Evans","Torngat Mountains","","PC",null,null,null,null],["Bettina Ford","Gander","","LIB",null,null,null,null],["Pleaman Forsey","Exploits","","PC",null,null,null,null],["Sherry Gambin-Walsh","Placentia - St. Mary's","","LIB",null,null,null,null],["Mike Goosney","Humber - Gros Morne","","PC",null,null,null,null],["John Hogan","Windsor Lake","","LIB",null,null,null,null],["Fred Hutton","Conception Bay East - Bell Island","","LIB",null,null,null,null],["Eddie Joyce","Humber - Bay of Islands","","IND",null,null,null,null],["Michael King","Burgeo - La Poile","","LIB",null,null,null,null],["Jamie Korab","Waterford Valley","","LIB",null,null,null,null],["Paul Lane","Mount Pearl - Southlands","","IND",null,null,null,null],["Elvis Loveless","Fortune Bay - Cape La Hune","","LIB",null,null,null,null],["Jim McKenna","Fogo Island - Cape Freels","","PC",null,null,null,null],["Loyola O'Driscoll","Ferryland","","PC",null,null,null,null],["Sheilagh O'Leary","St. John's East - Quidi Vidi","","NPD",null,null,null,null],["Lin Paddock","Baie Verte - Green Bay","","PC",null,null,null,null],["Craig Pardy","Bonavista","","PC",null,null,null,null],["Lloyd Parrott","Terra Nova","","PC",null,null,null,null],["Jim Parsons","Corner Brook","","LIB",null,null,null,null],["Pam Parsons","Harbour Grace - Port de Grave","","LIB",null,null,null,null],["Barry Petten","Conception Bay South","","PC",null,null,null,null],["Paul Pike","Burin - Grand Bank","","LIB",null,null,null,null],["Joseph Power","Labrador West","","PC",null,null,null,null],["Keith Russell","Lake Melville","","IND",null,null,null,null],["Sarah Stoodley","Mount Scio","","LIB",null,null,null,null],["Lucy Stoyles","Mount Pearl North","","LIB",null,null,null,null],["Chris Tibbs","Grand Falls-Windsor - Buchans","","PC",null,null,null,null],["Tony Wakeham","Stephenville - Port au Port","","PC",null,null,null,null],["Joedy Wall","Cape St. Francis","","PC",null,null,null,null],["Keith White","St. John's West","","LIB",null,null,null,null]
 ];

@@ -211,7 +211,7 @@ const translations = {
     'h.ministres':"Ministers and MHAs",
     'h.ministres2':"The ministers",
     'min.merged.sub':"The Cabinet, then all 125 MNAs from every party — one search box for both",
-    'min.sub2b':" members of the Executive Council in office (assembly.nl.ca)",
+    'min.sub2b':" members of the Executive Council in office (gov.nl.ca)",
     'min.legende43':"Attendance and bills sponsored: the current legislature only. “n/a” and 0 for anyone who has not yet voted or sponsored a bill in it.",
     'min.restTitle':"The rest of the Assembly",
     'min.restNote':"Every party",
@@ -293,9 +293,9 @@ const translations = {
     // Bills
     'proj.sub':"43rd Legislature — real status as of June 12, 2026 (adjournment)",
     // Votes
-    'votes.sub':"The current General Assembly — counts and names read in the official Hansard",
+    'votes.sub':"The current General Assembly — names are written only in the Hansard, and have not been gathered yet",
     'votes.info.b':"On the \u201cwho voted what\u201d detail",
-    'votes.info.text':"— the House of Assembly keeps no register of votes: each MHA's name is only written in its daily Votes and Proceedings, during a recorded division. The by-member breakdown above comes from those Journals, not an estimate. A vote where even one name can't be matched to the list of MHAs is not published. The party shown is each MHA's current party.",
+    'votes.info.text':"— the House of Assembly keeps no register of votes: each MHA's name is only written in the Hansard, the word-for-word record of the debates, during a recorded division. No by-member breakdown is published here yet: that gathering remains to be done. A vote where even one name can't be matched to the list of MHAs is not published. The party shown is each MHA's current party.",
     // Find your MNA
     'trouve.sub':"125 ridings — full list, real National Assembly data",
     'trouve.info':"These entries come directly from the official list of sitting MHAs at Newfoundland and Labrador's House of Assembly. Some seats may change between updates (resignation, by-election) — this list is a snapshot taken at the last update, not an automatically updated feed.",
@@ -332,26 +332,26 @@ const translations = {
     'pers.sub':"The public roles we hadn't covered yet — real names, real current functions",
     'pers.g1':"Inside the Assembly",
     'pers.g2':"The Crown's representative",
-    'pers.g3':"Independent watchdogs — appointed by the Assembly, not the government",
-    'pers.1.role':"Speaker of the House of Assembly", 'pers.1.desc':"Elected by his colleagues on May 13, 2025, the 15th Speaker of the Assembly. He presides over its debates and keeps order. MLA for Calgary-Hays (United Conservative Party), but the Speaker's role requires neutrality.",
-    'pers.2.role':"Lieutenant Governor of Alberta", 'pers.2.desc':"19th holder of the office, in office since August 26, 2020. She represents the King in Alberta, and she gives the Royal Assent noted on each bill page of this site.",
+    'pers.g3':"Independent watchdogs — the statutory offices that report to the House of Assembly",
+    'pers.1.role':"Speaker of the House of Assembly", 'pers.1.desc':"Elected Speaker by colleagues on November 3, 2025. Presides over the Assembly's debates and keeps order. Independent MHA for Mount Pearl - Southlands, but the Speaker's role calls for neutrality.",
+    'pers.2.role':"Lieutenant Governor of Newfoundland and Labrador", 'pers.2.desc':"15th holder of the office, installed on November 14, 2023. She represents the King in Newfoundland and Labrador, and she gives the Royal Assent noted on each bill page of this site.",
     'pers.2.badge':"Ceremonial + assent to laws",
-    'pers.3.role':"Auditor General of Alberta", 'pers.3.desc':"Independently examines government spending and management. 12th Auditor General, in office since April 29, 2026.",
-    'pers.4.role':"Ombudsman and Public Interest Commissioner", 'pers.4.desc':"As Ombudsman, he investigates matters of administration, not the political decisions of elected officials. As Commissioner, he investigates wrongdoing in the public service and complaints of reprisal. Appointed for five years to both roles.",
-    'pers.5.role':"Chief Electoral Officer", 'pers.5.desc':"Heads Elections Alberta: general elections, by-elections, referendums, and the political finance laws. In office since November 2024.",
-    'pers.6.role':"Ethics Commissioner", 'pers.6.desc':"Administers the conflict-of-interest law for MLAs and keeps the Lobbyist Registry. Five-year term that began May 26, 2024.",
-    'pers.7.role':"Information and Privacy Commissioner", 'pers.7.desc':"Protects and promotes Albertans' rights of access to information and privacy. In office since August 1, 2022.",
-    'pers.8.role':"Child and Youth Advocate", 'pers.8.desc':"Advocates, individually and system-wide, for children and youth who receive certain government services. In office since April 1, 2022.",
+    'pers.3.role':"Office of the Auditor General", 'pers.3.desc':"Independently examines government spending and management. Appointed on April 22, 2021, for a ten-year term.",
+    'pers.4.role':"Office of the Citizens' Representative (ombudsman)", 'pers.4.desc':"Runs a province-wide ombudsman service: investigates matters of administration, not the political decisions of elected officials. Sworn in on May 1, 2019, and reappointed for a second term in June 2025.",
+    'pers.5.role':"Office of the Chief Electoral Officer — <b>acting</b>", 'pers.5.desc':"Heads Elections NL: general elections, by-elections and the political finance rules. <b>Acting.</b> No Elections NL page names a holder: this name comes from the official report on the 52nd general election, dated August 14, 2026.",
+    'pers.6.role':"Commissioner for Legislative Standards — <b>acting</b>", 'pers.6.desc':"Receives MHAs' private-interest disclosures, reviews their conduct under the Code of Conduct and reports each year to the Speaker. <b>Acting.</b> Does not handle lobbying: in Newfoundland and Labrador that is a separate office.",
+    'pers.7.role':"Office of the Information and Privacy Commissioner", 'pers.7.desc':"Protects and promotes the right of access to information and the right to privacy. In office since December 5, 2024.",
+    'pers.8.role':"Office of the Child and Youth Advocate", 'pers.8.desc':"Advocates, individually and system-wide, for children and youth who receive certain government services. Appointed on June 15, 2026.",
     'pers.badge.designee':"Appointed officer",
     'pers.info':"These people hold official public functions and are appointed through a legally defined process — that's what makes the information above public. That doesn't mean everything about them becomes public: I stick to their official function here, as with the rest of the site.",
     'h.lobby':"The lobbyist registry",
     'lobby.sub':"Who's paid to influence public decisions — and how to look it up",
     'pers.source':"Official source →",
-    'lobby.body':"Lobbyists covered by the Act, paid to communicate with <b>public office holders</b> (ministers, MLAs, senior officials…) to influence a decision must register in <b>Alberta's Lobbyist Registry</b>, kept by the <b>Office of the Ethics Commissioner</b>, an independent office. Lobbyists declare who they work for and on what subjects.",
-    'lobby.note':"This site does not copy the whole registry: to search it, use the official tool. But when a registration names a bill, we show it on that bill's page. The registry is read every Monday.",
+    'lobby.body':"Lobbyists covered by the Act, paid to communicate with <b>public office holders</b> (ministers, MHAs, senior officials…) to influence a decision must register in <b>Newfoundland and Labrador's Lobbyist Registry</b>, set up under the <i>Lobbyist Registration Act</i>. They declare who they work for and on what subjects. Searching it is free. A Commissioner of Lobbyists, appointed by Cabinet, investigates breaches — a separate office from the one that oversees MHAs' ethics.",
+    'lobby.note':"This site does not copy the registry: to search it, use the official tool. <b>Its search cannot filter by bill</b> — you search by lobbyist name, client, organization or date range. So no registration is shown on any bill page.",
     'lobby.link1':"Search the registry ↗",
     'lobby.link2':"Registry home ↗",
-    'lobby.link3':"Ethics Commissioner ↗",
+    'lobby.link3':"The registry, government side ↗",
     // Petitions
     'pet.sub':"In Newfoundland and Labrador, on paper only",
     'pet.info':"Each petition above is reproduced as-is from the National Assembly's official list, with a link to the official page where you can find and sign it. The signature count shown is the one recorded at the last update — for the exact, current count, or to sign, use the \u201cFind and sign on assnat.qc.ca\u201d link on each card.",
@@ -394,7 +394,7 @@ const translations = {
     'lp.formule':"<b>88%</b>: out of 100 recorded divisions held since their first vote of the legislature, the person voted in 88 — yea or nay, whichever way.",
     'lp.debut':"The count starts at each person's first vote: someone elected mid-term is not counted absent from votes held before they arrived.",
     'lp.pres':"<b>—</b>: the Speaker of the Assembly*. To stay neutral, the Speaker only votes to break a tie: a low rate would not mean an absence.",
-    'lp.aster2':"** The site rereads the recorded divisions written in the Assembly's Votes and Proceedings and recalculates each person's rate, then the median, the colours and the numbers above. A vote shows up here once its Votes and Proceedings are published.",
+    'lp.aster2':"** Recorded divisions are written only in the Assembly's Hansard, in prose. <b>None have been gathered yet</b>: until that is done, the rates above stay at \"n/d\".",
     'lp.aster':"* The Speaker of the Assembly is not the same as the Premier: the Speaker runs the debates and stays neutral, while the Premier heads the government and votes like the other members. <a href=\"/lexique#role-presidence\">See the Assembly's presidency in the Glossary →</a>",
     'lp.nd':"<b>n/a</b>: no recorded vote for this person.",
     'lp.officiel':"This is not an official measure: the Assembly does not publish attendance, and a missed vote does not tell why.",
@@ -449,7 +449,7 @@ const translations = {
     'regles.1.h':"No invented data",
     'regles.1.p':"This is rule number one. If a piece of information is missing, the field stays empty or the site says so. We do not guess and we do not fill in.",
     'regles.2.h':"Primary sources only",
-    'regles.2.p':"We quote the institution itself, never someone talking about it: Newfoundland and Labrador's <b>House of Assembly</b> (assembly.nl.ca) for bills, their stages, the recorded divisions written in its Votes and Proceedings, the MHAs and the Executive Council.",
+    'regles.2.p':"We quote the institution itself, never someone talking about it: Newfoundland and Labrador's <b>House of Assembly</b> (assembly.nl.ca) for bills, their stages and the MHAs, and the government itself (gov.nl.ca) for the Executive Council. Recorded divisions are written only in the Hansard, and have not been gathered yet.",
     'regles.3.h':"No news media",
     'regles.3.p':"Nothing is taken from the media. Everything comes from documents published by the institutions themselves.",
     'regles.4.h':"We respect a website's refusal",
@@ -882,7 +882,7 @@ function applyAssemblyState(){
 }
 
 /* LA BASCULE DE LANGUE EN DRAPEAUX (reprise du N.-B. par l'Alberta, 3 déc. 2026).
-   Une seule case, celle de l'AUTRE langue. L'Newfoundland and Labrador y mettait le drapeau franco-albertain côté FR
+   Une seule case, celle de l'AUTRE langue. L'Alberta y mettait le drapeau franco-albertain côté FR
    et le drapeau albertain côté EN, découpés dans les fichiers officiels d'alberta.ca.
    ⚠ T.-N.-L. (Martin, 16 déc. 2026) : « les Franco-Terreneuviens ont un drapeau différent de
    l'anglais ». Les deux images albertaines sont RETIRÉES. Le drapeau provincial est officiel
@@ -3607,7 +3607,7 @@ function renderDeputes(filter){
       .sort((a, b) => ((CHEFS_OPPOSITION.indexOf(a.name) + 1 || 99) - (CHEFS_OPPOSITION.indexOf(b.name) + 1 || 99)) || a.name.localeCompare(b.name, 'fr')) }))
     .filter(g => g.members.length);
   const nameLabel = isEn ? 'Name' : 'Nom';
-  const ridingLabel = deputes.some(d => d.region) ? (isEn ? 'District — region' : 'District — région') : (isEn ? 'District' : 'District');   // Alberta : pas de région
+  const ridingLabel = deputes.some(d => d.region) ? (isEn ? 'District — region' : 'Circonscription — région') : (isEn ? 'District' : 'Circonscription');   // EN « District » (Members/members.aspx) ; FR « Circonscription » (glossaire francais officiel, VisitLearn/Glossary-fr.aspx) : « district » n'existe pas en francais.
   const followColLabel = isEn ? 'Follow' : 'Suivre';
   const seatWord = isEn ? 'shown' : 'affiché·e·s';
   el.innerHTML = `<div class="dep-table">
@@ -4288,13 +4288,13 @@ async function remplirLobby(id, carte){
   bloc.className = 'bill-lobby';
   bloc.innerHTML = `<h4>${isEn ? 'Lobbying declared on this bill' : 'Lobbying déclaré sur ce projet'}</h4>
     <p class="bl-intro">${isEn
-      ? 'What lobbyists entered about this bill in Alberta’s Lobbyist Registry, in their own words. A registration says who is lobbying and on what, never what was said.'
-      : 'Ce que des lobbyistes ont inscrit au registre des lobbyistes de l’Alberta à propos de ce projet, dans leurs mots (le registre n’existe qu’en anglais). Une inscription dit qui fait du lobbying et sur quoi, jamais ce qui s’est dit.'}</p>
+      ? 'What lobbyists entered about this bill in Newfoundland and Labrador’s Lobbyist Registry, in their own words. A registration says who is lobbying and on what, never what was said.'
+      : 'Ce que des lobbyistes ont inscrit au registre des lobbyistes de Terre-Neuve-et-Labrador à propos de ce projet, dans leurs mots (le registre n’existe qu’en anglais). Une inscription dit qui fait du lobbying et sur quoi, jamais ce qui s’est dit.'}</p>
     <p class="bl-note">${isEn
       ? 'Work in progress: each registration is matched to a bill from the number and title the lobbyist entered. Some matches may still be off. We’re working on it.'
       : 'Section en rodage : chaque inscription est reliée à un projet de loi d’après le numéro et le titre inscrits par le lobbyiste. Il peut rester des erreurs de rattachement. On y travaille.'}</p>
     <ul>${items}</ul>
-    <p class="bl-source">${isEn ? 'Source:' : 'Source :'} <a href="${esc(donnees.source)}" target="_blank" rel="noopener">${isEn ? 'Alberta Lobbyist Registry' : 'registre des lobbyistes de l’Alberta'} ↗</a>${isEn ? ', read on' : ', lu le'} ${date(donnees.lu)}.</p>`;
+    <p class="bl-source">${isEn ? 'Source:' : 'Source :'} <a href="${esc(donnees.source)}" target="_blank" rel="noopener">${isEn ? 'Lobbyist Registry' : 'registre des lobbyistes'} ↗</a>${isEn ? ', read on' : ', lu le'} ${date(donnees.lu)}.</p>`;
   // Après la mention « résumé généré par IA », qui ne s'applique pas au registre.
   carte.appendChild(bloc);
 }
