@@ -658,7 +658,6 @@ html:not([lang="en"]) .maple-flip:not(.is-red){color:var(--nb-rouge-encre);}
 html.entete-etroite #dq-topbar .brand .maple-flip,
 html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
 
-
 /* ---------- LES VILLES, EN PASTILLE (Martin, 9 novembre 2026) ----------
    Le menu est sorti de la barre d'onglets pour revenir à côté du nom du site, comme chez
    DossierQuébec. Deux raisons : il ne mène pas à une section du site mais à d'AUTRES sites, et
@@ -674,42 +673,14 @@ html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
 .brand .villes-menu[open] .city-flip{background:var(--nb-rouge); color:#fff;}
 .brand .villes-menu ul{left:0; right:auto;}
 
-
 /* ---------- « REPRÉSENTEZ VOTRE VILLE » (9 novembre 2026) ----------
    Le tableau des quinze villes et les quatre états relevés le 8 novembre : permission écrite
    exigée, accès bloqué, rien de publié depuis 2023, procès-verbaux numérisés. Une ville sans
    marque se livre telle quelle — on ne décore pas ce qui va bien. */
 .rtv-menu{border-top:1px solid var(--line-soft); padding:12px 0 4px;}
 .rtv-menu-titre{cursor:pointer; font-weight:700; font-family:var(--nb-titre); font-size:17px; color:var(--ink);}
-.rtv-villes{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:10px;}
-.rtv-villes th{
-  text-align:left; padding:6px 8px; font-size:11px; font-weight:700;
-  letter-spacing:.08em; text-transform:uppercase; color:var(--slate);
-  border-bottom:1px solid var(--line-soft);
-}
-.rtv-villes td{padding:7px 8px; border-bottom:1px solid var(--line-soft);}
-.rtv-villes th:first-child, .rtv-villes td:first-child{width:34px; color:var(--slate);}
-.rtv-villes th:last-child, .rtv-villes td:last-child{text-align:right; white-space:nowrap;}
-.rtv-villes-titre{margin:16px 0 0; font-size:14px;}
-.rtv-archaique-legende{display:block; margin-top:4px; font-weight:400; font-size:12px; color:var(--slate);}
-
-/* Les étiquettes d'état. */
-.rtv-etat{
-  display:inline-block; padding:1px 6px; border:1px solid currentColor;
-  font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
-  white-space:nowrap; text-decoration:none;
-}
-.rtv-permission .rtv-etat{background:var(--nb-jaune); color:var(--sur-clair); border-color:var(--sur-clair);}
-.rtv-bloquee .rtv-etat{color:var(--nb-rouge-encre); border-color:var(--nb-rouge-encre);}
-.rtv-bloquee td{color:var(--slate);}
-.rtv-barree td{color:var(--slate); text-decoration:line-through;}
-.rtv-barree .rtv-etat{color:var(--slate); border-color:var(--slate);}
 .rtv-archaique td{background:var(--paper);}
 .rtv-archaique-puce{display:inline-block; width:12px; height:12px; background:var(--paper); border:1px solid var(--line-soft); vertical-align:-2px;}
-.rtv-legende{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:7px; font-size:12.5px; color:var(--slate);}
-.rtv-legende .rtv-etat{margin-right:7px;}
-.rtv-legende li{text-decoration:none;}
-
 
 /* ---------- LA BASCULE DE LANGUE EN DRAPEAUX (Martin, 9 nov. 2026) ----------
    Une case, celle de l'autre langue (posée par commun/dq.js) : FR = drapeau franco-terreneuvien (à fournir),
@@ -721,7 +692,6 @@ html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
 .lang-drapeaux .lg-drapeau{display:block; height:14px; width:auto; box-shadow:0 0 0 1px rgba(0,0,0,.15);}
 .lang-drapeaux:hover{border-color:var(--gold);}
 .lang-drapeaux:hover .lg{color:var(--gold);}
-
 
 /* ---------- LE DESIGN ANGLAIS : LE DRAPEAU DU NOUVEAU-BRUNSWICK (Martin, 9 nov. 2026) ----------
    ALBERTA : l'anglais prend le bleu (#a85512) et l'or (#f78e43) officiels du drapeau de
@@ -953,16 +923,6 @@ html.etroit .city-flip{padding:0 6px;}
 /* Page S'impliquer : la liste des autres façons. */
 .benevoles-autres{margin:14px 0 0; padding-left:20px; max-width:68ch;}
 .benevoles-autres li{margin:0 0 10px; line-height:1.5;}
-
-/* Représentez votre ville, téléphone : le tableau des 15 villes tient dans l'écran ; les marques
-   Permission / Bloquée passent sous le prix (audit de Clara, 5 déc. 2026). */
-@media (max-width:640px){
-  .rtv-villes{table-layout:fixed;}
-  .rtv-villes th:first-child, .rtv-villes td:first-child{width:24px; padding-left:0; padding-right:4px;}
-  .rtv-villes th, .rtv-villes td{padding-left:4px; padding-right:4px; overflow-wrap:anywhere;}
-  .rtv-villes th:last-child, .rtv-villes td:last-child{white-space:normal; width:92px;}
-  .rtv-villes td:last-child .rtv-etat{display:table; margin:4px 0 0 auto;}
-}
 
 /* Accueil, téléphone : les chiffres clés montent juste sous le grand titre (audit de Clara, 5 déc. 2026).
    L'affiche se « dissout » (display:contents) pour que ses blocs et la bande de chiffres s'ordonnent

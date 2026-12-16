@@ -450,7 +450,6 @@ const translations = {
     'promo.h':"Follow the bills that matter to you",
     'promo.p':"No password: a link arrives by email. Up to 3 bills followed in My file.",
     'apercu.voirtout':"See all →",'apercu.source':'Official source: <a href="https://www.assembly.nl.ca/" target="_blank" rel="noopener">assembly.nl.ca</a>',
-    'commandite.villes':"Lethbridge, Red Deer, Medicine Hat… still without coverage",
     'commandite.sur':"Sponsorship",'commandite.h':"Sponsor your city",'commandite.p':"Open the follow-up of your city's council: agendas, votes and resolutions in plain language. A local sponsorship funds a city's coverage.",'commandite.cta':"Sponsor →",
     'promo.diss':"The bills of the 43rd legislature died when the Assembly was dissolved on August 27: following will resume with the first bills of the new legislature, convened on November 17, 2026.",
     'promo.compte.h':"Your account",
