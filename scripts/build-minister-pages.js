@@ -2,7 +2,7 @@
 //
 // Chaque page est ministres.html (en-tête, menu, pied de page, dq.js) dont la vue Ministres est
 // remplacée par la fiche de la personne, entièrement écrite dans le HTML : fonctions, parti,
-// circonscription, projets de loi parrainés, présence aux votes, mandats, promesses de son parti
+// circonscription, projets de loi parrainés, présence aux votes, mandats
 // qui touchent son ministère, coordonnées, et biographie + photo tirées de Wikipédia / Commons
 // (data/site/ministresWiki.json, refait par scripts/ministres-wiki.js). commun/dq.js voit la vue
 // « ministre » (viewFromPath) et laisse la fiche telle quelle ; le texte anglais est dans la page
@@ -61,25 +61,6 @@ export const LEG_EN = LEG + ({ 1: 'st', 2: 'nd', 3: 'rd' }[(LEG % 100 >= 11 && L
 export const deux = (fr, en) => `<span class="fr-txt">${fr}</span><span class="en-txt">${en}</span>`;
 export const PARTIS = { UCP: ['Parti conservateur uni', 'United Conservative Party'], NPD: ['Nouveau Parti démocratique', 'New Democratic Party'], PTP: ['Parti tory progressiste', 'Progressive Tory Party'], IND: ['Indépendant·e', 'Independent'] };
 
-// Ministère → thèmes de promesses. Prudent : seulement des correspondances franches, sur le titre
-// du ministère (pas sur « responsable de la région de… »).
-const THEMES = [
-  [/finances/i, ['Finances publiques', 'Fiscalité']],
-  [/transports/i, ['Transport']],
-  [/infrastructures/i, ['Infrastructures']],
-  [/santé|services sociaux/i, ['Santé']],
-  [/aînés/i, ['Aînés']],
-  [/éducation/i, ['Éducation']],
-  [/immigration/i, ['Immigration']],
-  [/culture/i, ['Culture']],
-  [/environnement|climat/i, ['Environnement']],
-  [/énergie/i, ['Énergie']],
-  [/agriculture/i, ['Agriculture']],
-  [/famille/i, ['Famille']],
-  [/habitation|logement/i, ['Logement']],
-  [/justice/i, ['Justice']],
-  [/économie/i, ['Économie']],
-];
 
 // Pastille de présence (partagée avec scripts/build-chefs-opposition.js).
 export function classeurPresence(deputes, presences) {
@@ -107,7 +88,6 @@ export function construirePagesMinistres() {
   const classePresence = classeurPresence(deputes, presences);
   const historique = lire('data/site/historiqueLeg.json', {});
   const parrains = lire('data/site/billsParrains.json', []);
-  const promesses = lire('data/site/promises.json', []).filter((p) => !p.draft);
   const wiki = lire('data/site/ministresWiki.json', {});
   const brut = new Map((lire('data/bills.json', { bills: [] }).bills ?? []).map((b) => [b.id, b]));
   const affiches = new Map(lire('data/site/bills.json', []).map((b) => [b.id, b]));
@@ -136,8 +116,6 @@ export function construirePagesMinistres() {
     const att = assnatId ? presences[assnatId] : null;
     const passees = assnatId ? historique.presences?.[assnatId] : null;
     const courriel = courrielDe.get(norm(m.name));
-    const themes = [...new Set(THEMES.filter(([re]) => roles.some((r) => /^(vice-)?(premi[eè]re? )?ministre (des?|du|de la|de l’|de l'|délégu)/i.test(r) && re.test(r))).flatMap(([, t]) => t))];
-    const proms = promesses.filter((p) => p.party === m.party && themes.includes(p.theme)).slice(0, 8);
 
     // Biographie composée à partir des faits de Wikidata (jamais le texte de l'article).
     const bioFr = [], bioEn = [];

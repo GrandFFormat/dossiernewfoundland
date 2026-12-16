@@ -18,7 +18,7 @@
 // fonction de rendu tourne APRÈS chargerDonnees(), et celles dont la vue n'est pas sur la page
 // sortent immédiatement (voir les gardes en tête de chacune).
 let ministers = [], bills = [], votes = [], presences = {}, historiqueLeg = {}, deputesRaw = [],
-    deputeEmails = {}, newsItems = [], petitions = [], promises = [], stats = null, journal = [];
+    deputeEmails = {}, newsItems = [], petitions = [], stats = null, journal = [];
 
 // Dérivés des précédents, recalculés une fois les fichiers arrivés.
 let deputes = [], deputeById = new Map(), voteById = new Map();
@@ -41,7 +41,6 @@ const _remplir = {
   deputeEmails: (v) => { deputeEmails = v; },
   newsItems: (v) => { newsItems = v; },
   petitions: (v) => { petitions = v; },
-  promises: (v) => { promises = v; },
   stats: (v) => { stats = v; },
   journal: (v) => { journal = v; },
 };
@@ -310,30 +309,6 @@ const translations = {
     'diss.p2':"Direct consequence: <b>every bill that had not been assented to died with it.</b> They will have to start over before the new Assembly, convened on <b>November 17, 2026</b>. What remains here is the full record of the 43rd legislature: the laws that passed, how each member voted, and the bills that did not make it.",
     'diss.p3':"<em>We can't wait for these bills to come in either, la la!</em>",
     'diss.cta':"What the parties are promising →",
-    'prom.l1':"What they promise,",
-    'prom.l2':"what they'll do with it.",
-    'prom.sub':"The parties' commitments for the October 5, 2026 election, each with its source. <b>No verdict is issued here</b> — as the new Assembly legislates, each promise will be placed next to what was actually done.",
-    'h.promesses':"Election promises",
-    'prom.lex':"The parties' commitments for the October 5, 2026 election, each with its source — and, as the new Assembly legislates, what was actually done about them. No verdict: the promise and the action, side by side.",
-    'prom.lex.cta':"See the promises →",
-    'prom.byparty':"By party",
-    'prom.bytheme':"By topic",
-    'prom.method':"Our method:",
-    'prom.m1':"Exact quote",
-    'prom.m2':"Source linked",
-    'prom.m3':"No judgment",
-    'prom.caq':"Only one source is accepted here: the <b>party's own official documents</b>, quoted word for word. <b>Every concrete commitment found there</b>, and the <b>Coalition avenir Québec</b> does not appear at all — its website asks automated tools like ours not to read it, and we honour that request rather than work around it.",
-    'prom.meth.h':"Where these promises come from",
-    'prom.meth.1':"<b>From the parties themselves.</b> Every quote is taken from a document the party published — an electoral platform or a campaign announcement — and reproduced word for word. A quote that cannot be found verbatim in the source is rejected automatically. The “See the source” link on each card leads to the original.",
-    'prom.meth.2':"<b>Everything concrete each party has published.</b> Commitments are picked out automatically: amounts, targets, deadlines, things created or abolished. Nothing here ranks them by importance. A commitment stated with nothing concrete may be missing. The number of cards varies from party to party: it reflects how much text each one has published.",
-    'prom.meth.3':"<b>The period covered is not the same for everyone.</b> Québec solidaire, the Liberal Party and the Conservative Party publish a full platform, read in its entirety. The Parti Québécois does not: its commitments are read from its campaign announcements since the August 27 dissolution.",
-    'prom.meth.4':"<b>The Coalition avenir Québec is absent.</b> It has published commitments on its website, but that site asks automated tools not to read it. We do not work around that request. It will be added as soon as a readable source exists.",
-    'prom.meth.5':"<b>Nothing is taken from the news media.</b> A commitment announced at a press conference but never published by the party does not appear here. Quebec news organizations have opted their content out of AI use, and our permission requests remain unanswered.",
-    'prom.meth.fin':"In short: an absence from this list says nothing about what a party thinks. For the full list, follow the link to the source.",
-    'prom.ail.h':"Comparison tools from news outlets",
-    'prom.ail.p':"Several newsrooms have built their own promise comparison tools, with resources we do not have. <b>We do not reproduce their content</b>: these outlets have opted their material out of AI use, and our permission requests remain unanswered. We respect that choice. But a link is not a reproduction — so here they are, because they will be useful to you.",
-    'prom.next.h':"And after October 5?",
-    'prom.next.p':"The new Assembly sits from <b>November 17, 2026</b>. From then on, every bill introduced will be placed next to the promise it matches — and the absence of a bill on a commitment will be just as visible. That is the follow-up nobody does past election week.",
     'dissp.h':"⚠️ These bills never became law",
     'dissp.p':"The Assembly was dissolved on <b>August 27, 2026</b>. Any bill that had not been <b>assented to</b> therefore <b>died on the Order Paper</b> — that is the Assembly's official term. On the cards we say it plainly: <b>“dead on arrival”</b> if the bill never got past introduction, <b>“died along the way”</b> if it got further. Either way, it must start over before the new Assembly (November 17, 2026). Bills marked “Assented to” did become law.",
     'cal.p1':"The Assembly doesn't sit year-round. Its Standing Orders set two working periods: a spring period starting the 2nd Tuesday of February (16 weeks, plus 2 intensive weeks), and a fall period starting the 3rd Tuesday of September (10 weeks, plus 2 intensive weeks). Outside these periods the Assembly is adjourned — barring a special sitting called by the Premier.",
@@ -395,14 +370,12 @@ const translations = {
     'sujet.ministres':"Alberta ministers and MLAs",
     'sujet.projets':"Alberta bills",
     'sujet.votes':"Recorded divisions at the Legislative Assembly",
-    'sujet.promesses':"2026 election promises",
     'sujet.lexique':"Legislative Assembly glossary",
     'fil.accueil':"Home",
     'fil.rtv':"Represent your city",
     'fil.ministres':"Ministers and MLAs",   // N.-B.
     'fil.projets':"Bills",
     'fil.votes':"Votes",
-    'fil.promesses':"Promises",
     'fil.lexique':"Glossary",
     'fil.bd':"Site updates",
     'nav.mondossier':"My file",
@@ -468,8 +441,6 @@ const translations = {
     'archhero.l1':"The archives,",
     'archhero.l2':"legislature by legislature.",
     'archhero.sub':"Bills and recorded votes of past legislatures, as they stood at the last sitting. <b>Nothing changes afterwards.</b>",
-    'arch.prom.h':"2026 election promises",
-    'arch.prom.p':"The parties' commitments for the 5 October 2026 election, each with its official source.",
     'arch.min.h':"Former ministers of the Legault and Fréchette governments",
     'arch.min.p':"One profile per minister of the 43rd Legislature (2022-2026): roles, bills sponsored and vote attendance.",
     'projets.tousvotes':"All recorded votes, motions included →",
@@ -485,8 +456,6 @@ const translations = {
     'regles.3.p':"Nothing is taken from the media. Everything comes from documents published by the institutions themselves.",
     'regles.4.h':"We respect a website's refusal",
     'regles.4.p':"If a website asks automated tools not to read it, we do not read it, even when it would be technically possible. We also keep a slow pace: ten seconds between two reads on assembly.nl.ca, even though the site asks for nothing. We never work around a CAPTCHA or an anti-bot protection. When access is blocked, we write to the organization to ask for permission.",
-    'regles.5.h':"Promises are quoted word for word",
-    'regles.5.p':"Every promise is an exact quote from the party's document. A quote that cannot be found as is in the source is rejected automatically, and so is a quote cut off mid-word. Every card carries a “See the source” link to the original document. This safeguard exists because, in the very first batch, two promises out of four were wrong.",
     'regles.6.h':"The same rule for every party",
     'regles.6.p':"We publish every concrete commitment each party has put on its website, with no cap and no ranking by importance. The number of cards varies from party to party: it reflects what each one has published, not a choice made by the site.",
     'regles.7.h':"No verdict",
@@ -607,13 +576,6 @@ const translations = {
     'rm.9.p':"The current keyword search looks through titles and the AI summaries generated from the full text (see the item above), but not the full text itself. A very specific word that only appears in the bill's actual text (not in the summary) won't surface anything yet. Indexing the full text for search is a separate project from the summary itself.",
     'rm.10.h':"Minister rating system (report card by issue)",
     'rm.10.p':"Discussed, then deliberately dropped: it would shift the site from \u201cI report verifiable facts\u201d to \u201cI pass judgment on real people,\u201d without a solid methodology behind it. Kept here for the record, not as an active task.",
-    'rm.11.h':"Campaign promises vs. government actions — for all parties",
-    'rm.11.p':"Proof of concept below. Non-negotiable rule if this gets generalized: never a \u201ckept / broken\u201d verdict written by me — only the promise and the action, each sourced, placed side by side so the reader can judge for themselves. This has to cover the platform of <b style=\"color:var(--ink)\">every party represented in the Assembly</b> (CAQ, PLQ, PQ, QS, PCQ), not just the one in power — otherwise the site would look like it's only scrutinizing one party, which would be unfair and would hurt the credibility of the whole site.",
-    'rm.11.r1':"No verdict from me here — just the promise as reported, and the government action as reported, each with its source. It's up to you to judge whether one answers the other.",
-    'rm.11.t1':"Reported promise", 'rm.11.t2':"Reported government action",
-    'rm.11.t3':"During the CAQ leadership race, Christine Fréchette promised to reopen the Québec Experience Program (PEQ) for two years, with a grandfather clause for immigrants already in Québec when it closed. <a href=\"https://www.lapresse.ca/actualites/politique/2026-04-21/nouveau-conseil-des-ministres/christine-frechette-promet-un-souffle-nouveau-a-son-gouvernement.php\" target=\"_blank\" rel=\"noopener\" onclick=\"event.stopPropagation()\">Source →</a>",
-    'rm.11.t4':"On April 21, 2026, responsibility for implementing this PEQ reopening was given to François Bonnardel, appointed Minister of Immigration. <a href=\"https://www.lapresse.ca/actualites/politique/2026-04-21/nouveau-conseil-des-ministres/christine-frechette-promet-un-souffle-nouveau-a-son-gouvernement.php\" target=\"_blank\" rel=\"noopener\" onclick=\"event.stopPropagation()\">Source →</a>",
-    'rm.11.r2':"Objective status: responsibility assigned. No concrete bill or order-in-council found yet confirming implementation — to be checked as future sessions unfold.",
     'rm.12.h':"By-MNA vote detail (who voted what)",
     'rm.12.p':"Done: all 735 recorded votes from the 3 sessions of the 43rd Legislature, with each MNA's name and party for every vote (Yea/Nay/Abstention) — on top of the totals already shown before. Scraped directly from the official registry's detail pages (one per vote), not an estimate. Open “View names by MNA” on any vote in the Votes tab for a real example.",
     'rm.12.r1':"<b style=\"color:var(--ink)\">Matching to bills:</b> 64 of the 735 votes are automatically linked to the right bill in the Bills tab, always verifying the title — even when only one candidate exists for a given number (a real collision was found and fixed: the different 2023 Bill 10 had first been wrongly linked to the 2026 Bill 10 simply because the old one had been excluded from tracking). The rest are procedural motions with no associated bill, or bills already fully enacted and therefore outside this site's tracked “current business” scope.",
@@ -834,7 +796,6 @@ function applyLanguage(){
   renderApercuPetitions();
   renderNews();
   renderChallenged();
-  renderPromises();
   renderJournal();
   document.querySelectorAll('.snooze-pill').forEach(pill=>{
     // La pastille de l'intro compacte (#introCompact) n'a pas de <span> imbriqué
@@ -3216,184 +3177,6 @@ async function adminReset(billId){
   renderAdminFlagCounts();
 }
 
-/* Promesses électorales — promesse et action côte à côte, sans verdict.
-   La colonne « action » reste vide tant que la nouvelle Assemblée n'a pas
-   légiféré (17 nov. 2026) ; elle se remplira à partir des projets de loi
-   déjà scrapés. Le vide est lui aussi une information. */
-/* Couleurs de sujet. Les thèmes courants ont une couleur fixe ; tout nouveau
-   thème ajouté dans data/promises.json reçoit automatiquement une couleur
-   stable de la palette de secours (dérivée du nom, donc toujours la même). */
-const themeColors = {
-  'Santé':'#E23A3A', 'Logement':'#0E4FC1', 'Transport':'#1E9E5A',
-  'Finances publiques':'#FFD24D', 'Éducation':'#FF7B33', 'Environnement':'#12429B',
-  'Économie':'#7C5CD6', 'Famille':'#D4537E', 'Culture':'#00A5CF',
-  'Immigration':'#B45309', 'Énergie':'#0891B2', 'Justice':'#6B7280', 'Agriculture':'#84A31E', 'Aînés':'#7C3AED', 'Fiscalité':'#A16207', 'Infrastructures':'#475569',
-};
-const themeFallback = ['#8B5CF6','#0891B2','#C2410C','#4D7C0F','#BE185D','#0F766E'];
-function themeColor(t){
-  if(themeColors[t]) return themeColors[t];
-  let h = 0; for(let i=0; i<String(t).length; i++) h = (h*31 + String(t).charCodeAt(i)) % 9973;
-  return themeFallback[h % themeFallback.length];
-}
-// Noir ou blanc selon la luminance du fond — marche aussi pour les couleurs de secours.
-function readableOn(hex){
-  const c = String(hex).replace('#','');
-  const r = parseInt(c.slice(0,2),16), g = parseInt(c.slice(2,4),16), b = parseInt(c.slice(4,6),16);
-  return (0.299*r + 0.587*g + 0.114*b) > 150 ? '#131313' : '#fff';
-}
-
-let promParty = 'tous';
-let promTheme = 'tous';
-// Levé par init juste avant son propre renderPromises(). Avant, un clic sur un filtre (écrit dans
-// le HTML par le build) redessinait tout avec une liste encore vide : « Tous 0 », des rangées qui
-// rétrécissent, « Aucune promesse » au-dessus de la liste du build. Le choix est retenu, et
-// appliqué dès que les données sont là.
-let promPret = false;
-function setPromParty(p){ promParty = p; renderPromises(); }
-function setPromTheme(t){ promTheme = t; renderPromises(); }
-
-// Construit les deux rangées de filtres à partir des données elles-mêmes :
-// à mesure que des promesses sont ajoutées, les partis et sujets apparaissent
-// tout seuls — rien à maintenir à la main.
-function renderPromFilters(){
-  const isEn = currentLang === 'en';
-  const partyEl = document.getElementById('promPartyFilters');
-  const themeEl = document.getElementById('promThemeFilters');
-  const tous = isEn ? 'All' : 'Tous';
-  // Les boutons portent TOUJOURS la couleur (parti ou sujet) : on reconnaît
-  // d'un coup d'œil. La sélection se marque par la classe .qf-sel (ombre dure),
-  // pas par la couleur — sinon on perdrait le repère visuel.
-  // Compteurs CROISÉS : le nombre affiché sur un bouton de parti tient compte du
-  // sujet sélectionné, et inversement. Sinon le chiffre ne correspondrait pas aux
-  // cartes visibles à l'écran. Un « 0 » est donc possible et il est honnête : ce
-  // parti n'a rien dans ce sujet parmi ce qu'on a trouvé dans ses documents
-  // (plus de plafond par parti depuis le 5 oct. 2026).
-  const nb = (f) => promises.filter(f).length;
-  const compteur = (n) => ` <span class="qf-n">${n}</span>`;
-
-  if(partyEl){
-    const partis = [...new Set(promises.map(p => p.party))];
-    const sousTheme = (p) => promTheme === 'tous' || p.theme === promTheme;
-    partyEl.innerHTML = [['tous', tous], ...partis.map(x => [x, x])].map(([k, label]) => {
-      const sel = promParty === k;
-      const n = k === 'tous' ? nb(sousTheme) : nb(p => p.party === k && sousTheme(p));
-      const zero = n === 0 ? ' qf-zero' : '';
-      if(k === 'tous') return `<button class="qf-btn ${sel ? 'active' : ''}${zero}" onclick="setPromParty('tous')">${label}${compteur(n)}</button>`;
-      const bg = partyColors[k] || '#8B8578';
-      return `<button class="qf-btn ${sel ? 'qf-sel' : ''}${zero}" style="background:${bg}; color:${partyText(k)};" onclick="setPromParty('${k}')">${label}${compteur(n)}</button>`;
-    }).join('');
-    // « Médias » à la suite des partis : ce n'est PAS un filtre, c'est un renvoi
-    // vers les comparateurs des salles de rédaction, en bas de page. Il est posé
-    // ici parce que c'est là que regarde quelqu'un qui compare — mais il doit se
-    // distinguer des partis, sinon on croit à un filtre qui ne filtre rien :
-    // d'où le trait pointillé, l'absence de couleur de parti et la flèche.
-    partyEl.innerHTML += `<button class="qf-btn qf-renvoi" onclick="allerAuxComparateurs()" title="${isEn
-      ? 'Comparison tools built by newsrooms, at the bottom of the page'
-      : 'Les comparateurs des salles de rédaction, en bas de page'}">${isEn ? 'Media' : 'Médias'}${compteur(4)} ↓</button>`;
-  }
-  if(themeEl){
-    const sujets = [...new Set(promises.map(p => p.theme))].sort();
-    const sousParti = (p) => promParty === 'tous' || p.party === promParty;
-    themeEl.innerHTML = [['tous', tous], ...sujets.map(x => [x, x])].map(([k, label]) => {
-      const sel = promTheme === k;
-      const esc = String(k).replace(/'/g, "\\'");
-      const n = k === 'tous' ? nb(sousParti) : nb(p => p.theme === k && sousParti(p));
-      const zero = n === 0 ? ' qf-zero' : '';
-      if(k === 'tous') return `<button class="qf-btn ${sel ? 'active' : ''}${zero}" onclick="setPromTheme('tous')">${label}${compteur(n)}</button>`;
-      const bg = themeColor(k);
-      return `<button class="qf-btn ${sel ? 'qf-sel' : ''}${zero}" style="background:${bg}; color:${readableOn(bg)};" onclick="setPromTheme('${esc}')">${label}${compteur(n)}</button>`;
-    }).join('');
-  }
-}
-
-// Renvoi vers les comparateurs des médias, en bas de la page Promesses.
-function allerAuxComparateurs(){
-  const el = document.getElementById('prom-ailleurs');
-  if(el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function renderPromises(){
-  if(!document.getElementById('promisesList')) return;   // vue absente de cette page
-  if(!promPret) return;   // données pas encore là : filtres et liste du build restent tels quels
-  const el = document.getElementById('promisesList');
-  if(!el) return;
-  const isEn = currentLang === 'en';
-  renderPromFilters();
-  const liste = promises.filter(p =>
-    (promParty === 'tous' || p.party === promParty) &&
-    (promTheme === 'tous' || p.theme === promTheme));
-  const titreEl = document.getElementById('promResultTitle');
-  const noteEl = document.getElementById('promResultNote');
-  if(titreEl) titreEl.textContent = promParty === 'tous' && promTheme === 'tous'
-    ? (isEn ? 'All promises' : 'Toutes les promesses')
-    : [promParty !== 'tous' ? promParty : null, promTheme !== 'tous' ? promTheme : null].filter(Boolean).join(' · ');
-  if(noteEl) noteEl.textContent = `${liste.length} ${isEn ? (liste.length > 1 ? 'promises' : 'promise') : (liste.length > 1 ? 'promesses' : 'promesse')}`;
-  if(!promises.length){
-    el.innerHTML = `<div class="no-results">${isEn ? 'No promise recorded yet.' : 'Aucune promesse saisie pour l\'instant.'}</div>`;
-    return;
-  }
-  if(!liste.length){
-    el.innerHTML = `<div class="no-results">${isEn ? 'No promise matches these filters.' : 'Aucune promesse ne correspond à ces filtres.'}</div>`;
-    return;
-  }
-  // Une section par parti (Martin, 5 oct. 2026) : le parti qui forme le gouvernement en tête
-  // (ASSEMBLY.gagnant, vide tant que le résultat n'est pas officiel), les autres ensuite.
-  const nomParti = (sigle) => {
-    const s = seats.find(x => x.party === sigle);
-    // Sans le rôle entre parenthèses (« opposition officielle ») : il date de la législature dissoute.
-    return s ? (isEn ? s.labelEn : s.label).replace(/\s*\(.*\)$/, '') : sigle;
-  };
-  const partisListe = [...new Set(liste.map(p => p.party))]
-    // Dans l'ordre des sièges obtenus (ASSEMBLY.ordrePartis), le premier en tête ; un parti absent de
-    // cette liste va à la fin.
-    .sort((a, b) => { const o = ASSEMBLY.ordrePartis || [], r = (x) => (x === ASSEMBLY.gagnant ? -1 : o.includes(x) ? o.indexOf(x) : 99); return r(a) - r(b); });
-  const carte = (p) => {
-    const couleur = partyColors[p.party] || '#8B8578';
-    const badge = `<span class="depute-party" style="background:${couleur}; color:${partyText(p.party)}">${sigleParti(p.party)}</span>`;
-    const brouillon = p.draft ? `<span class="prom-draft">${isEn ? 'To verify' : 'À vérifier'}</span>` : '';
-    const typeSrc = p.sourceType === 'primaire'
-      ? (isEn ? 'Primary source (party)' : 'Source primaire (parti)')
-      : (isEn ? 'Journalistic source' : 'Source journalistique');
-    return `<div class="prom-card">
-      <div class="prom-top">${badge}<button class="prom-theme-pill" style="background:${themeColor(p.theme)}; color:${readableOn(themeColor(p.theme))};" onclick="setPromTheme('${String(p.theme).replace(/'/g, "\\'")}')" title="${isEn ? 'Filter by this topic' : 'Filtrer par ce sujet'}">${p.theme}</button>${brouillon}</div>
-      <p class="prom-quote">« ${p.quote} »</p>
-      <div class="prom-grid">
-        <div class="prom-col">
-          <span class="lbl">${isEn ? 'The promise' : 'La promesse'}</span>
-          <p>${p.sourceLabel}</p>
-          <p class="prom-srctype">${typeSrc} · ${isEn ? 'captured on' : 'captée le'} ${p.capturedAt}</p>
-          <a href="${p.sourceUrl}" target="_blank" rel="noopener">${isEn ? 'See the source' : 'Voir la source'}</a>
-        </div>
-        <div class="prom-col">
-          <span class="lbl att">${isEn ? 'The action' : 'L\'action'}</span>
-          <p class="prom-none">${isEn
-            ? 'Nothing yet. The new Assembly sits from November 17, 2026.'
-            : 'Rien encore. La nouvelle Assemblée siège à partir du 17 novembre 2026.'}</p>
-        </div>
-      </div>
-    </div>`;
-  };
-  el.innerHTML = partisListe.map(sigle => {
-    const cartes = liste.filter(p => p.party === sigle);
-    const gouv = sigle === ASSEMBLY.gagnant;
-    const n = `${cartes.length} ${isEn ? (cartes.length > 1 ? 'promises' : 'promise') : (cartes.length > 1 ? 'promesses' : 'promesse')}`;
-    const titre = `<span class="prom-parti-puce" style="background:${partyColors[sigle] || '#8B8578'}"></span>${nomParti(sigle)}${gouv && ASSEMBLY.gagnantNote ? ` <span class="prom-parti-role">${isEn ? (ASSEMBLY.gagnantNoteEn || ASSEMBLY.gagnantNote) : ASSEMBLY.gagnantNote}</span>` : ''} <span class="prom-parti-n">${n}</span>`;
-    // Les autres partis : repliés sous celui qui a remporté le plus de sièges (Martin, 6 oct. 2026),
-    // un menu par parti. Dépliés d'office si on a filtré sur un seul parti, ou tant qu'aucun parti
-    // n'est mis en tête.
-    if (ASSEMBLY.gagnant && !gouv && promParty === 'tous') {
-      return `<details class="prom-parti prom-parti-repli">
-      <summary class="prom-parti-titre">${titre}</summary>
-      ${cartes.map(carte).join('')}
-    </details>`;
-    }
-    return `<section class="prom-parti${gouv ? ' prom-parti-gouv' : ''}">
-      <h3 class="prom-parti-titre">${titre}</h3>
-      ${cartes.map(carte).join('')}
-    </section>`;
-  }).join('');
-}
-
 /* ---------------- RENDER ---------------- */
 const mailIconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>';
 const deputesDirectoryUrl = 'https://www.assembly.nl.ca/Members/members.aspx';   // N.-B. : les courriels sont masqués sur assembly.nl.ca, la fiche reste le chemin
@@ -4773,7 +4556,7 @@ function voteAdmisParFiltre(v, filtre){
   if(filtre === 'motions') return !v.billNum;
   return true;
 }
-// Les compteurs tiennent compte de la recherche en cours (comme sur Promesses) :
+// Les compteurs tiennent compte de la recherche en cours :
 // le chiffre d'un bouton doit correspondre à ce qu'on verrait en le pressant.
 function renderVotesQuickFilters(correspondRecherche){
   if(!document.getElementById('votesQuickFilters')) return;   // vue absente de cette page
@@ -5834,8 +5617,8 @@ async function rtvEnvoyer(f){
   }
 }
 
-const VIEW_SLUGS = { apercu:'/', ministres:'/ministres', ministre:'/ministres', projets:'/projets-de-loi', votes:'/votes', 'nouvelles-lois':'/nouvelles-lois', lexique:'/lexique', represente:'/represente-ta-ville', promesses:'/promesses', bd:'/sources', mondossier:'/mon-dossier', regles:'/regles', benevoles:'/benevoles', abonnement:'/abonnement' };
-const SLUG_VIEWS = { '':'apercu', 'ministres':'ministres', 'ministres/':'ministre', 'projets-de-loi':'projets', 'votes':'votes', 'nouvelles-lois':'nouvelles-lois', 'deputes/':'ministre', 'lexique':'lexique', 'represente-ta-ville':'represente', 'promesses':'promesses', 'sources':'bd', 'mon-dossier':'mondossier', 'regles':'regles', 'benevoles':'benevoles', 'abonnement':'abonnement' };
+const VIEW_SLUGS = { apercu:'/', ministres:'/ministres', ministre:'/ministres', projets:'/projets-de-loi', votes:'/votes', 'nouvelles-lois':'/nouvelles-lois', lexique:'/lexique', represente:'/represente-ta-ville', bd:'/sources', mondossier:'/mon-dossier', regles:'/regles', benevoles:'/benevoles', abonnement:'/abonnement' };
+const SLUG_VIEWS = { '':'apercu', 'ministres':'ministres', 'ministres/':'ministre', 'projets-de-loi':'projets', 'votes':'votes', 'nouvelles-lois':'nouvelles-lois', 'deputes/':'ministre', 'lexique':'lexique', 'represente-ta-ville':'represente', 'sources':'bd', 'mon-dossier':'mondossier', 'regles':'regles', 'benevoles':'benevoles', 'abonnement':'abonnement' };
 // Titres ANGLAIS seulement : le français vient du <title> de la page (voir syncTitle).
 const PAGE_META = {
   bd:        { en:"Site updates — DossierNewfoundland" },
@@ -5848,7 +5631,6 @@ const PAGE_META = {
   lexique:   { en:"Legislative Assembly glossary — DossierNewfoundland" },
   represente:{ en:"Represent your city — DossierNewfoundland" },
   'nouvelles-lois': { en:"New laws in Alberta, month by month — DossierNewfoundland" },
-  promesses: { en:"2026 Quebec election promises — DossierQuébec" },
   mondossier:{ en:"My file — DossierNewfoundland" },
   introuvable:{ en:"Page not found (404) — DossierNewfoundland" },
   regles:    { en:"DossierNewfoundland's sourcing rules — DossierNewfoundland" },
@@ -6272,7 +6054,7 @@ try{ if(!new URLSearchParams(location.search).get('ville')) localStorage.setItem
   retirerPrerendus(['apercuBills', 'newsItems', 'bills', 'votes', 'ministers', 'deputesRaw']);
   // Textes traduits, listes dessinées : la page anglaise peut se montrer (le <head> la cache).
   // Pas plus tard : la suite attend Supabase, et la page restait cachée jusqu'à 0,9 s de plus.
-  // Sur /promesses et /sources, ce qui suit ne fait pas d'appel réseau : leurs listes sont
+  // Sur /sources, ce qui suit ne fait pas d'appel réseau : sa liste est
   // dessinées avant le premier affichage.
   document.documentElement.classList.add('dq-pret');
   // Attendu : renderChallenged charge le cache PUIS re-rend la liste des projets.
@@ -6280,10 +6062,9 @@ try{ if(!new URLSearchParams(location.search).get('ville')) localStorage.setItem
   // profond (?pl=NUM) — d'où le await avant openBillFromQuery plus bas.
   await renderChallenged();
   promPret = true;
-  renderPromises();
   await loadSnoozedSections();
   applyLanguage();
-  retirerPrerendus();   // le reste (promesses, journal) : ils viennent d'être dessinés
+  retirerPrerendus();   // le reste (journal) : il vient d'être dessiné
   // Ouvre l'onglet correspondant à l'adresse d'arrivée (/votes, /ministres…).
   const bootView = viewFromPath();
   // L'ancre fait partie de l'adresse reçue (/mon-dossier?ville=montreal#villes) : l'effacer

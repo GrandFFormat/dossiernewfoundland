@@ -123,10 +123,6 @@ try {
     ['Build : votes -> gabarit.html', ['scrapers/build-votes-data.js']],
     ['Build : ministres -> gabarit.html', ['scrapers/build-ministers-data.js']],
     ...(doPetitions ? [['Build : pétitions -> gabarit.html (hebdo)', ['scrapers/build-petitions-data.js']]] : []),
-    // Promesses électorales : données saisies à la main (data/promises.json),
-    // pas scrapées. Le build tourne quand même chaque jour pour que toute
-    // édition du JSON se retrouve dans la page sans étape manuelle.
-    ['Build : promesses -> gabarit.html', ['scrapers/build-promises-data.js']],
     // « Quoi de neuf » dérivé des projets de loi et des votes déjà scrapés —
     // APRÈS eux, donc, pour refléter les données du jour.
     ['Build : quoi de neuf -> gabarit.html', ['scrapers/build-news-data.js']],

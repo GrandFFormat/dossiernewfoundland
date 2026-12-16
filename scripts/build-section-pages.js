@@ -42,7 +42,6 @@ const JEUX = [
   { marqueur: 'DEPUTE_EMAILS', consts: ['deputeEmails'] },
   { marqueur: 'NEWS_DATA', consts: ['newsItems'] },
   { marqueur: 'PETITIONS_DATA', consts: ['petitions'] },
-  { marqueur: 'PROMISES_DATA', consts: ['promises'] },
 ];
 
 // Extrait la valeur d'un `const X = …;` de premier niveau, en s'arrêtant au point-virgule qui
@@ -428,25 +427,6 @@ function prerendus(valeurs, en = false) {
   };
 }
 
-// Les rangées de filtres de /promesses : vides dans le HTML, elles prenaient 140 px d'un coup à
-// l'arrivée des données et poussaient toute la liste vers le bas (CLS mesuré à 0,1). On les écrit
-// ici avec les MÊMES libellés et compteurs que renderPromFilters() (commun/dq.js), sans les
-// couleurs, qui viennent du script : même hauteur dès le premier affichage, puis le script les
-// remplace à l'identique, en couleur.
-function filtresPromesses(promesses) {
-  const n = (f) => promesses.filter(f).length;
-  const btn = (texte, compte, action, classe = '') => `<button class="qf-btn${classe}" onclick="${action}">${ht(texte)} <span class="qf-n">${compte}</span></button>`;
-  const partis = [...new Set(promesses.map((p) => p.party))];
-  const sujets = [...new Set(promesses.map((p) => p.theme))].sort();
-  const js = (x) => String(x).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
-  return {
-    partis: [btn('Tous', promesses.length, "setPromParty('tous')", ' active'),
-      ...partis.map((x) => btn(x, n((p) => p.party === x), `setPromParty('${js(x)}')`)),
-      `<button class="qf-btn qf-renvoi" onclick="allerAuxComparateurs()">Médias <span class="qf-n">4</span> ↓</button>`].join(''),
-    sujets: [btn('Tous', promesses.length, "setPromTheme('tous')", ' active'),
-      ...sujets.map((x) => btn(x, n((p) => p.theme === x), `setPromTheme('${js(x)}')`))].join(''),
-  };
-}
 
 // Découpe le modèle : le tronc commun d'un côté, chaque vue de l'autre.
 function decouper() {
@@ -532,14 +512,6 @@ function fabriquer(page, tronc, vues, REPERE, pre) {
   for (const [id, n] of Object.entries(pre.compteurs)) {
     h = h.replace(`<b id="${id}">—</b>`, `<b id="${id}">${n}</b>`);
   }
-  // Les filtres de /promesses, à leur hauteur finale dès le premier affichage (voir filtresPromesses).
-  if (page.vue === 'promesses') {
-    for (const [id, contenu] of [['promPartyFilters', pre.filtres.partis], ['promThemeFilters', pre.filtres.sujets]]) {
-      const vide = `<div class="quick-filters" id="${id}"></div>`;
-      must(h.includes(vide), `${id} introuvable dans la vue des promesses`);
-      h = h.replace(vide, `<div class="quick-filters" id="${id}">${contenu}</div>`);
-    }
-  }
 
   // UN <h1>, celui de la page. Dans le modèle, une seule vue porte le <h1> et les autres un
   // <h2> — sinon le document en aurait sept. Maintenant que chaque vue a SA page, c'est la
@@ -561,7 +533,7 @@ function fabriquer(page, tronc, vues, REPERE, pre) {
     h = h.slice(0, abs) + `<h1${premier[1]}>` + h.slice(abs + premier[0].length, fin) + '</h1>' + h.slice(fin + 5);
   }
 
-  // L'onglet courant. Certaines pages n'en ont pas (promesses, sources) : personne n'est actif.
+  // L'onglet courant. Certaines pages n'en ont pas (sources) : personne n'est actif.
   // Le lien peut porter sa propre classe (« ★ Mon dossier » : nav-mondossier) : on la garde.
   if (page.onglet) {
     const de = new RegExp(`<a href="([^"]*)" data-view="${page.onglet}"(?: class="([^"]*)")?>`);
@@ -632,7 +604,6 @@ for (const nom of Object.keys(pre)) {
   must(n === 1, `liste « ${nom} » : ${n} repère(s) <!--PRERENDU:${nom}--> dans ${SRC} (attendu 1)`);
 }
 pre.compteurs = { statMinistres: valeurs.ministers.length, statProjets: valeurs.bills.length, statVotes: valeurs.votes.length };
-pre.filtres = filtresPromesses(valeurs.promises);
 const { tronc, vues, REPERE } = decouper();
 const troncSansDonnees = retirerDonneesEnLigne(tronc);
 

@@ -16,14 +16,6 @@ const SITE = 'https://dossiernewfoundland.ca';
 const DOSSIER = 'deputes';
 const NOMS_PARTIS = { NPD: 'Nouveau Parti démocratique', PTP: 'Parti tory progressiste' };
 
-// Promesses les plus parlantes : une par thème, à tour de rôle, 8 au plus.
-function choisirPromesses(liste, max = 8) {
-  const parTheme = new Map();
-  for (const p of liste) { if (!parTheme.has(p.theme)) parTheme.set(p.theme, []); parTheme.get(p.theme).push(p); }
-  const files = [...parTheme.values()], out = [];
-  for (let i = 0; out.length < max && files.some((f) => f[i]); i++) for (const f of files) if (f[i] && out.length < max) out.push(f[i]);
-  return out;
-}
 // « pharmacien ou pharmacienne » → la forme qui convient ; doublons et « candidat » retirés.
 const metier = (m, femme) => m.replace(/^(\S+) ou (\S+)/, (_, a, b) => (femme ? b : a));
 
@@ -37,7 +29,6 @@ export function construirePagesChefs() {
   const classePresence = classeurPresence(deputes, presences);
   const historique = lire('data/site/historiqueLeg.json', {});
   const parrains = lire('data/site/billsParrains.json', []);
-  const promesses = lire('data/site/promises.json', []).filter((p) => !p.draft);
   const wiki = lire('data/site/chefsWiki.json', {});
   const brut = new Map((lire('data/bills.json', { bills: [] }).bills ?? []).map((b) => [b.id, b]));
   const affiches = new Map(lire('data/site/bills.json', []).map((b) => [b.id, b]));
@@ -63,7 +54,6 @@ export function construirePagesChefs() {
     const att = assnatId ? presences[assnatId] : null;
     const passees = assnatId ? historique.presences?.[assnatId] : null;
     const courriel = courrielDe.get(norm(c.name));
-    const proms = choisirPromesses(promesses.filter((p) => p.party === c.party));
 
     const bioFr = [], bioEn = [];
     if (w.naissance || w.lieu) {
@@ -82,7 +72,6 @@ export function construirePagesChefs() {
     const ligne = (lbl, val) => `<div class="m-row"><span class="m-label">${lbl}</span><span class="m-val">${val}</span></div>`;
     const long = `${c.name}, ${c.bandeau[0].charAt(0).toLowerCase() + c.bandeau[0].slice(1)} — DossierNewfoundland`;
     const titre = long.length <= 65 ? long : `${c.name}, ${c.party} — DossierNewfoundland`;
-    // N.-B. : pas de promesses (section retirée, Martin, 7 nov. 2026).
     let desc = `${c.name} (${c.party}, ${riding}) : ${c.roles[0].charAt(0).toLowerCase() + c.roles[0].slice(1)}. Projets de loi, présence aux votes et biographie.`;
     if (desc.length > 165) desc = `${c.name} (${c.party}, ${riding}). Projets de loi parrainés, présence aux votes et biographie.`;
     if (desc.length < 120) desc += ' Assemblée législative de l’Alberta.';
