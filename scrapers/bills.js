@@ -25,7 +25,7 @@
 //                        (mort à la prorogation).
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { lirePage, texte, dateAlberta, absolue, HOTE } from './ab-commun.js';
+import { lirePage, texte, dateAlberta, absolue, HOTE } from './nl-commun.js';
 
 const OUT_PATH = 'data/bills.json';
 const TABLEAU = (leg, ses) => `/assembly-business/assembly-dashboard?legl=${leg}&session=${ses}&sectionb=d&btn=i`;

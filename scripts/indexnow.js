@@ -1,5 +1,5 @@
 // Avertit Bing (et les autres moteurs du protocole IndexNow : Yandex, Seznam, Naver…) que les
-// pages de DossierAlberta ont changé, pour qu'il repasse sans attendre sa tournée. Ajouté le
+// pages de DossierTerre-Neuve ont changé, pour qu'il repasse sans attendre sa tournée. Ajouté le
 // 27 sept. 2026 : Bing montrait encore le titre « Dossier » et un bout de résumé de projet de loi,
 // d'avant le chantier du référencement du 21 septembre.
 //
@@ -8,12 +8,12 @@
 //   node scripts/indexnow.js --essai    affiche ce qui partirait, sans rien envoyer
 //
 // La clé n'est PAS un secret : IndexNow la veut publique, dans un fichier à la racine du site
-// (<clé>.txt, qui contient la clé), pour prouver qu'on parle bien au nom de dossieralberta.ca.
+// (<clé>.txt, qui contient la clé), pour prouver qu'on parle bien au nom de dossierterreneuve.ca.
 // Lancé par .github/workflows/refresh.yml, après une publication (--du-jour).
 
 import { readFileSync } from 'node:fs';
 
-const HOTE = 'dossieralberta.ca';
+const HOTE = 'dossierterreneuve.ca';
 const CLE = '7f57f09313252380c438b51147a63db1';   // Alberta : clé propre au site (3 déc. 2026), fichier 7f57f09313252380c438b51147a63db1.txt à la racine
 
 const sitemap = readFileSync('sitemap.xml', 'utf8');

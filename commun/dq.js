@@ -446,7 +446,7 @@ const translations = {
     'lp.nd':"<b>n/a</b>: no recorded vote for this person.",
     'lp.officiel':"This is not an official measure: the Assembly does not publish attendance, and a missed vote does not tell why.",
     'promo.sur':"Free account",
-    'mdavenir.html':"<div class=\"md-carte-tete\"><h2>Coming soon</h2><span class=\"md-etiquette\">Soon</span></div><p>All the text on the site will stay free: bills and their summaries, ministers and MNAs, votes, promises. Extra tools are coming soon, for subscribers:</p><ul class=\"ab-outils\"><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Custom alerts</b> — an email when a bill touches a keyword you care about, when a member introduces a bill or votes, or when a bill moves to a new stage.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Custom RSS feeds</b> — the feed of all the news, and a feed per keyword, per MNA or per ministry, in your RSS reader.</div></li><li><span class=\"ab-etat ab-bientot\">Soon</span><div><b>Consultation deadlines</b> — for groups and lobbies: the deadline to file a brief with a parliamentary committee, with a reminder before it closes.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Topic watch</b> — every week, everything that moved in your field: bills, votes, consultations.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Who filed a brief on what</b> — the groups that spoke up on each bill in committee.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Data export</b> — votes, attendance and bills as Excel or CSV files, ready to analyze.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Follow a company or an organization</b> — its briefs filed in committee at the National Assembly, in one place, and an alert for each new brief.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>No ad badges</b> — on DossierAlberta, the « ☕ Support us » buttons on bills disappear.</div></li><li><span class=\"ab-etat ab-bientot\">Soon</span><div><b>Monthly recap, subscriber edition</b> — the Québec City and Montréal council recap, with the “Where the money goes” section.</div></li></ul><p><a class=\"md-lien\" href=\"/abonnement\">See the optional subscription and the status of each tool →</a></p>",
+    'mdavenir.html':"<div class=\"md-carte-tete\"><h2>Coming soon</h2><span class=\"md-etiquette\">Soon</span></div><p>All the text on the site will stay free: bills and their summaries, ministers and MNAs, votes, promises. Extra tools are coming soon, for subscribers:</p><ul class=\"ab-outils\"><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Custom alerts</b> — an email when a bill touches a keyword you care about, when a member introduces a bill or votes, or when a bill moves to a new stage.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Custom RSS feeds</b> — the feed of all the news, and a feed per keyword, per MNA or per ministry, in your RSS reader.</div></li><li><span class=\"ab-etat ab-bientot\">Soon</span><div><b>Consultation deadlines</b> — for groups and lobbies: the deadline to file a brief with a parliamentary committee, with a reminder before it closes.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Topic watch</b> — every week, everything that moved in your field: bills, votes, consultations.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Who filed a brief on what</b> — the groups that spoke up on each bill in committee.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Data export</b> — votes, attendance and bills as Excel or CSV files, ready to analyze.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Follow a company or an organization</b> — its briefs filed in committee at the National Assembly, in one place, and an alert for each new brief.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>No ad badges</b> — on DossierTerre-Neuve, the « ☕ Support us » buttons on bills disappear.</div></li><li><span class=\"ab-etat ab-bientot\">Soon</span><div><b>Monthly recap, subscriber edition</b> — the Québec City and Montréal council recap, with the “Where the money goes” section.</div></li></ul><p><a class=\"md-lien\" href=\"/abonnement\">See the optional subscription and the status of each tool →</a></p>",
     'promo.h':"Follow the bills that matter to you",
     'promo.p':"No password: a link arrives by email. Up to 3 bills followed in My file.",
     'apercu.voirtout':"See all →",'apercu.source':'Official source: <a href="https://www.assembly.ab.ca/" target="_blank" rel="noopener">assembly.ab.ca</a>',
@@ -456,12 +456,12 @@ const translations = {
     'promo.compte.h':"Your account",
     'promo.mesdossiers':"My file →",
     'footer.villes':"Cities:",
-    'maj.sub':"What changed on DossierAlberta, newest first",
+    'maj.sub':"What changed on DossierTerre-Neuve, newest first",
     'bd.intro1':"Hi! My name is",
-    'bd.intro3':"I'm 45, and dossieralberta.ca is your first step into democracy!",
+    'bd.intro3':"I'm 45, and dossierterreneuve.ca is your first step into democracy!",
     'bd.mot1':"If we want people to understand politics, it has to be brought down to their level.",
     'bd.mot2':"When I first tried to take an interest in it, on top of not knowing the jargon, bills came as two lines… and fifty PDFs. Most people would simply walk away.",
-    'bd.mot3':"So I had an idea: use artificial intelligence first to read through all of it, then to put it in plain words. That's how DossierQuébec was born — and now DossierAlberta.",
+    'bd.mot3':"So I had an idea: use artificial intelligence first to read through all of it, then to put it in plain words. That's how DossierQuébec was born — and now DossierTerre-Neuve.",
     'bd.mot4':"Alongside the AI recap, I've given people a lexicon that explains the basics of political jargon. Plain-language law exists — think of this as its equivalent for politics!",
     'h.petitionsrecent':"Petitions open right now",
     'apercu.petitions.sub':"Click the \u201cPetitions\u201d tab for the full list",
@@ -474,8 +474,8 @@ const translations = {
     'abhero.l2':"the tools are extra.",
     'abhero.sub':"All the text on the site is free and will stay free. The subscription is optional: it gives extra tools. <b>Cancel anytime, prices in Canadian dollars.</b>",
     'abgratuit.html':"<div class=\"md-carte-tete\"><h2>What stays free, for everyone</h2><span class=\"md-etiquette\">Free</span></div><p>Bills and their summaries, ministers and MNAs, votes, promises, the glossary, city decisions, and the features already on those pages. Following too: 3 follows per account, bills, members and city projects, subscriber or not.</p>",
-    'aboutils.html':"<div class=\"md-carte-tete\"><h2>What the subscription gives</h2></div><p>The planned tools, each with its status. A tool marked “Soon” does not exist yet: subscribers get it at no extra cost as soon as it is released, at the same price for as long as the subscription stays active. Tools on city decisions await the cities’ approval: until then they stay free or upcoming.</p><ul class=\"ab-outils\"><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Custom alerts</b> — an email when a bill touches a keyword you care about, when a member introduces a bill or votes, or when a bill moves to a new stage.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>RSS feeds</b> — the feed of all the news, plus custom feeds per keyword, per MNA or per ministry.</div></li><li><span class=\"ab-etat ab-bientot\">Soon</span><div><b>Consultation deadlines</b> — the deadline to file a brief with a parliamentary committee, with a reminder before it closes.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Topic watch</b> — every week, everything that moved in your field: bills, votes, consultations.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Who filed a brief on what</b> — the groups that spoke up on each bill in committee.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Data export</b> — the Assembly's votes, attendance and bills as Excel or CSV files.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Follow a company or an organization</b> — its briefs filed in committee at the National Assembly, in one place, and an alert for each new brief.</div></li><li><span class=\"ab-etat ab-bientot ab-selon\">Depends on subscriptions</span><div><b>Money details</b> — the amounts in each Ville de Québec item, read from the official documents. Stopped on October 22, 2026 for lack of funds: it will come back if subscriptions allow it.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>No ad badges</b> — on DossierAlberta, the « ☕ Support us » buttons on bills disappear.</div></li><li><span class=\"ab-etat ab-bientot\">Soon</span><div><b>Monthly recap, subscriber edition</b> — the Québec City and Montréal council recap, with the “Where the money goes” section.</div></li></ul>",
-    'abforfaits.html':"<div class=\"md-carte-tete\"><h2>The plans</h2></div><ul class=\"ab-forfaits\"><li class=\"ab-forfait\" data-forfait=\"mensuel\" role=\"button\" tabindex=\"0\" onclick=\"abChoisirForfait(this.dataset.forfait)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abChoisirForfait(this.dataset.forfait)}\"><b class=\"ab-montant\">$9.99</b><span>a month</span></li><li class=\"ab-forfait\" data-forfait=\"trimestriel\" role=\"button\" tabindex=\"0\" onclick=\"abChoisirForfait(this.dataset.forfait)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abChoisirForfait(this.dataset.forfait)}\"><b class=\"ab-montant\">$26.99</b><span>every 3 months</span></li><li class=\"ab-forfait\" data-forfait=\"annuel\" role=\"button\" tabindex=\"0\" onclick=\"abChoisirForfait(this.dataset.forfait)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abChoisirForfait(this.dataset.forfait)}\"><b class=\"ab-montant\">$99</b><span>a year — two months free</span></li></ul><p class=\"md-note\">Prices in Canadian dollars, with no taxes added: the amount shown is the amount paid. Card payment on Stripe's secure page: DossierAlberta never sees your card. Cancel anytime, from this page or My file, in two clicks: the subscription stays active until the end of the paid period, then stops with no further charge.</p>",
+    'aboutils.html':"<div class=\"md-carte-tete\"><h2>What the subscription gives</h2></div><p>The planned tools, each with its status. A tool marked “Soon” does not exist yet: subscribers get it at no extra cost as soon as it is released, at the same price for as long as the subscription stays active. Tools on city decisions await the cities’ approval: until then they stay free or upcoming.</p><ul class=\"ab-outils\"><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Custom alerts</b> — an email when a bill touches a keyword you care about, when a member introduces a bill or votes, or when a bill moves to a new stage.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>RSS feeds</b> — the feed of all the news, plus custom feeds per keyword, per MNA or per ministry.</div></li><li><span class=\"ab-etat ab-bientot\">Soon</span><div><b>Consultation deadlines</b> — the deadline to file a brief with a parliamentary committee, with a reminder before it closes.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Topic watch</b> — every week, everything that moved in your field: bills, votes, consultations.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Who filed a brief on what</b> — the groups that spoke up on each bill in committee.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Data export</b> — the Assembly's votes, attendance and bills as Excel or CSV files.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Follow a company or an organization</b> — its briefs filed in committee at the National Assembly, in one place, and an alert for each new brief.</div></li><li><span class=\"ab-etat ab-bientot ab-selon\">Depends on subscriptions</span><div><b>Money details</b> — the amounts in each Ville de Québec item, read from the official documents. Stopped on October 22, 2026 for lack of funds: it will come back if subscriptions allow it.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>No ad badges</b> — on DossierTerre-Neuve, the « ☕ Support us » buttons on bills disappear.</div></li><li><span class=\"ab-etat ab-bientot\">Soon</span><div><b>Monthly recap, subscriber edition</b> — the Québec City and Montréal council recap, with the “Where the money goes” section.</div></li></ul>",
+    'abforfaits.html':"<div class=\"md-carte-tete\"><h2>The plans</h2></div><ul class=\"ab-forfaits\"><li class=\"ab-forfait\" data-forfait=\"mensuel\" role=\"button\" tabindex=\"0\" onclick=\"abChoisirForfait(this.dataset.forfait)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abChoisirForfait(this.dataset.forfait)}\"><b class=\"ab-montant\">$9.99</b><span>a month</span></li><li class=\"ab-forfait\" data-forfait=\"trimestriel\" role=\"button\" tabindex=\"0\" onclick=\"abChoisirForfait(this.dataset.forfait)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abChoisirForfait(this.dataset.forfait)}\"><b class=\"ab-montant\">$26.99</b><span>every 3 months</span></li><li class=\"ab-forfait\" data-forfait=\"annuel\" role=\"button\" tabindex=\"0\" onclick=\"abChoisirForfait(this.dataset.forfait)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abChoisirForfait(this.dataset.forfait)}\"><b class=\"ab-montant\">$99</b><span>a year — two months free</span></li></ul><p class=\"md-note\">Prices in Canadian dollars, with no taxes added: the amount shown is the amount paid. Card payment on Stripe's secure page: DossierTerre-Neuve never sees your card. Cancel anytime, from this page or My file, in two clicks: the subscription stays active until the end of the paid period, then stops with no further charge.</p>",
     'abcadeau.html':"<div class=\"md-carte-tete\"><h2>Give 1 month, 3 months or 1 year</h2><span class=\"md-etiquette\">Gift</span></div><p>A fixed length: you pay once, with no renewal. The code arrives in your email and in My file: give it to anyone you like.</p><ul class=\"ab-forfaits\"><li class=\"ab-forfait ab-cadeau\" data-duree=\"mensuel\" role=\"button\" tabindex=\"0\" onclick=\"abOffrir(this.dataset.duree, this)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abOffrir(this.dataset.duree, this)}\"><b class=\"ab-montant\">$9.99</b><span>1 month</span></li><li class=\"ab-forfait ab-cadeau\" data-duree=\"trimestriel\" role=\"button\" tabindex=\"0\" onclick=\"abOffrir(this.dataset.duree, this)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abOffrir(this.dataset.duree, this)}\"><b class=\"ab-montant\">$26.99</b><span>3 months</span></li><li class=\"ab-forfait ab-cadeau\" data-duree=\"annuel\" role=\"button\" tabindex=\"0\" onclick=\"abOffrir(this.dataset.duree, this)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abOffrir(this.dataset.duree, this)}\"><b class=\"ab-montant\">$99</b><span>1 year</span></li></ul><p class=\"md-note\">You need to be signed in to give. Card payment on Stripe's secure page, with no taxes added.</p>",
     'mdcadeau.html':"<span class=\"md-cadeau-titre\">One time</span><span class=\"md-cadeau-puces\"><button type=\"button\" class=\"md-cadeau-puce ab-cadeau\" data-duree=\"mensuel\" onclick=\"abOffrir(this.dataset.duree, this)\">1 month · $9.99</button> <button type=\"button\" class=\"md-cadeau-puce ab-cadeau\" data-duree=\"trimestriel\" onclick=\"abOffrir(this.dataset.duree, this)\">3 months · $26.99</button> <button type=\"button\" class=\"md-cadeau-puce ab-cadeau\" data-duree=\"annuel\" onclick=\"abOffrir(this.dataset.duree, this)\">1 year · $99</button> <input type=\"number\" class=\"md-cadeau-qte\" min=\"1\" max=\"100\" step=\"1\" inputmode=\"numeric\" placeholder=\"×1\" aria-label=\"How many codes\" title=\"How many codes (up to 100)\"></span><span class=\"md-note\">One-time payment. The code arrives by email.</span>",
     'aboffert.html':"<div class=\"md-carte-tete\"><h2>Give a subscription</h2><span class=\"md-etiquette\">Recurring</span></div><p>You pay every month, every 3 months or every year for someone else, until you cancel. The code arrives in your email and in My file: the person pastes it in the “Enter your code here” box. Their access follows your payments and stops if you cancel.</p><ul class=\"ab-forfaits\"><li class=\"ab-forfait ab-offert\" data-forfait=\"mensuel\" role=\"button\" tabindex=\"0\" onclick=\"abOffrirAbonnement(this.dataset.forfait, this)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abOffrirAbonnement(this.dataset.forfait, this)}\"><b class=\"ab-montant\">$9.99</b><span>per month</span></li><li class=\"ab-forfait ab-offert\" data-forfait=\"trimestriel\" role=\"button\" tabindex=\"0\" onclick=\"abOffrirAbonnement(this.dataset.forfait, this)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abOffrirAbonnement(this.dataset.forfait, this)}\"><b class=\"ab-montant\">$26.99</b><span>every 3 months</span></li><li class=\"ab-forfait ab-offert\" data-forfait=\"annuel\" role=\"button\" tabindex=\"0\" onclick=\"abOffrirAbonnement(this.dataset.forfait, this)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abOffrirAbonnement(this.dataset.forfait, this)}\"><b class=\"ab-montant\">$99</b><span>per year</span></li></ul><p class=\"md-note\">The first period starts with your payment, even if the code has not been used yet. You cancel at any time in My file, at no cost. You need to be signed in to give.</p>",
@@ -494,7 +494,7 @@ const translations = {
     'arch.min.h':"Former ministers of the Legault and Fréchette governments",
     'arch.min.p':"One profile per minister of the 43rd Legislature (2022-2026): roles, bills sponsored and vote attendance.",
     'projets.tousvotes':"All recorded votes, motions included →",
-    'sujet.regles':"DossierAlberta's sourcing rules",
+    'sujet.regles':"DossierTerre-Neuve's sourcing rules",
     'regleshero.l1':"The rules,",
     'regleshero.l2':"in black and white.",
     'regleshero.sub':"The site only publishes what an institution or a party has itself published, as is, with a link to the original. <b>And it says clearly what is missing.</b>",
@@ -518,10 +518,10 @@ const translations = {
     'regles.9.p':"When a source is absent or incomplete, the page says so and says why. An absence must never be read as silence from the party or the city.",
     // N.-B. : la page des bénévoles (23 nov. 2026).
     'fil.benevoles':"Volunteers",
-    'sujet.benevoles':"DossierAlberta's volunteers",
+    'sujet.benevoles':"DossierTerre-Neuve's volunteers",
     'benevoleshero.l1':"Volunteers,",
     'benevoleshero.l2':"pick up a pen.",
-    'benevoleshero.sub':"Want to give DossierAlberta a hand? There are several ways. <b>The easiest is Reddit.</b>",
+    'benevoleshero.sub':"Want to give DossierTerre-Neuve a hand? There are several ways. <b>The easiest is Reddit.</b>",
     'benevoles.reddit.h':"The easiest: r/DossierCanada",
     'benevoles.reddit.p':"On <a href=\"https://www.reddit.com/r/DossierCanada/\" target=\"_blank\" rel=\"noopener\">r/DossierCanada</a>, you can ask a question about a bill, report an error in a summary or propose your own summary. A Reddit account is all you need.",
     'benevoles.autres.h':"Other ways to get involved",
@@ -546,7 +546,7 @@ const translations = {
     'fil.introuvable':"Page not found",
     'sujet.introuvable':"Page not found",
     'p404.bande.h':"⚠️ Error 404 — this address leads nowhere",
-    'p404.bande.p':"The page you asked for doesn't exist on DossierAlberta, or its address has changed. No big deal: <b>the real bills are one click away.</b>",
+    'p404.bande.p':"The page you asked for doesn't exist on DossierTerre-Neuve, or its address has changed. No big deal: <b>the real bills are one click away.</b>",
     'p404.l1':"This page was dead",
     'p404.l2':"on arrival.",
     'p404.sub':"Like many bills: introduced with the best intentions, never passed. <b>Or the address has a typo, which happens even to legislative drafters.</b>",
@@ -872,7 +872,7 @@ function applyLanguage(){
   poserSessionAffiche();
   // N.-B. : « + Représentez votre ville » ouvre le formulaire de DossierQuébec dans la langue de la page.
   const rtv = document.getElementById('lienRtv');
-  // Depuis le 9 novembre 2026, DossierAlberta a SA page : la pastille et le pied de page
+  // Depuis le 9 novembre 2026, DossierTerre-Neuve a SA page : la pastille et le pied de page
   // n'envoient plus sur dossierquebec.ca, qui montrait une liste de villes québécoises.
   for(const a of [rtv, ...document.querySelectorAll('.lienRtv')]) if(a) a.href = (currentLang === 'en' ? '/en' : '') + '/represente-ta-ville';
   // L'infobulle de la bascule de thème suit la langue elle aussi.
@@ -1096,7 +1096,7 @@ let followedBills = {};
 async function loadFollowedBills(){
   followedBills = {};
   if(!currentUser) return;
-  const { data, error } = await supabaseClient.from('ab_dossiers_suivis')
+  const { data, error } = await supabaseClient.from('nl_dossiers_suivis')
     .select('dossier_id').eq('user_id', currentUser.id).eq('ville', 'assemblee');
   if(error){ console.error('loadFollowedBills:', error); return; }
   for(const row of (data || [])){
@@ -1113,8 +1113,8 @@ async function toggleFollowBill(billId, btnId){
   if(btn) btn.disabled = true;
   const cle = { user_id: currentUser.id, ville: 'assemblee', dossier_id: 'pl:' + billId };
   const { error } = followedBills[billId]
-    ? await supabaseClient.from('ab_dossiers_suivis').delete().eq('user_id', cle.user_id).eq('ville', cle.ville).eq('dossier_id', cle.dossier_id)
-    : await supabaseClient.from('ab_dossiers_suivis').upsert(
+    ? await supabaseClient.from('nl_dossiers_suivis').delete().eq('user_id', cle.user_id).eq('ville', cle.ville).eq('dossier_id', cle.dossier_id)
+    : await supabaseClient.from('nl_dossiers_suivis').upsert(
         { ...cle, numero: 'PL ' + b.num, objet: String(b.title || '').slice(0, 600) },
         { onConflict: 'user_id,ville,dossier_id', ignoreDuplicates: true });
   if(error){
@@ -1423,7 +1423,7 @@ const slugElu = (n) => String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').
 // Un clic copie le résumé et le lien, sans menu (Martin, 22 oct. 2026) ; ✓ le confirme.
 function ouvrirPartageElu(bouton, nom){
   const isEn = currentLang === 'en';
-  const lien = `https://dossieralberta.ca/ministres?elu=${slugElu(nom)}${isEn ? '&lang=en' : ''}`;
+  const lien = `https://dossierterreneuve.ca/ministres?elu=${slugElu(nom)}${isEn ? '&lang=en' : ''}`;
   const texte = `${resumeElu(nom, isEn)} ${lien}`;
   const fait = () => {
     const avant = bouton.innerHTML;
@@ -1564,12 +1564,12 @@ async function upsertFollow(personType, personKey, isFollowed){
   try{
     let error;
     if(isFollowed){
-      ({ error } = await supabaseClient.from('ab_follows').upsert(
+      ({ error } = await supabaseClient.from('nl_follows').upsert(
         { user_id: currentUser.id, person_type: personType, person_key: personKey },
         { onConflict: 'user_id,person_type,person_key' }
       ));
     } else {
-      ({ error } = await supabaseClient.from('ab_follows').delete()
+      ({ error } = await supabaseClient.from('nl_follows').delete()
         .eq('user_id', currentUser.id).eq('person_type', personType).eq('person_key', personKey));
     }
     if(error) console.error('Supabase follow sync error:', error);
@@ -1578,7 +1578,7 @@ async function upsertFollow(personType, personKey, isFollowed){
 
 async function loadFollowsFromSupabase(){
   if(!currentUser) return;
-  const { data, error } = await supabaseClient.from('ab_follows')
+  const { data, error } = await supabaseClient.from('nl_follows')
     .select('person_type, person_key').eq('user_id', currentUser.id);
   if(error){ console.error(error); return; }
   followed = {};
@@ -1596,7 +1596,7 @@ let myFlaggedBills = {};
 async function loadMyFlagsFromSupabase(){
   myFlaggedBills = {};
   if(!currentUser) return;
-  const { data, error } = await supabaseClient.from('ab_bill_flags')
+  const { data, error } = await supabaseClient.from('nl_bill_flags')
     .select('bill_id').eq('user_id', currentUser.id);
   if(error){ console.error('loadMyFlagsFromSupabase failed:', error); return; }
   for(const row of (data || [])) myFlaggedBills[row.bill_id] = true;
@@ -1624,7 +1624,7 @@ async function requestExplanation(billId, btnId){
   }
   const uid = fresh.user.id;
 
-  const { error } = await supabaseClient.from('ab_bill_flags').insert({ user_id: uid, bill_id: billId });
+  const { error } = await supabaseClient.from('nl_bill_flags').insert({ user_id: uid, bill_id: billId });
   if(error && error.code !== '23505'){
     console.error('requestExplanation insert error:', error);
     if(btn) btn.disabled = false;
@@ -1634,7 +1634,7 @@ async function requestExplanation(billId, btnId){
     let atLimit = false;
     try{
       const since = new Date(Date.now() - 30*864e5).toISOString();
-      const { count } = await supabaseClient.from('ab_bill_flags')
+      const { count } = await supabaseClient.from('nl_bill_flags')
         .select('*', { count: 'exact', head: true }).gte('created_at', since);
       atLimit = (typeof count === 'number' && count >= 10);
     }catch(e){}
@@ -1667,7 +1667,7 @@ async function removeExplanation(billId, btnId){
   const isEn = currentLang === 'en';
   const btn = document.getElementById(btnId);
   if(btn) btn.disabled = true;
-  const { error } = await supabaseClient.from('ab_bill_flags')
+  const { error } = await supabaseClient.from('nl_bill_flags')
     .delete().eq('user_id', currentUser.id).eq('bill_id', billId);
   if(error){
     console.error('removeExplanation delete error:', error);
@@ -1802,9 +1802,9 @@ async function mdQuota(){
   const plafond = MD_PLAFOND;
   if(!currentUser) return { total: 0, sur: null, parties: null };
   const [d, m, o] = await Promise.all([
-    supabaseClient.from('ab_dossiers_suivis').select('ville'),
-    supabaseClient.from('ab_alertes_mots_cles').select('portee'),
-    supabaseClient.from('ab_organismes_suivis').select('id'),
+    supabaseClient.from('nl_dossiers_suivis').select('ville'),
+    supabaseClient.from('nl_alertes_mots_cles').select('portee'),
+    supabaseClient.from('nl_organismes_suivis').select('id'),
   ]);
   // (Les organismes non plus, depuis le 21 oct. 2026 : septième outil de l'abonnement, plafond à part,
   // scripts/supabase-organismes-retour.sql. On les lit encore pour le détail.)
@@ -1945,7 +1945,7 @@ async function mdOrganismes(isEn){
   }
   let suivis = [], d = null;
   try{
-    const { data, error } = await supabaseClient.from('ab_organismes_suivis').select('id, nom').eq('portee', 'assemblee').order('created_at');
+    const { data, error } = await supabaseClient.from('nl_organismes_suivis').select('id, nom').eq('portee', 'assemblee').order('created_at');
     if(error) throw error;
     suivis = data || [];
     d = await organismesServeur(suivis.map((x) => 'c=' + encodeURIComponent(x.nom)).join('&'));
@@ -2003,7 +2003,7 @@ async function mdSuivreOrganisme(i){
   const o = _mdOrgResultats[i];
   const note = document.getElementById('mdOrgNote');
   if(!o || !currentUser) return;
-  const { error } = await supabaseClient.from('ab_organismes_suivis').insert({ user_id: currentUser.id, nom: o.cle, portee: 'assemblee' });
+  const { error } = await supabaseClient.from('nl_organismes_suivis').insert({ user_id: currentUser.id, nom: o.cle, portee: 'assemblee' });
   if(error){
     note.textContent = /duplicate|23505/.test(error.message + error.code) ? (isEn ? 'Already followed.' : 'Déjà suivi.')
       : /limite de \d+ organismes/.test(error.message) ? (isEn ? `All ${MD_ORG_MAX} are used.` : `Vos ${MD_ORG_MAX} organismes sont utilisés.`)
@@ -2015,7 +2015,7 @@ async function mdSuivreOrganisme(i){
 }
 async function mdRetirerOrganisme(id){
   const isEn = currentLang === 'en';
-  const { error } = await supabaseClient.from('ab_organismes_suivis').delete().eq('id', id);
+  const { error } = await supabaseClient.from('nl_organismes_suivis').delete().eq('id', id);
   if(error){ const n = document.getElementById('mdOrgNote'); if(n) n.textContent = isEn ? 'Could not remove it. Try again.' : 'Impossible de le retirer. Réessayez.'; return; }
   mdOrganismes(isEn);
 }
@@ -2038,7 +2038,7 @@ async function mdConsultations(isEn){
   }
   let d = null;
   try{
-    const { data } = await supabaseClient.from('ab_dossiers_suivis').select('dossier_id').eq('ville', 'assemblee');
+    const { data } = await supabaseClient.from('nl_dossiers_suivis').select('dossier_id').eq('ville', 'assemblee');
     const ids = (data || []).map((x) => /^pl:(\d+)$/.exec(x.dossier_id)?.[1]).filter(Boolean);
     d = await consultationsServeur(ids);
   }catch(e){}
@@ -2078,7 +2078,7 @@ async function mdPreoccupations(isEn){
   // manque ou tombe, on retombe sur le tableau publié chaque matin (data/preoccupations.json).
   if(!_preoc){
     try{
-      const { data, error } = await supabaseClient.rpc('ab_preoccupations_tableau');
+      const { data, error } = await supabaseClient.rpc('nl_preoccupations_tableau');
       if(error || !data) throw error || new Error('vide');
       const sujets = (data.sujets || []).map((s) => ({ fr: s.sujet, en: s.sujet, n: s.n }));
       _preoc = { recus: data.recus || 0, mentions: sujets.reduce((t, s) => t + s.n, 0), sujets, direct: true };
@@ -2122,7 +2122,7 @@ async function mdEnvoyerPreoccupation(){
     return;
   }
   btn.disabled = true;
-  const { error } = await supabaseClient.from('ab_preoccupations').insert({ texte: texte.slice(0, 2000) });
+  const { error } = await supabaseClient.from('nl_preoccupations').insert({ texte: texte.slice(0, 2000) });
   btn.disabled = false;
   if(error){
     console.error('preoccupations:', error);
@@ -2151,7 +2151,7 @@ async function renderAdminPreoccupations(){
   if(!zone) return;
   if(!(await checkIsAdmin())){ zone.innerHTML = ''; return; }
   const isEn = currentLang === 'en';
-  const { data, error } = await supabaseClient.from('ab_preoccupations').select('id, texte, statut, sujet, created_at').order('created_at', { ascending: false }).limit(200);
+  const { data, error } = await supabaseClient.from('nl_preoccupations').select('id, texte, statut, sujet, created_at').order('created_at', { ascending: false }).limit(200);
   if(error){ console.error('renderAdminPreoccupations:', error); zone.innerHTML = `<div class="account-note">${isEn ? 'Messages could not be read.' : 'Les messages n’ont pas pu être lus.'}</div>`; return; }
   // Les sujets : ceux déjà donnés à un message, plus ceux du tableau publié. Le sujet EST son libellé
   // (« Coût du logement ») : Martin les crée et les range lui-même, sans IA (18 oct. 2026).
@@ -2173,7 +2173,7 @@ async function renderAdminPreoccupations(){
     ${lignes ? `<div class="admin-preoc-defile"><table class="admin-preoc"><thead><tr><th>${isEn ? 'Date' : 'Date'}</th><th>Message</th><th>${isEn ? 'Status' : 'Statut'}</th><th>${isEn ? 'Approved' : 'Approuvé'}</th><th>${isEn ? 'Topic' : 'Sujet'}</th></tr></thead><tbody>${lignes}</tbody></table></div>` : `<p class="account-note">${isEn ? 'No message yet.' : 'Aucun message pour l’instant.'}</p>`}`;
 }
 async function adminPreocSpam(id, spam){
-  const { error } = await supabaseClient.from('ab_preoccupations').update(spam ? { statut: 'spam', sujet: null } : { statut: 'nouveau', sujet: null }).eq('id', id);
+  const { error } = await supabaseClient.from('nl_preoccupations').update(spam ? { statut: 'spam', sujet: null } : { statut: 'nouveau', sujet: null }).eq('id', id);
   if(error){ console.error('adminPreocSpam:', error); alert(currentLang === 'en' ? 'Not saved.' : 'Pas enregistré.'); }
   renderAdminPreoccupations();
 }
@@ -2183,13 +2183,13 @@ async function adminPreocSujet(id, sujet, menu){
     if(libelle.length < 2){ if(menu) renderAdminPreoccupations(); return; }
     sujet = libelle;
   }
-  const { error } = await supabaseClient.from('ab_preoccupations').update(sujet ? { sujet } : { statut: 'nouveau', sujet: null }).eq('id', id);
+  const { error } = await supabaseClient.from('nl_preoccupations').update(sujet ? { sujet } : { statut: 'nouveau', sujet: null }).eq('id', id);
   if(error){ console.error('adminPreocSujet:', error); alert(currentLang === 'en' ? 'Not saved.' : 'Pas enregistré.'); }
   renderAdminPreoccupations();
 }
 async function adminPreocApprouver(id, aUnSujet){
   if(!aUnSujet){ alert(currentLang === 'en' ? 'Pick a topic first, in the menu next to Spam.' : 'Choisissez d’abord un sujet, dans le menu à côté de Spam.'); return; }
-  const { error } = await supabaseClient.from('ab_preoccupations').update({ statut: 'classe' }).eq('id', id);
+  const { error } = await supabaseClient.from('nl_preoccupations').update({ statut: 'classe' }).eq('id', id);
   if(error){ console.error('adminPreocApprouver:', error); alert(currentLang === 'en' ? 'Not saved.' : 'Pas enregistré.'); }
   renderAdminPreoccupations();
 }
@@ -2396,8 +2396,8 @@ async function mdAlertes(isEn){
     return;
   }
   const [m, p] = await Promise.all([
-    supabaseClient.from('ab_alertes_mots_cles').select('id, mot').eq('portee', 'assemblee').order('created_at'),
-    supabaseClient.from('ab_alertes_preferences').select('actif').maybeSingle(),
+    supabaseClient.from('nl_alertes_mots_cles').select('id, mot').eq('portee', 'assemblee').order('created_at'),
+    supabaseClient.from('nl_alertes_preferences').select('actif').maybeSingle(),
   ]);
   const mots = m.data ?? [];
   const actif = p.data?.actif !== false;
@@ -2437,7 +2437,7 @@ async function mdAjouterMot(){
   const note = document.getElementById('mdMotNote');
   const mot = (champ?.value || '').trim().replace(/\s+/g, ' ');
   if(mot.length < 2 || mot.length > 60){ note.textContent = isEn ? 'Between 2 and 60 characters.' : 'Entre 2 et 60 caractères.'; return; }
-  const { error } = await supabaseClient.from('ab_alertes_mots_cles').insert({ user_id: currentUser.id, mot, portee: 'assemblee' });
+  const { error } = await supabaseClient.from('nl_alertes_mots_cles').insert({ user_id: currentUser.id, mot, portee: 'assemblee' });
   if(error){
     note.textContent = /duplicate|23505/.test(error.message + error.code) ? (isEn ? 'This keyword is already in your list.' : 'Ce mot-clé est déjà dans votre liste.')
       : /limite de \d+ mots/.test(error.message) ? (isEn ? `All ${MD_MOTS_MAX} keywords are used.` : `Vos ${MD_MOTS_MAX} mots-clés sont utilisés.`)
@@ -2449,13 +2449,13 @@ async function mdAjouterMot(){
 }
 async function mdRetirerMot(id){
   const isEn = currentLang === 'en';
-  const { error } = await supabaseClient.from('ab_alertes_mots_cles').delete().eq('id', id);
+  const { error } = await supabaseClient.from('nl_alertes_mots_cles').delete().eq('id', id);
   if(error){ const n = document.getElementById('mdMotNote'); if(n) n.textContent = isEn ? 'Could not remove it. Try again.' : 'Impossible de le retirer. Réessayez.'; return; }
   mdAlertes(isEn);
 }
 async function mdAlertesActif(actif){
   const isEn = currentLang === 'en';
-  const { error } = await supabaseClient.from('ab_alertes_preferences').upsert({ user_id: currentUser.id, actif, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+  const { error } = await supabaseClient.from('nl_alertes_preferences').upsert({ user_id: currentUser.id, actif, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
   if(error){ const n = document.getElementById('mdMotNote'); if(n) n.textContent = isEn ? 'The change was not saved. Try again.' : 'Le changement n’a pas été enregistré. Réessayez.'; return; }
   mdAlertes(isEn);
 }
@@ -2519,7 +2519,7 @@ async function mdVeille(isEn){
     zone.innerHTML = `<div class="md-carte">${tete}<p class="md-note">${isEn ? 'Reserved for subscribers.' : 'Réservé aux abonné·e·s.'} <a class="md-lien" href="/abonnement">${isEn ? 'See the subscription' : 'Voir l’abonnement'}</a></p></div>`;
     return;
   }
-  const { data, error } = await supabaseClient.from('ab_alertes_preferences').select('veille_themes').maybeSingle();
+  const { data, error } = await supabaseClient.from('nl_alertes_preferences').select('veille_themes').maybeSingle();
   if(error){
     zone.innerHTML = `<div class="md-carte">${tete}<p class="md-note">${isEn ? 'Topic watch is not available yet. Come back soon.' : 'La veille par thème n’est pas encore ouverte. Revenez bientôt.'}</p></div>`;
     return;
@@ -2539,7 +2539,7 @@ async function mdVeilleChoix(){
   const isEn = currentLang === 'en';
   const note = document.getElementById('mdVeilleNote');
   const themes = [...document.querySelectorAll('#mdVeille input[type="checkbox"]:checked')].map((c) => c.value);
-  const { error } = await supabaseClient.from('ab_alertes_preferences').upsert({ user_id: currentUser.id, veille_themes: themes, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+  const { error } = await supabaseClient.from('nl_alertes_preferences').upsert({ user_id: currentUser.id, veille_themes: themes, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
   if(error){
     if(note) note.textContent = /abonn/.test(error.message) ? (isEn ? 'Reserved for subscribers.' : 'Réservé aux abonné·e·s.') : (isEn ? 'The change was not saved. Try again.' : 'Le changement n’a pas été enregistré. Réessayez.');
     return;
@@ -2908,15 +2908,15 @@ window.abUtiliserCode = abUtiliserCode;
 function abMessageCode(code, quoi, isEn){
   const lien = `${location.origin}/abonnement?code=${encodeURIComponent(code.replace(/-/g, ''))}${isEn ? '&lang=en' : ''}#code`;
   return {
-    sujet: isEn ? 'A DossierAlberta subscription for you' : 'Un abonnement à DossierAlberta pour vous',  // N.-B.
+    sujet: isEn ? 'A DossierTerre-Neuve subscription for you' : 'Un abonnement à DossierTerre-Neuve pour vous',  // N.-B.
     corps: isEn
-      ? `I am giving you ${quoi} of DossierAlberta: bills, votes and MLAs of the Legislative Assembly of Alberta, with the subscriber tools.
+      ? `I am giving you ${quoi} of DossierTerre-Neuve: bills, votes and MLAs of the Legislative Assembly of Alberta, with the subscriber tools.
 
 Click to activate it (the code is already filled in):
 ${lien}
 
 Code: ${code}`
-      : `Je vous offre ${quoi} à DossierAlberta : projets de loi, votes et élu·e·s de l'Assemblée législative de l’Alberta, avec les outils des abonné·e·s.
+      : `Je vous offre ${quoi} à DossierTerre-Neuve : projets de loi, votes et élu·e·s de l'Assemblée législative de l’Alberta, avec les outils des abonné·e·s.
 
 Cliquez pour l’activer (le code est déjà inscrit) :
 ${lien}
@@ -3173,10 +3173,10 @@ async function renderAdminFlagCounts(){
   // des « #27053 ». Admins seulement, donc jamais payé par un visiteur ordinaire.
   await chargerChallenges();
 
-  const { data, error } = await supabaseClient.from('ab_bill_flags').select('bill_id');
+  const { data, error } = await supabaseClient.from('nl_bill_flags').select('bill_id');
   if(error){ console.error('renderAdminFlagCounts failed:', error); container.innerHTML = ''; return; }
   // État de campagne (seuil courant + escalade en attente) — table bill_campaign.
-  const { data: campData } = await supabaseClient.from('ab_bill_campaign').select('bill_id, threshold, escalation_pending');
+  const { data: campData } = await supabaseClient.from('nl_bill_campaign').select('bill_id, threshold, escalation_pending');
   const camp = {}; for(const r of (campData || [])) camp[r.bill_id] = r;
 
   const isEn = currentLang === 'en';
@@ -3210,11 +3210,11 @@ async function renderAdminFlagCounts(){
 // escalation_pending → le prochain digest aux 2 semaines annonce « le parrain a
 // répondu mais insuffisant, on continue jusqu'à X ». Mutation via la RLS admin.
 async function adminResend(billId){
-  const { data } = await supabaseClient.from('ab_bill_campaign').select('threshold').eq('bill_id', billId).maybeSingle();
+  const { data } = await supabaseClient.from('nl_bill_campaign').select('threshold').eq('bill_id', billId).maybeSingle();
   const cur = data ? data.threshold : PETITION_TIERS[0];
   const next = PETITION_TIERS.find(t => t > cur) ?? cur;
   if(next === cur && !confirm('Seuil déjà au maximum. Renvoyer quand même un courriel d\'escalade au prochain digest ?')) return;
-  const { error } = await supabaseClient.from('ab_bill_campaign').upsert(
+  const { error } = await supabaseClient.from('nl_bill_campaign').upsert(
     { bill_id: billId, threshold: next, escalation_pending: true, updated_at: new Date().toISOString() },
     { onConflict: 'bill_id' }
   );
@@ -3226,7 +3226,7 @@ async function adminResend(billId){
 // Reset (bouton admin) : efface la campagne de ce projet — repart à zéro.
 async function adminReset(billId){
   if(!confirm('Réinitialiser la campagne de ce projet (repart à zéro) ?')) return;
-  const { error } = await supabaseClient.from('ab_bill_campaign').delete().eq('bill_id', billId);
+  const { error } = await supabaseClient.from('nl_bill_campaign').delete().eq('bill_id', billId);
   if(error){ alert('Erreur : ' + error.message); return; }
   renderAdminFlagCounts();
 }
@@ -4191,7 +4191,7 @@ const ASSEMBLY = {
   // N.-B. (7 nov. 2026) : l'Assemblée législative siège ; aucune élection en cours. Les champs
   // d'élection de DossierQuébec restent, vides, pour que les fonctions qui les lisent ne changent pas.
   dissolved: false,
-  challenge: false,    // Martin, 3 déc. 2026 : challenge retiré (sans pétition en ligne au N.-B., il ne menait à rien). Bouton, badge et bande jaune disparaissent ; les 3 demandes restent dans ab_bill_flags
+  challenge: false,    // Martin, 3 déc. 2026 : challenge retiré (sans pétition en ligne au N.-B., il ne menait à rien). Bouton, badge et bande jaune disparaissent ; les 3 demandes restent dans nl_bill_flags
   filtreChallenge: false,   // … mais pas de filtre « 🔥 Challengés » (l'accueil garde ses « projets signalés », maquette)
   abonnement: false,   // Martin, 7 nov. 2026 (soir) : abonnement éteint au N.-B. pour l'instant
   cafe: false,         // … et les pastilles « ☕ Appuyez-nous » aussi
@@ -5035,14 +5035,14 @@ const nextChallengeTier = cnt => CHALLENGE_TIERS.find(t => cnt < t) ?? null;
 let challengedCache = null;
 
 // N.-B. (Martin, 3 déc. 2026) : la bande de l'accueil classe les projets les plus consultés des
-// 30 derniers jours (ab_plus_consultes, scripts/supabase-ab-vues-projets.sql). Tant qu'il y a
+// 30 derniers jours (nl_plus_consultes, scripts/supabase-ab-vues-projets.sql). Tant qu'il y a
 // moins de PLUS_CONSULTES_MIN projets comptés, elle garde les projets signalés.
 const PLUS_CONSULTES_MIN = 3;
 let plusConsultesCache = null;
 async function chargerPlusConsultes(){
   if(plusConsultesCache !== null) return plusConsultesCache;
   try{
-    const { data, error } = await supabaseClient.rpc('ab_plus_consultes', { p_jours: 30, p_limite: 10 });
+    const { data, error } = await supabaseClient.rpc('nl_plus_consultes', { p_jours: 30, p_limite: 10 });
     plusConsultesCache = (!error && Array.isArray(data)) ? data : [];
   }catch(e){ plusConsultesCache = []; }
   if(plusConsultesCache.some(c => !bills.some(b => b.id === Number(c.bill_id)))){
@@ -5091,7 +5091,7 @@ async function chargerChallenges(){
   if(challengedCache !== null) return challengedCache;
   if(!ASSEMBLY.challenge) return (challengedCache = []);   // N.-B. : aucun compteur à charger
   try{
-    const { data, error } = await supabaseClient.rpc('ab_flag_counts');
+    const { data, error } = await supabaseClient.rpc('nl_flag_counts');
     challengedCache = (!error && Array.isArray(data)) ? data : [];
   }catch(e){ challengedCache = []; }
   if(challengedCache.some(c => !bills.some(b => b.id === Number(c.bill_id)))){
@@ -5117,7 +5117,7 @@ function shareChallenge(billId, count, platform, evt){
   const num = b ? b.num : '';
   const title = b ? (isEn ? (b.titleEn || b.title) : b.title) : '';
   const n = Number(count).toLocaleString(isEn ? 'en-CA' : 'fr-CA');
-  const url = 'https://dossieralberta.ca/' + paramLangue(true);
+  const url = 'https://dossierterreneuve.ca/' + paramLangue(true);
   const text = Number(count) < 1
     ? (isEn ? `Bill no. ${num} — ${title}, explained in plain language:` : `Le projet de loi n° ${num} — ${title}, expliqué en clair :`)
     : isEn
@@ -5181,7 +5181,7 @@ function boiteAbonnement(isEn){
     <div class="bill-abo-ligne"><input type="email" required autocomplete="email" placeholder="${isEn ? 'Your email' : 'Votre courriel'}" aria-label="${isEn ? 'Your email' : 'Votre courriel'}">
     <button type="submit" class="bill-abo-btn">${isEn ? 'Get the link' : 'Recevoir le lien'}</button></div>
     <p class="bill-abo-note" aria-live="polite">${isEn ? 'Free. No password: a link arrives by email.' : 'Gratuit. Pas de mot de passe : un lien arrive par courriel.'}</p></form>
-  ` + (ASSEMBLY.abonnement === false ? '' : `<a class="bill-more bill-abo-devenir" href="/abonnement${isEn ? '?lang=en' : ''}" onclick="event.stopPropagation()">${isEn ? 'Become DossierAlberta' : 'Devenez DossierAlberta'} →</a>`);   // N.-B. : nom du site
+  ` + (ASSEMBLY.abonnement === false ? '' : `<a class="bill-more bill-abo-devenir" href="/abonnement${isEn ? '?lang=en' : ''}" onclick="event.stopPropagation()">${isEn ? 'Become DossierTerre-Neuve' : 'Devenez DossierTerre-Neuve'} →</a>`);   // N.-B. : nom du site
 }
 async function billEnvoyerLien(form){
   const isEn = currentLang === 'en';
@@ -5210,7 +5210,7 @@ function shareBill(billId, platform, evt){
   if(!b) return;
   const title = isEn ? (b.titleEn || b.title) : b.title;
   // L'adresse de la page du projet (scripts/build-bill-pages.js) : c'est elle que Google indexe.
-  const url = (b.legislature && b.introSession ? `https://dossieralberta.ca/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}` : `https://dossieralberta.ca/projets-de-loi?pl=${encodeURIComponent(b.num)}`) + paramLangue(false);
+  const url = (b.legislature && b.introSession ? `https://dossierterreneuve.ca/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}` : `https://dossierterreneuve.ca/projets-de-loi?pl=${encodeURIComponent(b.num)}`) + paramLangue(false);
   const text = isEn
     ? `Bill no. ${b.num} — ${title}`
     : `Projet de loi n° ${b.num} — ${title}`;
@@ -5853,25 +5853,25 @@ const VIEW_SLUGS = { apercu:'/', ministres:'/ministres', ministre:'/ministres', 
 const SLUG_VIEWS = { '':'apercu', 'ministres':'ministres', 'ministres/':'ministre', 'projets-de-loi':'projets', 'votes':'votes', 'nouvelles-lois':'nouvelles-lois', 'archives':'archives', 'archives/':'ancien', 'deputes/':'ministre', 'lexique':'lexique', 'represente-ta-ville':'represente', 'promesses':'promesses', 'sources':'bd', 'mon-dossier':'mondossier', 'regles':'regles', 'benevoles':'benevoles', 'abonnement':'abonnement' };
 // Titres ANGLAIS seulement : le français vient du <title> de la page (voir syncTitle).
 const PAGE_META = {
-  bd:        { en:"Site updates — DossierAlberta" },
-  apercu:    { en:"Alberta's Legislative Assembly in plain language — DossierAlberta" },
-  ministres: { en:"Alberta's Executive Council and MLAs — DossierAlberta" },
+  bd:        { en:"Site updates — DossierTerre-Neuve" },
+  apercu:    { en:"Alberta's Legislative Assembly in plain language — DossierTerre-Neuve" },
+  ministres: { en:"Alberta's Executive Council and MLAs — DossierTerre-Neuve" },
   // Page d'un ministre (/ministres/nicolas-marceau, scripts/build-minister-pages.js) : son titre anglais est dans la page.
-  ministre:  { get en(){ return document.getElementById('view-ministre')?.dataset.titreEn || 'Alberta minister — DossierAlberta'; } },
+  ministre:  { get en(){ return document.getElementById('view-ministre')?.dataset.titreEn || 'Alberta minister — DossierTerre-Neuve'; } },
   // Anciens ministres (/archives/43/ministres…, scripts/build-anciens-ministres.js) : titre anglais dans la page.
-  ancien:    { get en(){ return document.getElementById('view-ancien')?.dataset.titreEn || 'Former minister — DossierAlberta'; } },
-  projets:   { en:"Alberta bills — DossierAlberta" },
-  votes:     { en:"Recorded divisions in Alberta — DossierAlberta" },
-  lexique:   { en:"Legislative Assembly glossary — DossierAlberta" },
-  represente:{ en:"Represent your city — DossierAlberta" },
-  archives:  { en:"Legislative Assembly archives — DossierAlberta" },   // N.-B.
-  'nouvelles-lois': { en:"New laws in Alberta, month by month — DossierAlberta" },
+  ancien:    { get en(){ return document.getElementById('view-ancien')?.dataset.titreEn || 'Former minister — DossierTerre-Neuve'; } },
+  projets:   { en:"Alberta bills — DossierTerre-Neuve" },
+  votes:     { en:"Recorded divisions in Alberta — DossierTerre-Neuve" },
+  lexique:   { en:"Legislative Assembly glossary — DossierTerre-Neuve" },
+  represente:{ en:"Represent your city — DossierTerre-Neuve" },
+  archives:  { en:"Legislative Assembly archives — DossierTerre-Neuve" },   // N.-B.
+  'nouvelles-lois': { en:"New laws in Alberta, month by month — DossierTerre-Neuve" },
   promesses: { en:"2026 Quebec election promises — DossierQuébec" },
-  mondossier:{ en:"My file — DossierAlberta" },
-  introuvable:{ en:"Page not found (404) — DossierAlberta" },
-  regles:    { en:"DossierAlberta's sourcing rules — DossierAlberta" },
-  benevoles: { en:"Volunteers: bill summaries — DossierAlberta" },   // N.-B.
-  abonnement:{ en:"The optional subscription — DossierAlberta" },
+  mondossier:{ en:"My file — DossierTerre-Neuve" },
+  introuvable:{ en:"Page not found (404) — DossierTerre-Neuve" },
+  regles:    { en:"DossierTerre-Neuve's sourcing rules — DossierTerre-Neuve" },
+  benevoles: { en:"Volunteers: bill summaries — DossierTerre-Neuve" },   // N.-B.
+  abonnement:{ en:"The optional subscription — DossierTerre-Neuve" },
 };
 function viewFromPath(){
   // La page 404 est servie à N'IMPORTE quelle adresse inconnue : c'est sa présence qui la désigne,
@@ -6375,14 +6375,14 @@ document.addEventListener('click', (e) => {
 
 // Compteur de suivis à côté de chaque bouton « Suivre » (Martin, 4 nov. 2026) : combien de personnes
 // suivent cet·te élu·e, toutes clés confondues (ministre, Nom|Circonscription). Fonction Supabase
-// public.ab_suivis() (security definer, seulement des totaux par nom). Rien d'affiché sous 1.
+// public.nl_suivis() (security definer, seulement des totaux par nom). Rien d'affiché sous 1.
 let _nbSuivis = null, _nbSuivisDemande = null;
 function nbSuivisCharger(){
   if(_nbSuivisDemande) return _nbSuivisDemande;
   _nbSuivisDemande = (async () => {
     try{
       if(typeof supabaseClient === 'undefined' || !supabaseClient?.rpc) return null;
-      const { data, error } = await supabaseClient.rpc('ab_suivis_elus');
+      const { data, error } = await supabaseClient.rpc('nl_suivis_elus');
       if(error || !Array.isArray(data)) return null;
       _nbSuivis = new Map(data.map((r) => [norm(r.nom), Number(r.nb) || 0]));
       return _nbSuivis;
@@ -6404,7 +6404,7 @@ function nbSuivisDecorer(){
     const texte = ` (${n < 1000 ? n : n < 100000 ? `${Math.floor(n / 1000)}k+` : '100k+'})`;
     if(!pastille){ pastille = document.createElement('span'); pastille.className = 'nb-suivis'; b.append(pastille); }
     if(pastille.textContent !== texte) pastille.textContent = texte;
-    b.title = isEn ? `${n} ${n > 1 ? 'people follow' : 'person follows'} ${nom} on DossierAlberta` : `${n} personne${n > 1 ? 's suivent' : ' suit'} ${nom} sur DossierAlberta`;
+    b.title = isEn ? `${n} ${n > 1 ? 'people follow' : 'person follows'} ${nom} on DossierTerre-Neuve` : `${n} personne${n > 1 ? 's suivent' : ' suit'} ${nom} sur DossierTerre-Neuve`;
   });
 }
 (() => {
@@ -6435,5 +6435,5 @@ function nbSuivisDecorer(){
   if(navigator.webdriver || /bot|crawl|spider|slurp|preview|headless|lighthouse/i.test(navigator.userAgent)) return;
   const id = Number(m[2]) * 100000 + Number(m[3]) * 1000 + Number(m[1]);
   try{ if(sessionStorage.getItem('nb:vue:' + id)) return; sessionStorage.setItem('nb:vue:' + id, '1'); }catch(e){}
-  try{ supabaseClient.rpc('ab_compter_vue', { p_bill: id }).then(() => {}, () => {}); }catch(e){}
+  try{ supabaseClient.rpc('nl_compter_vue', { p_bill: id }).then(() => {}, () => {}); }catch(e){}
 })();

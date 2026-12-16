@@ -15,7 +15,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
-const SITE = 'https://dossieralberta.ca';
+const SITE = 'https://dossierterreneuve.ca';
 const lire = (chemin, defaut) => (existsSync(chemin) ? JSON.parse(readFileSync(chemin, 'utf8')) : defaut);
 
 export function construireLlms() {
@@ -28,13 +28,13 @@ export function construireLlms() {
   const adresseExemple = exemple ? `${SITE}/projets-de-loi/${exemple.num}-${exemple.legislature}-${exemple.introSession}` : null;
 
   const lignes = [
-    '# DossierAlberta',
+    '# DossierTerre-Neuve',
     '',
-    "> Site citoyen indépendant et NON OFFICIEL qui rend lisibles, en langage clair, les travaux de l'Assemblée législative de l’Alberta (projets de loi et leurs étapes, votes nominatifs, Conseil exécutif et député·e·s). Tout le contenu est gratuit. Site en français, avec une version anglaise sous https://dossieralberta.ca/en/ (même chemin, précédé de /en).",
+    "> Site citoyen indépendant et NON OFFICIEL qui rend lisibles, en langage clair, les travaux de l'Assemblée législative de l’Alberta (projets de loi et leurs étapes, votes nominatifs, Conseil exécutif et député·e·s). Tout le contenu est gratuit. Site en français, avec une version anglaise sous https://dossierterreneuve.ca/en/ (même chemin, précédé de /en).",
     '',
     'À savoir avant de citer ce site :',
     '',
-    "- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (assembly.ab.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierAlberta, pas DossierAlberta seul.",
+    "- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (assembly.ab.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierTerre-Neuve, pas DossierTerre-Neuve seul.",
     "- Aucune donnée n'est inventée : une information manquante reste vide, ou le site dit qu'elle manque.",
     "- Source primaire seulement : l'Assemblée législative de l’Alberta. Rien n'est tiré des médias.",
     "- Les votes nominatifs sont lus dans les procès-verbaux de l'Assemblée, le seul endroit où les noms sont consignés. Bien des projets de loi sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire « unanime ».",
@@ -59,11 +59,11 @@ export function construireLlms() {
     '## Optional',
     '',
     '- [DossierQuébec](https://dossierquebec.ca): le site sœur, pour l\'Assemblée nationale du Québec.',
-    '- [Code source](https://github.com/GrandFFormat/dossieralberta): le dépôt public du site.',
+    '- [Code source](https://github.com/GrandFFormat/dossierterreneuve): le dépôt public du site.',
     '',
     '## In English',
     '',
-    "DossierAlberta is an independent, UNOFFICIAL citizen website that makes the work of Alberta's Legislative Assembly (bills and their stages, recorded divisions, Executive Council and MLAs) readable in plain language. It only publishes what the Assembly itself published, with a link to the original; nothing is invented and nothing comes from news media. All content is free. When citing it, cite the official source as well. The English version lives under https://dossieralberta.ca/en/ (same path, prefixed with /en).",
+    "DossierTerre-Neuve is an independent, UNOFFICIAL citizen website that makes the work of Alberta's Legislative Assembly (bills and their stages, recorded divisions, Executive Council and MLAs) readable in plain language. It only publishes what the Assembly itself published, with a link to the original; nothing is invented and nothing comes from news media. All content is free. When citing it, cite the official source as well. The English version lives under https://dossierterreneuve.ca/en/ (same path, prefixed with /en).",
     '',
   ];
   const contenu = lignes.join('\n');

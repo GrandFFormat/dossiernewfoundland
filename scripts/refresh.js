@@ -47,7 +47,7 @@ const SCRAPERS = [
   // Résumés en langage clair : seulement ceux qui manquent. Après bills.js (il lui faut le PDF du
   // projet) ; bills.js les verse dans les projets au passage suivant. Doux : une panne de l'API ne
   // bloque pas le reste.
-  ['Résumés IA des projets qui n’en ont pas', ['scrapers/ab-resumes.js'], { soft: true }],
+  ['Résumés IA des projets qui n’en ont pas', ['scrapers/nl-resumes.js'], { soft: true }],
   ['Scrape : votes nominatifs (Votes and Proceedings, assembly.ab.ca)', ['scrapers/votes.js']],
   ['Scrape : motions (Votes and Proceedings, assembly.ab.ca)', ['scrapers/motions.js'], { soft: true }],
   // Le lobbying déclaré sur les projets de loi : le LUNDI seulement (Martin, 7 déc. 2026), dans l'envoi

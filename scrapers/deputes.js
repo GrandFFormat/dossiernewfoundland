@@ -24,7 +24,7 @@
 // signalé et garde son nom anglais.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { lirePage, texte, absolue, HOTE } from './ab-commun.js';
+import { lirePage, texte, absolue, HOTE } from './nl-commun.js';
 
 const LISTE = '/members/members-of-the-legislative-assembly';
 const FICHE = (mid) => `/members/members-of-the-legislative-assembly/member-information?mid=${mid}&legl=31&from=mla_home`;

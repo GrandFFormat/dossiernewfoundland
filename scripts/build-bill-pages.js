@@ -22,7 +22,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync
 import { PAGES_EN } from './pages-en.js';
 import { slugMinistre, norm } from './build-minister-pages.js';
 
-const SITE = 'https://dossieralberta.ca';
+const SITE = 'https://dossierterreneuve.ca';
 const DOSSIER = 'projets-de-loi';
 const echapper = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const texte = (html) => String(html ?? '').replace(/<details[\s\S]*?<\/details>/g, '').replace(/([^.!?])\s*<\/li>/g, '$1. ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -136,8 +136,8 @@ export function construirePagesProjets() {
     // Un numéro repris d'une session à l'autre porte sa session, sinon deux pages auraient le même titre.
     const nomFr = `Projet de loi ${b.num}`;
     const nomEn = `Bill ${b.num}`;
-    const titre = `${nomFr} (Alb.${doublon ? `, ${ordFr(b.introSession)} session` : ''}) : ${couper(b.title, 60)} — DossierAlberta`;
-    const titreEnPage = `${nomEn} (Alta.${doublon ? `, ${ordEn(b.introSession)} session` : ''}): ${couper(titreEn, 60)} — DossierAlberta`;
+    const titre = `${nomFr} (Alb.${doublon ? `, ${ordFr(b.introSession)} session` : ''}) : ${couper(b.title, 60)} — DossierTerre-Neuve`;
+    const titreEnPage = `${nomEn} (Alta.${doublon ? `, ${ordEn(b.introSession)} session` : ''}): ${couper(titreEn, 60)} — DossierTerre-Neuve`;
     const parrain = nomDuParrain(b.sponsor);
     const etapeFr = (b.note || '').replace(/ le (\d{4}-\d{2}-\d{2})/g, (_, d) => ` le ${dateFr(d)}`);
     const etapeEn = (b.noteEn || '').replace(/ on (\d{4}-\d{2}-\d{2})/g, (_, d) => ` on ${dateEn(d)}`);

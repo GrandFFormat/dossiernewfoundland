@@ -28,10 +28,10 @@
 // api.env est ignoré par git.
 //
 // Usage :
-//   node scrapers/ab-resumes.js --dry-run       ce que ça coûterait, sans rien dépenser
-//   node scrapers/ab-resumes.js --limit 4       un petit lot (4 projets) pour relire à la main
-//   node scrapers/ab-resumes.js                 tout ce qui manque
-//   node scrapers/ab-resumes.js --session 2     une seule session
+//   node scrapers/nl-resumes.js --dry-run       ce que ça coûterait, sans rien dépenser
+//   node scrapers/nl-resumes.js --limit 4       un petit lot (4 projets) pour relire à la main
+//   node scrapers/nl-resumes.js                 tout ce qui manque
+//   node scrapers/nl-resumes.js --session 2     une seule session
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -39,7 +39,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
-import { lire } from './ab-commun.js';
+import { lire } from './nl-commun.js';
 
 const ecrireJson = (chemin, donnees) => writeFileSync(chemin, `${JSON.stringify(donnees, null, 1)}\n`, 'utf8');
 

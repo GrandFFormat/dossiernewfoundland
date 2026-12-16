@@ -14,7 +14,7 @@
 import { load } from 'cheerio';
 
 export const USER_AGENT =
-  'dossier-alberta-scraper/0.1 (projet citoyen independant; +https://github.com/GrandFFormat/dossieralberta)';
+  'dossier-alberta-scraper/0.1 (projet citoyen independant; +https://github.com/GrandFFormat/dossierterreneuve)';
 export const HOTE = 'https://www.assembly.ab.ca';
 const DELAI_MS = 10_000;
 

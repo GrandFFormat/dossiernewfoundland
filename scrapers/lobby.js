@@ -29,7 +29,7 @@
 
 import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { load } from 'cheerio';
-import { USER_AGENT } from './ab-commun.js';
+import { USER_AGENT } from './nl-commun.js';
 import { lignesDuPdf } from './lobby-pdf.js';
 
 const HOTE = 'https://www.albertalobbyistregistry.ca';
@@ -171,7 +171,7 @@ export function numerosDeProjet(s) {
   return [...nums];
 }
 
-// --- Rattacher un numéro à un projet de DossierAlberta --------------------------------------------
+// --- Rattacher un numéro à un projet de DossierTerre-Neuve --------------------------------------------
 function tousLesProjets() {
   const projets = [...(lireJson('data/bills.json', { bills: [] }).bills)];
   const arch = 'data/archives';
