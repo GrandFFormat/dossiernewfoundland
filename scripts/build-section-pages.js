@@ -199,15 +199,15 @@ const PAGES = [
   {
     fichier: 'ministres.html', vue: 'ministres', onglet: 'ministres', url: '/ministres',
     donnees: ['ministers', 'deputesRaw', 'deputeEmails', 'presences', 'historiqueLeg', 'billsParrains'],
-    title: 'Le Conseil exécutif de l’Alberta — DossierNewfoundland',
-    desc: "Qui siège au Conseil exécutif de l’Alberta : chaque ministre et ses portefeuilles, puis les 87 député·e·s de l'Assemblée législative, parti par parti.",
+    title: 'Le Conseil exécutif de T.-N.-L. — DossierNewfoundland',
+    desc: "Qui siège au Conseil exécutif de Terre-Neuve-et-Labrador : chaque ministre et ses portefeuilles, puis les 40 député·e·s de la Chambre d'assemblée, parti par parti.",
     fil: 'Ministres et député·e·s', cle: 'fil.ministres', frequence: 'weekly', priorite: '0.8',
   },
   {
     fichier: 'projets-de-loi.html', vue: 'projets', onglet: 'projets', url: '/projets-de-loi',
     donnees: ['bills', 'deputesRaw'],
-    title: 'Projets de loi de l’Alberta — DossierNewfoundland',
-    desc: "Les projets de loi de l'Assemblée législative de l’Alberta, avec leur étape réelle et la date de chaque lecture, et le lien vers le texte officiel.",
+    title: 'Projets de loi de Terre-Neuve-et-Labrador — DossierNewfoundland',
+    desc: "Les projets de loi de la Chambre d'assemblée de Terre-Neuve-et-Labrador, avec leur étape réelle et la date de chaque lecture, et le lien vers le texte officiel.",
     fil: 'Projets de loi', cle: 'fil.projets', frequence: 'daily', priorite: '0.9',
   },
   {
@@ -215,8 +215,8 @@ const PAGES = [
     // La page reste en ligne et indexée, liée du pied de page et de /projets-de-loi.
     fichier: 'votes.html', vue: 'votes', onglet: null, url: '/votes',
     donnees: ['votes', 'deputesRaw', 'billsTitres'],
-    title: "Votes nominatifs en Alberta — DossierNewfoundland",
-    desc: "Les votes nominatifs de l'Assemblée législative de l’Alberta, lus dans ses procès-verbaux : qui a voté pour ou contre, député·e par député·e, sans interprétation.",
+    title: "Votes nominatifs à Terre-Neuve-et-Labrador — DossierNewfoundland",
+    desc: "Les votes nominatifs de la Chambre d'assemblée de Terre-Neuve-et-Labrador : qui a voté pour ou contre, député·e par député·e, sans interprétation.",
     fil: 'Votes', cle: 'fil.votes', frequence: 'daily', priorite: '0.9',
   },
   {
@@ -234,15 +234,15 @@ const PAGES = [
     // scripts/build-nouvelles-lois.js et data/nouvelles-lois.json. Onglet « Loi + ».
     fichier: 'nouvelles-lois.html', vue: 'nouvelles-lois', onglet: 'nouvelles-lois', url: '/nouvelles-lois',
     donnees: [],
-    title: "Nouvelles lois de l’Alberta, mois par mois — DossierNewfoundland",
-    desc: "Chaque loi de l’Alberta sanctionnée depuis janvier 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
+    title: "Nouvelles lois de T.-N.-L., mois par mois — DossierNewfoundland",
+    desc: "Chaque loi de Terre-Neuve-et-Labrador sanctionnée depuis janvier 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
     fil: "Nouvelles lois", cle: 'fil.nouvelleslois', frequence: 'weekly', priorite: '0.8',
   },
   {
     fichier: 'lexique.html', vue: 'lexique', onglet: 'lexique', url: '/lexique',
     donnees: [],
-    title: "Lexique de l'Assemblée législative — DossierNewfoundland",
-    desc: "Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l'Assemblée législative de l’Alberta expliqué simplement, sources à l'appui.",
+    title: "Lexique de la Chambre d'assemblée — DossierNewfoundland",
+    desc: "Première lecture, sanction royale, vote par appel nominal : le vocabulaire de la Chambre d'assemblée de T.-N.-L. expliqué simplement, sources à l'appui.",
     fil: 'Lexique', cle: 'fil.lexique', frequence: 'monthly', priorite: '0.6',
   },
   {
@@ -254,7 +254,7 @@ const PAGES = [
     fichier: 'mon-dossier.html', vue: 'mondossier', onglet: 'mondossier', url: '/mon-dossier', prive: true,
     donnees: ['bills'],
     title: 'Mon dossier — DossierNewfoundland',
-    desc: "Votre espace à l'Assemblée législative : les projets de loi que vous suivez, les ministres et député·e·s suivis, vos mots-clés et votre alerte du matin.",
+    desc: "Votre espace à la Chambre d'assemblée : les projets de loi que vous suivez, les ministres et député·e·s suivis, vos mots-clés et votre alerte du matin.",
     fil: 'Mon dossier', cle: 'fil.mondossier', frequence: 'weekly', priorite: '0.1',
   },
   {
@@ -279,7 +279,7 @@ const PAGES = [
     fichier: 'benevoles.html', vue: 'benevoles', onglet: null, url: '/benevoles',
     donnees: [],
     title: 'Bénévoles : résumés de projets de loi — DossierNewfoundland',
-    desc: "Aidez à remplacer les résumés IA des projets de loi de l’Alberta par des résumés écrits et relus par des personnes, sur r/DossierCanada.",
+    desc: "Aidez à remplacer les résumés IA des projets de loi de Terre-Neuve-et-Labrador par des résumés écrits et relus par des personnes, sur r/DossierCanada.",
     fil: 'Bénévoles', cle: 'fil.benevoles', frequence: 'monthly', priorite: '0.4',
   },
   // N.-B. (Martin, 7 nov. 2026) : pas de page /abonnement pour l'instant.
@@ -287,7 +287,7 @@ const PAGES = [
     fichier: 'sources.html', vue: 'bd', onglet: null, url: '/sources',
     donnees: ['journal'],
     title: 'Mises à jour du site — DossierNewfoundland',
-    desc: "Ce qui change sur DossierNewfoundland, site citoyen indépendant qui rend lisible l'Assemblée législative de l’Alberta, et qui est derrière le projet.",
+    desc: "Ce qui change sur DossierNewfoundland, site citoyen indépendant qui rend lisible la Chambre d'assemblée de Terre-Neuve-et-Labrador, et qui est derrière le projet.",
     fil: 'Mises à jour du site', cle: 'fil.bd', frequence: 'weekly', priorite: '0.4',
   },
 ];
@@ -400,18 +400,18 @@ function prerendus(valeurs, en = false) {
     nouvellesLois: nouvellesLois(valeurs.bills),
     apercuBills: bloc('apercuBills', en ? 'Recently active bills' : 'Projets de loi récemment actifs', bills.slice(0, 4).map((b) => projet(b, en)),
       `${source}${en ? ":" : " :"} ${ASSNAT}.`),
-    newsList: bloc('newsItems', en ? 'What’s new at the Legislative Assembly' : 'Quoi de neuf à l’Assemblée législative',
+    newsList: bloc('newsItems', en ? 'What’s new at the House of Assembly' : 'Quoi de neuf à l’Chambre d\'assemblée',
       [...valeurs.newsItems].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 8)
         .map((n) => `<span class="pr-meta">${ht((en ? n.labelEn : n.label) || d(n.date))} —</span> ${ht(en ? (n.textEn || n.text) : n.text)}`),
       `${source}${en ? ":" : " :"} ${ASSNAT}.`),
     ministresGrid: bloc('ministers', en ? 'Executive Council' : 'Conseil exécutif',
       valeurs.ministers.map((m) => `<b><a href="${prefixe}/ministres/${slugMinistre(m.name)}">${ht(m.name)}</a></b> — ${ht(en ? (m.roleEn || m.role) : m.role)} <span class="pr-meta">(${ht(m.party)})</span>`),
       en
-        ? `Alberta’s Executive Council has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(new Date().toISOString().slice(0, 10))}). Official source: ${QUEBEC_CA}.`
-        : `Le Conseil exécutif de l’Alberta compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].toLowerCase())} (au ${dateFr(new Date().toISOString().slice(0, 10))}). Source officielle : ${QUEBEC_CA}.`, !en),
+        ? `Newfoundland and Labrador’s Executive Council has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(new Date().toISOString().slice(0, 10))}). Official source: ${QUEBEC_CA}.`
+        : `Le Conseil exécutif de Terre-Neuve-et-Labrador compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].toLowerCase())} (au ${dateFr(new Date().toISOString().slice(0, 10))}). Source officielle : ${QUEBEC_CA}.`, !en),
     deputesList: bloc('deputesRaw', en ? 'The rest of the Assembly' : 'Le reste de l’Assemblée',
       deputes.map((x) => `${ht(x[0])} — ${ht(x[1])} <span class="pr-meta">(${ht(x[3])})</span>`),
-      en ? `The other ${deputes.length} MLAs. Official source: ${ASSNAT}.` : `Les ${deputes.length} autres député·e·s. Source officielle : ${ASSNAT}.`, !en),
+      en ? `The other ${deputes.length} MHAs. Official source: ${ASSNAT}.` : `Les ${deputes.length} autres député·e·s. Source officielle : ${ASSNAT}.`, !en),
     billsList: bloc('bills', en ? 'Bills' : 'Projets de loi', bills.map((b) => projet(b, en)),
       en ? `The ${bills.length} bills, most recently active first. Full text of each: ${ASSNAT}.` : `Les ${bills.length} projets de loi, du plus récemment actif au plus ancien. Texte intégral de chacun : ${ASSNAT}.`, !en),
     votesList: bloc('votes', en ? 'Recent recorded divisions' : 'Votes nominatifs récents', votesRecents.map((v) =>
@@ -792,16 +792,16 @@ console.log(`✓ sitemap.xml : ${sitemap.n} adresses (${sitemap.n - sitemap.vill
 // scripts/build-en.js à la fin du build. Titre et description anglais ici ; les listes écrites dans
 // le HTML, dans leur version anglaise (preEn).
 const EN = {
-  "/": ["Newfoundland and Labrador’s House of Assembly in plain language — DossierNewfoundland", "Follow Newfoundland and Labrador’s House of Assembly in plain language: bills and their stages, how each MHA voted, and the Executive Council."],
-  "/ministres": ["Alberta’s Executive Council and MLAs — DossierNewfoundland", "Who sits on Alberta’s Executive Council: each minister and their portfolios, then the 87 MLAs of the Legislative Assembly, party by party."],
-  "/projets-de-loi": ["Alberta bills — DossierNewfoundland", "Bills before Alberta’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.nl.ca."],
-  "/votes": ["Recorded divisions in Alberta — DossierNewfoundland", "Recorded divisions of Alberta’s Legislative Assembly, read from its Votes and Proceedings: who voted for or against, MLA by MLA, without interpretation."],
-  "/represente-ta-ville": ["Represent your city — DossierNewfoundland", "Put your city council’s decisions in plain language on DossierNewfoundland: how it works, what it costs, and the price for every Alberta city."],
-  "/nouvelles-lois": ["New laws in Alberta, month by month — DossierNewfoundland", "Every Alberta law given Royal Assent since January 2026, month by month: what it changes, what is already in force and what is still to come."],
-  "/lexique": ["Legislative Assembly glossary — DossierNewfoundland", "First reading, royal assent, recorded division: the vocabulary of Alberta’s Legislative Assembly explained simply, with sources."],
-  "/benevoles": ["Volunteers: bill summaries — DossierNewfoundland", "Help replace AI summaries of Alberta bills with summaries written and reviewed by people, on r/DossierCanada."],
+  "/": ["N.L.’s House of Assembly in plain language — DossierNewfoundland", "Follow Newfoundland and Labrador’s House of Assembly in plain language: bills and their stages, how each MHA voted, and the Executive Council."],
+  "/ministres": ["N.L.’s Executive Council and MHAs — DossierNewfoundland", "Who sits on Newfoundland and Labrador’s Executive Council: each minister and their portfolios, then the 40 MHAs of the House of Assembly, party by party."],
+  "/projets-de-loi": ["Newfoundland and Labrador bills — DossierNewfoundland", "Bills before Newfoundland and Labrador’s House of Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.nl.ca."],
+  "/votes": ["Recorded divisions in N.L. — DossierNewfoundland", "Recorded divisions of Newfoundland and Labrador’s House of Assembly: who voted for or against, MHA by MHA, without interpretation or verdict."],
+  "/represente-ta-ville": ["Represent your city — DossierNewfoundland", "Put your city council’s decisions in plain language on DossierNewfoundland: how it works, what it costs, and the price for every Newfoundland and Labrador city."],
+  "/nouvelles-lois": ["New laws in N.L., month by month — DossierNewfoundland", "Every Newfoundland and Labrador law given Royal Assent since January 2026, month by month: what it changes, what is already in force and what is still to come."],
+  "/lexique": ["House of Assembly glossary — DossierNewfoundland", "First reading, royal assent, recorded division: the vocabulary of Newfoundland and Labrador’s House of Assembly explained simply, with sources."],
+  "/benevoles": ["Volunteers: bill summaries — DossierNewfoundland", "Help replace AI summaries of Newfoundland and Labrador bills with summaries written and reviewed by people, on r/DossierCanada."],
   "/regles": ["DossierNewfoundland’s sourcing rules — DossierNewfoundland", "DossierNewfoundland’s nine sourcing rules: never invented data, primary sources only, no media, word-for-word quotes, no verdict."],
-  "/sources": ["Site updates — DossierNewfoundland", "What changes on DossierNewfoundland, an independent citizen site that makes Alberta’s Legislative Assembly readable, and who is behind it."],
+  "/sources": ["Site updates — DossierNewfoundland", "What changes on DossierNewfoundland, an independent citizen site that makes Newfoundland and Labrador’s House of Assembly readable, and who is behind it."],
 };
 const JEU_DE = { apercuBills: "apercuBills", newsList: "newsItems", ministresGrid: "ministers", deputesList: "deputesRaw", billsList: "bills", votesList: "votes", journal: "journal" };
 for (const { page, html } of produites) {

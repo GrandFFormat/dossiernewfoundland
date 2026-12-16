@@ -64,8 +64,8 @@ function main() {
   };
   const sujet = (t, langue) => {
     const debut = langue === 'fr'
-      ? /^que (?:(?:l’Assemblée législative|la Chambre)\s+exhorte le gouvernement(?: du Nouveau[- ]Brunswick)?\s+(?:à|d’|de)\s*:?\s*)?/i
-      : /^that (?:(?:the Legislative Assembly|this House)\s+urges? the Government(?: of Alberta)?\s+to\s*:?\s*)?/i;
+      ? /^que (?:(?:l’Chambre d'assemblée|la Chambre)\s+exhorte le gouvernement(?: du Nouveau[- ]Brunswick)?\s+(?:à|d’|de)\s*:?\s*)?/i
+      : /^that (?:(?:the House of Assembly|this House)\s+urges? the Government(?: of Newfoundland and Labrador)?\s+to\s*:?\s*)?/i;
     const mots = String(t || '').replace(debut, '').replace(/^[•\s:]+/, '').split(/\s+/).filter(Boolean);
     if (!mots.length) return '';
     return mots.join(' ').replace(/[,;:.]+$/, '');
@@ -79,7 +79,7 @@ function main() {
     // de tout parti). Le texte officiel n'existe qu'en anglais : la ligne française le cite tel quel.
     const typeFr = m.type === 'gouvernement' ? 'gouvernement' : 'député·e';
     const typeEn = m.type === 'gouvernement' ? 'Government' : 'Private Member';
-    const sEn = court(sujet(m.dispositifEn, 'en').replace(/^the Legislative Assembly\s+/i, '').replace(/^\(a\)\s*/, ''), 150);
+    const sEn = court(sujet(m.dispositifEn, 'en').replace(/^the House of Assembly\s+/i, '').replace(/^\(a\)\s*/, ''), 150);
     items.push({
       date,
       text: `Motion ${m.num} (${typeFr}), ${st[0]}${sEn ? ` : « ${sEn} » (en anglais)` : ''}`,
@@ -159,7 +159,7 @@ function rss(items) {
     <title>DossierNewfoundland — Quoi de neuf</title>
     <link>${SITE}/</link>
     <atom:link href="${SITE}/${FEED_PATH}" rel="self" type="application/rss+xml"/>
-    <description>Les motions de l'Assemblée législative de l’Alberta : inscrites au Feuilleton, adoptées, rejetées ou retirées. Site citoyen indépendant, données publiques officielles.</description>
+    <description>Les motions de la Chambre d'assemblée de Terre-Neuve-et-Labrador : inscrites au Feuilleton, adoptées, rejetées ou retirées. Site citoyen indépendant, données publiques officielles.</description>
     <language>fr-CA</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${entries}

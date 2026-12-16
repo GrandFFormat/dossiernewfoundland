@@ -14,7 +14,7 @@
 import { readFileSync } from 'node:fs';
 
 const HOTE = 'dossiernewfoundland.ca';
-const CLE = '7f57f09313252380c438b51147a63db1';   // Alberta : clé propre au site (3 déc. 2026), fichier 7f57f09313252380c438b51147a63db1.txt à la racine
+const CLE = '7f57f09313252380c438b51147a63db1';   // Newfoundland and Labrador : clé propre au site (3 déc. 2026), fichier 7f57f09313252380c438b51147a63db1.txt à la racine
 
 const sitemap = readFileSync('sitemap.xml', 'utf8');
 if (!/<loc>/.test(sitemap)) throw new Error('sitemap.xml ne contient aucune adresse');

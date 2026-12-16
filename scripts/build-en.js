@@ -50,7 +50,7 @@ function dictionnaireAnglais() {
 
 // Le fil d'Ariane des données structurées : les noms français connus, en anglais.
 const NOMS_EN = {
-  'Accueil': 'Home', 'Projets de loi': 'Bills', 'Ministres et député·e·s': 'Ministers and MLAs', 'Votes': 'Votes',
+  'Accueil': 'Home', 'Projets de loi': 'Bills', 'Ministres et député·e·s': 'Ministers and MHAs', 'Votes': 'Votes',
   'Lexique': 'Glossary', 'Nouvelles lois': 'New laws', 'Les règles': 'The rules', 'Mises à jour du site': 'Site updates',
 };
 

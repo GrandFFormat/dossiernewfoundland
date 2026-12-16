@@ -139,7 +139,7 @@ async function main() {
     session: ses,
     source: `${HOTE}${TABLEAU(leg, ses)}`,
     scrapedAt: new Date().toISOString(),
-    note: "Motions numérotées lues dans les procès-verbaux (Votes and Proceedings) de l'Assemblée législative de l’Alberta. Texte officiel en anglais seulement.",
+    note: "Motions numérotées lues dans les procès-verbaux (Votes and Proceedings) de la Chambre d'assemblée de Terre-Neuve-et-Labrador. Texte officiel en anglais seulement.",
     journauxIllisibles: illisibles,
     count: motions.length,
     motions,

@@ -67,19 +67,19 @@ export function construirePagesChefs() {
     const garde = (w.metiers ?? []).map((m, i) => [m, w.metiersEn?.[i]]).filter(([m]) => !/candidat|conseil d'administration/i.test(m));
     if (garde.length) { bioFr.push(`Avant la politique : ${garde.map(([m]) => metier(m, c.femme)).join(', ')}.`); bioEn.push(`Occupation outside politics: ${garde.map(([, m]) => m).join(', ')}.`); }
     bioFr.push(`Député·e ${/^[AEIOUÉÈ]/i.test(riding) ? 'd’' : 'de '}${riding} (${partiFr})${mandats ? `, ${mandats === 1 ? 'premier mandat' : `${mandats}e mandat`}` : ''}.`);
-    bioEn.push(`MLA for ${riding} (${partiEn})${mandats ? `, ${mandats === 1 ? 'first term' : `term no. ${mandats}`}` : ''}.`);
+    bioEn.push(`MHA for ${riding} (${partiEn})${mandats ? `, ${mandats === 1 ? 'first term' : `term no. ${mandats}`}` : ''}.`);
 
     const ligne = (lbl, val) => `<div class="m-row"><span class="m-label">${lbl}</span><span class="m-val">${val}</span></div>`;
     const long = `${c.name}, ${c.bandeau[0].charAt(0).toLowerCase() + c.bandeau[0].slice(1)} — DossierNewfoundland`;
     const titre = long.length <= 65 ? long : `${c.name}, ${c.party} — DossierNewfoundland`;
     let desc = `${c.name} (${c.party}, ${riding}) : ${c.roles[0].charAt(0).toLowerCase() + c.roles[0].slice(1)}. Projets de loi, présence aux votes et biographie.`;
     if (desc.length > 165) desc = `${c.name} (${c.party}, ${riding}). Projets de loi parrainés, présence aux votes et biographie.`;
-    if (desc.length < 120) desc += ' Assemblée législative de l’Alberta.';
+    if (desc.length < 120) desc += ' Chambre d\'assemblée de Terre-Neuve-et-Labrador.';
     if (desc.length < 120) desc += ' Fiche à jour.';
 
     const base = `/${DOSSIER}/photos/${slug}`;
     const photo = existsSync(`${DOSSIER}/photos/${slug}.webp`)
-      ? `<figure class="min-photo"><img src="${base}.webp" srcset="${base}.webp 1x, ${base}@2x.webp 2x" width="200" height="200" alt="${esc(c.name)}"><figcaption>${deux('Photo :', 'Photo:')} <a href="https://www.assembly.nl.ca/" rel="noopener">${deux('Assemblée législative de l’Alberta', 'Legislative Assembly of Alberta')}</a></figcaption></figure>` : '';
+      ? `<figure class="min-photo"><img src="${base}.webp" srcset="${base}.webp 1x, ${base}@2x.webp 2x" width="200" height="200" alt="${esc(c.name)}"><figcaption>${deux('Photo :', 'Photo:')} <a href="https://www.assembly.nl.ca/" rel="noopener">${deux('Chambre d\'assemblée de Terre-Neuve-et-Labrador', 'House of Assembly of Newfoundland and Labrador')}</a></figcaption></figure>` : '';
     const reseaux = c.reseaux ?? [];
 
     const fiche = `<section class="view active" id="view-ministre" data-titre-en="${esc(`${c.name}, ${c.bandeau[1]} — DossierNewfoundland`.length <= 65 ? `${c.name}, ${c.bandeau[1]} — DossierNewfoundland` : `${c.name}, ${c.party} — DossierNewfoundland`)}">
@@ -88,7 +88,7 @@ export function construirePagesChefs() {
       <div class="min-colphoto">${photo}${reseaux.length ? `<p class="min-reseaux">${reseaux.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${nomReseau(u)}" aria-label="${nomReseau(u)}">${ICONES_RESEAUX[nomReseau(u)] || nomReseau(u)}</a>`).join('')}</p>` : ''}</div>
       <div class="min-tete">
         <h1 class="hero-h1 hero-h1-md"><span class="hero-sujet">${deux(esc(c.bandeau[0]), esc(c.bandeau[1]))}</span><span>${esc(c.name)}</span></h1>
-        <p class="view-hero-sub">${deux(`${esc(c.name)} est ${esc(c.roles.map((r) => r.charAt(0).toLowerCase() + r.slice(1)).join(' et '))}, député${e} ${/^[AEIOUÉÈ]/i.test(riding) ? "d’" : "de "}${esc(riding)} (au ${dateFr(auj)}).`, `${esc(c.name)} is ${esc(c.rolesEn.map((r) => r.replace(/^(\w)/, (x) => x.toLowerCase())).map((r) => 'the ' + r).join(' and '))}, MLA for ${esc(riding)} (as of ${dateEn(auj)}).`)}</p>
+        <p class="view-hero-sub">${deux(`${esc(c.name)} est ${esc(c.roles.map((r) => r.charAt(0).toLowerCase() + r.slice(1)).join(' et '))}, député${e} ${/^[AEIOUÉÈ]/i.test(riding) ? "d’" : "de "}${esc(riding)} (au ${dateFr(auj)}).`, `${esc(c.name)} is ${esc(c.rolesEn.map((r) => r.replace(/^(\w)/, (x) => x.toLowerCase())).map((r) => 'the ' + r).join(' and '))}, MHA for ${esc(riding)} (as of ${dateEn(auj)}).`)}</p>
         <button class="follow-btn" onclick="toggleFollow('${esc(c.name.replace(/'/g, "\\'"))}')" data-i18n="btn.follow">Suivre</button>
       </div>
     </div>
@@ -110,7 +110,7 @@ export function construirePagesChefs() {
         : `<p><b class="presence-pastille presence-avenir">${deux('À venir', 'Coming')}</b> ${deux('Aucun vote nominal encore pour cette personne.', 'No recorded division yet for this person.')}</p>`}
 
       ${mandats || passees ? `<h2>${deux('Historique', 'History')}</h2>` : ''}
-      <p>${mandats ? deux(mandats === 1 ? 'Premier mandat à l’Assemblée législative.' : `${mandats}e mandat à l’Assemblée législative.`, mandats === 1 ? 'First term in the Legislative Assembly.' : `Term no. ${mandats} in the Legislative Assembly.`) : ''}${passees ? ` ${deux(`Présence aux votes de la ${historique.courante - 1}e législature : ${esc(passees.rate ?? '')} %.`, `Attendance in the previous Legislature: ${esc(passees.rate ?? '')}%.`)}` : ''}</p>
+      <p>${mandats ? deux(mandats === 1 ? 'Premier mandat à l’Chambre d\'assemblée.' : `${mandats}e mandat à l’Chambre d\'assemblée.`, mandats === 1 ? 'First term in the House of Assembly.' : `Term no. ${mandats} in the House of Assembly.`) : ''}${passees ? ` ${deux(`Présence aux votes de la ${historique.courante - 1}e législature : ${esc(passees.rate ?? '')} %.`, `Attendance in the previous Legislature: ${esc(passees.rate ?? '')}%.`)}` : ''}</p>
 
       ${bioFr.length ? `<h2>${deux('Biographie', 'Biography')}</h2><p>${deux(esc(bioFr.join(' ')), esc(bioEn.join(' ')))}</p>` : ''}
 
@@ -161,14 +161,14 @@ export function construirePagesChefs() {
     const longEn = `${c.name}, ${c.bandeau[1]} — DossierNewfoundland`;
     let descEn = `${c.name} (${c.party === 'NPD' ? 'NDP' : c.party}, ${riding}): ${c.rolesEn[0]}. Bills sponsored, vote attendance and biography.`;
     if (descEn.length > 165) descEn = `${c.name} (${c.party === 'NPD' ? 'NDP' : c.party}, ${riding}). Bills sponsored, vote attendance and biography.`;
-    if (descEn.length < 120) descEn += ' Legislative Assembly of Alberta.';
+    if (descEn.length < 120) descEn += ' House of Assembly of Newfoundland and Labrador.';
     PAGES_EN.set(`${DOSSIER}/${slug}.html`, {
       title: longEn.length <= 65 ? longEn : `${c.name}, ${c.party === 'NPD' ? 'NDP' : c.party} — DossierNewfoundland`,
       desc: descEn,
       ld: JSON.stringify({ '@context': 'https://schema.org', '@graph': [
         { '@type': 'BreadcrumbList', itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/en/` },
-          { '@type': 'ListItem', position: 2, name: 'Ministers and MLAs', item: `${SITE}/en/ministres` },
+          { '@type': 'ListItem', position: 2, name: 'Ministers and MHAs', item: `${SITE}/en/ministres` },
           { '@type': 'ListItem', position: 3, name: c.name, item: urlEn },
         ] },
         { '@type': 'Person', name: c.name, url: urlEn, jobTitle: c.rolesEn, memberOf: [{ '@type': 'PoliticalParty', name: partiEn }],

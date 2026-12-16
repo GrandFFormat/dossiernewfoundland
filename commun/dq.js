@@ -71,7 +71,7 @@ async function chargerDonnees(){
   }));
   deputes = deputesRaw.map(d => ({ name: d[0], riding: d[1], region: d[2], party: d[3], assnatId: d[4], mandats: d[5] ?? null, wiki: d[6] ?? null, role: d[7] ?? null }));
   // N.-B. : la présidence vient des données (deputes.js la lit sur assembly.nl.ca), pas d'une liste écrite à la main.
-  for(const d of deputes) if(d.role === 'speaker') presidingRoles[norm(d.name)] = { fr: "Présidence de l'Assemblée législative", en: 'Speaker of the Legislative Assembly' };
+  for(const d of deputes) if(d.role === 'speaker') presidingRoles[norm(d.name)] = { fr: "Présidence de la Chambre d'assemblée", en: 'Speaker of the House of Assembly' };
   deputeById = new Map(deputes.map(d => [d.assnatId, d]));
   voteById = new Map(votes.map(v => [v.id, v]));
   if(newsItems.length) newsAnchor = newsItems.reduce((max, n) => (n.date > max ? n.date : max), newsItems[0].date);
@@ -162,7 +162,7 @@ function renderArchivesNote(){
 /* ---------------- I18N ---------------- */
 const translations = {
   fr: {
-    'fil.nouvelleslois':"Nouvelles lois",'nav.nouvelleslois':"Loi +",'sujet.nouvelleslois':"Les nouvelles lois de l’Alberta",'nlhero.l1':"Ce qui a changé,",'nlhero.l2':"mois par mois.",'nlhero.sub':"<b>Chaque loi de l’Alberta sanctionnée depuis janvier 2026, en quelques phrases.</b> Une loi sanctionnée n’est pas toujours en vigueur : chaque boîte dit ce qui s’applique déjà et ce qui reste à venir.",
+    'fil.nouvelleslois':"Nouvelles lois",'nav.nouvelleslois':"Loi +",'sujet.nouvelleslois':"Les nouvelles lois de Terre-Neuve-et-Labrador",'nlhero.l1':"Ce qui a changé,",'nlhero.l2':"mois par mois.",'nlhero.sub':"<b>Chaque loi de Terre-Neuve-et-Labrador sanctionnée depuis janvier 2026, en quelques phrases.</b> Une loi sanctionnée n’est pas toujours en vigueur : chaque boîte dit ce qui s’applique déjà et ce qui reste à venir.",
     'nav.close':"Fermer",'nav.villes':"Villes",'nav.rtv':"Représentez votre ville",'nav.apercu':"Aperçu",'nav.ministres':"Ministres",'nav.projets':"Projets de loi",
     'nav.votes':"Votes",'nav.quoideneuf':"Quoi de neuf",'nav.compte':"Compte & à propos",'nav.trouve':"Trouvez votre député",
     'nav.lexique':"Lexique",'nav.personnes':"Qui gravite autour",'nav.petitions':"Pétitions",'nav.apropos':"D'où viennent ces données",
@@ -180,7 +180,7 @@ const translations = {
     'h.lexique':"Lexique du jargon parlementaire",
     'h.lexique.sub':"Pour comprendre le reste du site sans avoir fait un cours de science politique",
     'h.personnes':"Qui gravite autour de l'Assemblée",
-    'h.petitions':"Pétitions à l'Assemblée législative",
+    'h.petitions':"Pétitions à la Chambre d'assemblée",
     'h.apropos':"D'où viennent ces données, et comment aller plus loin",
     'ph.searchMinistres':"Nom, circonscription, parti…",
     'ph.searchBills':"Numéro, titre ou mot-clé…",
@@ -199,16 +199,16 @@ const translations = {
     'footer.source':"Code source",
   },
   en: {
-    'fil.nouvelleslois':"New laws",'nav.nouvelleslois':"Law +",'sujet.nouvelleslois':"Alberta's new laws",'nlhero.l1':"What changed,",'nlhero.l2':"month by month.",'nlhero.sub':"<b>Every Alberta law given Royal Assent since January 2026, in a few sentences.</b> A law that has received Royal Assent is not always in force: each box says what already applies and what is still to come.",
+    'fil.nouvelleslois':"New laws",'nav.nouvelleslois':"Law +",'sujet.nouvelleslois':"Newfoundland and Labrador's new laws",'nlhero.l1':"What changed,",'nlhero.l2':"month by month.",'nlhero.sub':"<b>Every Newfoundland and Labrador law given Royal Assent since January 2026, in a few sentences.</b> A law that has received Royal Assent is not always in force: each box says what already applies and what is still to come.",
     'nav.close':"Close",'nav.villes':"Cities",'nav.rtv':"Represent your city",
-    'signales.avis':"<b>No online petitions in Alberta.</b> The Assembly only accepts paper petitions, tabled by an MLA. Flagging a bill here has no official value: it is a citizen counter that shows what worries people, and points you to how to act. Quebec’s <a href=\"https://www.assnat.qc.ca/fr/exprimez-votre-opinion/petition/index.html\" target=\"_blank\" rel=\"noopener\">National Assembly</a> has accepted online petitions since 2009, the <a href=\"https://www.ourcommons.ca/procedure/procedure-and-practice-3/ch_22_4-e.html\" target=\"_blank\" rel=\"noopener\">House of Commons</a> since 2015.",
-    'signales.agir':"To act officially:",'signales.depute':"write to your MLA",'quoideneuf.fil':"The last 2 weeks, newest first. Click a motion to see its official source.",'nav.apercu':"Overview",'nav.ministres':"Ministers",'nav.projets':"Bills",
-    'nav.votes':"Votes",'nav.quoideneuf':"What's new",'nav.compte':"Account & about",'nav.trouve':"Find your MLA",
+    'signales.avis':"<b>No online petitions in Newfoundland and Labrador.</b> The Assembly only accepts paper petitions, tabled by an MHA. Flagging a bill here has no official value: it is a citizen counter that shows what worries people, and points you to how to act. Quebec’s <a href=\"https://www.assnat.qc.ca/fr/exprimez-votre-opinion/petition/index.html\" target=\"_blank\" rel=\"noopener\">National Assembly</a> has accepted online petitions since 2009, the <a href=\"https://www.ourcommons.ca/procedure/procedure-and-practice-3/ch_22_4-e.html\" target=\"_blank\" rel=\"noopener\">House of Commons</a> since 2015.",
+    'signales.agir':"To act officially:",'signales.depute':"write to your MHA",'quoideneuf.fil':"The last 2 weeks, newest first. Click a motion to see its official source.",'nav.apercu':"Overview",'nav.ministres':"Ministers",'nav.projets':"Bills",
+    'nav.votes':"Votes",'nav.quoideneuf':"What's new",'nav.compte':"Account & about",'nav.trouve':"Find your MHA",
     'nav.lexique':"Glossary",'nav.personnes':"Who's involved",'nav.petitions':"Petitions",'nav.apropos':"Where this data comes from",
     'stat.ministres':"Ministers",'stat.projets':"Bills",'stat.votes':"Votes recorded",
     'h.composition':"Composition of the Assembly",
     'h.billsrecent':"Recently active bills",
-    'h.ministres':"Ministers and MLAs",
+    'h.ministres':"Ministers and MHAs",
     'h.ministres2':"The ministers",
     'min.merged.sub':"The Cabinet, then all 125 MNAs from every party — one search box for both",
     'min.sub2b':" members of the Executive Council in office (assembly.nl.ca)",
@@ -222,13 +222,13 @@ const translations = {
     'h.projets':"Bills",
     'h.votes':"Vote registry",
     'h.compte':"Account",
-    'h.trouve':"Find your MLA",
+    'h.trouve':"Find your MHA",
     'h.quoideneuf':"What's new",
     'h.quoideneuf.sub':"The latest motions in the Assembly",
     'h.lexique':"Parliamentary glossary",
     'h.lexique.sub':"To understand the rest of the site without a political science degree",
     'h.personnes':"Who's involved around the Assembly",
-    'h.petitions':"Petitions to the Legislative Assembly",
+    'h.petitions':"Petitions to the House of Assembly",
     'h.apropos':"Where this data comes from, and how to go further",
     'ph.searchMinistres':"Name, riding, party…",
     'ph.searchBills':"Number, title or keyword…",
@@ -247,7 +247,7 @@ const translations = {
     'votehero.sub':"The recorded-division registry, as is. We don't interpret — we show. An absence can be an official mission, an illness, a scheduling conflict.",
     'minhero.l1':"Executive Council",
     'minhero.l2':"& the whole Assembly.",
-    'minhero.sub':"The members of the Executive Council, then the MLAs from every party (<b>the MLAs are further down</b>) — <b>one search for both.</b>",
+    'minhero.sub':"The members of the Executive Council, then the MHAs from every party (<b>the MHAs are further down</b>) — <b>one search for both.</b>",
     'lexhero.l1':"The jargon,",
     'lexhero.l2':"decoded.",
     'lexhero.sub':"“First reading”, “Committee of the Whole”, “Royal Assent”… The Assembly has its own vocabulary. Here, every term is explained like you'd explain it to a friend.",
@@ -256,13 +256,13 @@ const translations = {
     'chexp.h':"✋ What is “challenging”?",
     'chexp.p1':"One click on “Ask for an explanation” = a citizen request for the bill's sponsor to explain it in plain language, and for us to keep an eye on it together.",
     'chexp.p2':"<b>An account (email) is required</b> — one request per person, no anonymous requests.",
-    'chexp.p3':"In Alberta, these requests lead to nothing official: the Assembly has no online petitions, unlike Quebec or the House of Commons. For now, it is a simple way to see which laws trouble people. Some day, an elected member may find a use for it.",
+    'chexp.p3':"In Newfoundland and Labrador, these requests lead to nothing official: the Assembly has no online petitions, unlike Quebec or the House of Commons. For now, it is a simple way to see which laws trouble people. Some day, an elected member may find a use for it.",
     // Pendant la dissolution : même geste, promesse différente. Aucune Assemblée ne peut
     // recevoir une pétition avant la rentrée — on dit donc ce qui arrive vraiment aux demandes.
     'chexp.p2.dissous':"<b>An account (email) is required</b> — one request per person, no anonymous requests. The Assembly is dissolved: these bills died on the order paper. Requests are still recorded and counted — when it returns on 17 November, they will show what people wanted explained.",
     'lire.h':"How to read a vote",
     'lire.1.h':"Recorded division",
-    'lire.1.p':"Each MLA stands and their choice is recorded in the Votes and Proceedings of the Legislative Assembly. It's the only kind of vote that can be attributed to a person.",
+    'lire.1.p':"Each MHA stands and their choice is recorded in the Votes and Proceedings of the House of Assembly. It's the only kind of vote that can be attributed to a person.",
     'lire.2.h':"Passed ≠ law",
     'lire.2.p':"A winning vote moves the bill one stage forward. It only becomes law after assent by the Lieutenant-Governor.",
     'lire.3.h':"Party line",
@@ -296,10 +296,10 @@ const translations = {
     // Votes
     'votes.sub':"The current legislature — counts and names read in the official Votes and Proceedings",
     'votes.info.b':"On the \u201cwho voted what\u201d detail",
-    'votes.info.text':"— the Legislative Assembly keeps no register of votes: each MLA's name is only written in its daily Votes and Proceedings, during a recorded division. The by-member breakdown above comes from those Journals, not an estimate. A vote where even one name can't be matched to the list of MLAs is not published. The party shown is each MLA's current party.",
+    'votes.info.text':"— the House of Assembly keeps no register of votes: each MHA's name is only written in its daily Votes and Proceedings, during a recorded division. The by-member breakdown above comes from those Journals, not an estimate. A vote where even one name can't be matched to the list of MHAs is not published. The party shown is each MHA's current party.",
     // Find your MNA
     'trouve.sub':"125 ridings — full list, real National Assembly data",
-    'trouve.info':"These entries come directly from the official list of sitting MLAs at Alberta's Legislative Assembly. Some seats may change between updates (resignation, by-election) — this list is a snapshot taken at the last update, not an automatically updated feed.",
+    'trouve.info':"These entries come directly from the official list of sitting MHAs at Newfoundland and Labrador's House of Assembly. Some seats may change between updates (resignation, by-election) — this list is a snapshot taken at the last update, not an automatically updated feed.",
     // What's new / calendar
     'cal.status':"● House of Assembly of Newfoundland and Labrador",
     'cal.title':"Sitting calendar",
@@ -318,23 +318,23 @@ const translations = {
     'lex.2.t':"Second reading", 'lex.2.d':"The first big step: the Assembly debates the general idea of the bill and votes on whether it accepts it, before studying the details clause by clause.",
     'lex.3.t':"Committee stage", 'lex.3.d':"The step where the bill is gone over clause by clause, most often in Committee of the Whole (the entire Assembly sitting as a committee), sometimes by a standing committee. Amendments can be proposed there.",
     'lex.4.t':"Third reading", 'lex.4.d':"The Assembly's final vote on the bill as a whole, once the committee stage is over.",
-    'lex.5.t':"Royal Assent", 'lex.5.d':"The very last step: the Lieutenant-Governor gives official assent, and the bill formally becomes a law of Alberta.",
-    'lex.6.t':"Committee", 'lex.6.d':"A smaller group of MLAs who study a subject or a bill in depth, may hear from experts and citizens, then report back to the full Assembly.",
-    'lex.14.t':"Brief (to a committee)", 'lex.14.d':"A document that an organization, a business or a citizen submits to an Assembly committee to say what they think of a bill or a subject under study: what they support, what should change, what worries them. Some are invited to present it in person to the MLAs.",
+    'lex.5.t':"Royal Assent", 'lex.5.d':"The very last step: the Lieutenant-Governor gives official assent, and the bill formally becomes a law of Newfoundland and Labrador.",
+    'lex.6.t':"Committee", 'lex.6.d':"A smaller group of MHAs who study a subject or a bill in depth, may hear from experts and citizens, then report back to the full Assembly.",
+    'lex.14.t':"Brief (to a committee)", 'lex.14.d':"A document that an organization, a business or a citizen submits to an Assembly committee to say what they think of a bill or a subject under study: what they support, what should change, what worries them. Some are invited to present it in person to the MHAs.",
     'lex.15.t':"Brief or lobbying?", 'lex.15.d':"Both try to influence a decision, but not in the same way. A <b>brief</b> is a public position, within a committee's official process: you know who is speaking and on what subject. <b>Lobbying</b> happens in private: meetings, calls or emails with a minister, a minister's office or public servants. The law only requires that it be entered in the province's lobbyists' registry, which says who is lobbying, for whom and on what subject, never what was said.",
-    'lex.7.t':"Recorded vote", 'lex.7.d':"A vote where each MLA's name and choice (for or against) are written in the Assembly's Votes and Proceedings — as opposed to a voice vote, where only the result is noted. In Alberta, many bills pass by voice vote, with no recorded division.",
+    'lex.7.t':"Recorded vote", 'lex.7.d':"A vote where each MHA's name and choice (for or against) are written in the Assembly's Votes and Proceedings — as opposed to a voice vote, where only the result is noted. In Newfoundland and Labrador, many bills pass by voice vote, with no recorded division.",
     'lex.8.t':"Votes and Proceedings", 'lex.8.d':"The official, summarized record of each sitting: decisions, votes, documents tabled. It is there, and only there, that names are written down during a recorded division.",
     'lex.9.t':"Hansard", 'lex.9.d':"The complete, word-for-word transcript of everything said in the House — unlike the Votes and Proceedings, which only summarize the decisions.",
-    'lex.10.t':"House leader", 'lex.10.d':"The MLA responsible for organizing their group's proceedings at the Assembly — a bit like the conductor of the calendar and debates for their party.",
-    'lex.11.t':"Whip", 'lex.11.d':"The MLA in charge of making sure members of their parliamentary group are present for votes and follow the party line.",
+    'lex.10.t':"House leader", 'lex.10.d':"The MHA responsible for organizing their group's proceedings at the Assembly — a bit like the conductor of the calendar and debates for their party.",
+    'lex.11.t':"Whip", 'lex.11.d':"The MHA in charge of making sure members of their parliamentary group are present for votes and follow the party line.",
     'lex.12.t':"Associate Minister / Minister Responsible for", 'lex.12.d':"A minister who isn't the main head of a department, but who officially holds responsibility for a specific file within or alongside it.",
-    'lex.13.t':"Attendance (%)", 'lex.13.d':"The figure shown under each MLA: out of the recorded divisions written in the legislature's Votes and Proceedings, the share in which this person appears as for or against — meaning they were present to vote, whichever way they voted. The count starts with the legislature's first recorded division, or at the member's first vote for someone elected later (by-election). The Assembly publishes no official attendance; this is an indicator of presence, not an official measure. A voice vote leaves no names: it is not part of the count.",
+    'lex.13.t':"Attendance (%)", 'lex.13.d':"The figure shown under each MHA: out of the recorded divisions written in the legislature's Votes and Proceedings, the share in which this person appears as for or against — meaning they were present to vote, whichever way they voted. The count starts with the legislature's first recorded division, or at the member's first vote for someone elected later (by-election). The Assembly publishes no official attendance; this is an indicator of presence, not an official measure. A voice vote leaves no names: it is not part of the count.",
     // Who's involved
     'pers.sub':"The public roles we hadn't covered yet — real names, real current functions",
     'pers.g1':"Inside the Assembly",
     'pers.g2':"The Crown's representative",
     'pers.g3':"Independent watchdogs — appointed by the Assembly, not the government",
-    'pers.1.role':"Speaker of the Legislative Assembly", 'pers.1.desc':"Elected by his colleagues on May 13, 2025, the 15th Speaker of the Assembly. He presides over its debates and keeps order. MLA for Calgary-Hays (United Conservative Party), but the Speaker's role requires neutrality.",
+    'pers.1.role':"Speaker of the House of Assembly", 'pers.1.desc':"Elected by his colleagues on May 13, 2025, the 15th Speaker of the Assembly. He presides over its debates and keeps order. MLA for Calgary-Hays (United Conservative Party), but the Speaker's role requires neutrality.",
     'pers.2.role':"Lieutenant Governor of Alberta", 'pers.2.desc':"19th holder of the office, in office since August 26, 2020. She represents the King in Alberta, and she gives the Royal Assent noted on each bill page of this site.",
     'pers.2.badge':"Ceremonial + assent to laws",
     'pers.3.role':"Auditor General of Alberta", 'pers.3.desc':"Independently examines government spending and management. 12th Auditor General, in office since April 29, 2026.",
@@ -354,7 +354,7 @@ const translations = {
     'lobby.link2':"Registry home ↗",
     'lobby.link3':"Ethics Commissioner ↗",
     // Petitions
-    'pet.sub':"In Alberta, on paper only",
+    'pet.sub':"In Newfoundland and Labrador, on paper only",
     'pet.info':"Each petition above is reproduced as-is from the National Assembly's official list, with a link to the official page where you can find and sign it. The signature count shown is the one recorded at the last update — for the exact, current count, or to sign, use the \u201cFind and sign on assnat.qc.ca\u201d link on each card.",
     // Where this data comes from
     'apropos.sources.h':"Public sources used here",
@@ -367,13 +367,13 @@ const translations = {
     'apercu.recent.sub':"Click a bill to see its stage, the votes and its plain-language summary.",
     'maj.h':"Site updates",
     'sujet.apercu':"N.L.'s House of Assembly in plain language",
-    'sujet.ministres':"Alberta ministers and MLAs",
-    'sujet.projets':"Alberta bills",
-    'sujet.votes':"Recorded divisions at the Legislative Assembly",
-    'sujet.lexique':"Legislative Assembly glossary",
+    'sujet.ministres':"Newfoundland and Labrador ministers and MHAs",
+    'sujet.projets':"Newfoundland and Labrador bills",
+    'sujet.votes':"Recorded divisions at the House of Assembly",
+    'sujet.lexique':"House of Assembly glossary",
     'fil.accueil':"Home",
     'fil.rtv':"Represent your city",
-    'fil.ministres':"Ministers and MLAs",   // N.-B.
+    'fil.ministres':"Ministers and MHAs",   // N.-B.
     'fil.projets':"Bills",
     'fil.votes':"Votes",
     'fil.lexique':"Glossary",
@@ -451,7 +451,7 @@ const translations = {
     'regles.1.h':"No invented data",
     'regles.1.p':"This is rule number one. If a piece of information is missing, the field stays empty or the site says so. We do not guess and we do not fill in.",
     'regles.2.h':"Primary sources only",
-    'regles.2.p':"We quote the institution itself, never someone talking about it: Alberta's <b>Legislative Assembly</b> (assembly.nl.ca) for bills, their stages, the recorded divisions written in its Votes and Proceedings, the MLAs and the Executive Council.",
+    'regles.2.p':"We quote the institution itself, never someone talking about it: Newfoundland and Labrador's <b>House of Assembly</b> (assembly.nl.ca) for bills, their stages, the recorded divisions written in its Votes and Proceedings, the MHAs and the Executive Council.",
     'regles.3.h':"No news media",
     'regles.3.p':"Nothing is taken from the media. Everything comes from documents published by the institutions themselves.",
     'regles.4.h':"We respect a website's refusal",
@@ -482,7 +482,7 @@ const translations = {
     'benevoles.1.h':"Pick a bill",
     'benevoles.1.p':"Choose a bill you care about from the <a href=\"/en/projets-de-loi\">list of bills</a> and read its official text.",
     'benevoles.2.h':"Make a post on r/DossierCanada",
-    'benevoles.2.p':"Put the province and the bill number in the title, for example “Alberta – Bill 12”. In the post, write your summary or correction in a few short bullet points. Say what the bill changes and who it affects, without saying whether it is a good idea.",
+    'benevoles.2.p':"Put the province and the bill number in the title, for example “Newfoundland and Labrador – Bill 12”. In the post, write your summary or correction in a few short bullet points. Say what the bill changes and who it affects, without saying whether it is a good idea.",
     'benevoles.3.h':"We check it, then publish it",
     'benevoles.3.p':"Your text is checked by AI: every statement is compared with the official text of the bill. If it is accurate, it replaces the current summary on the site, with your username.",
     'benevoles.cta':"Go to r/DossierCanada",
@@ -508,9 +508,9 @@ const translations = {
     'p404.e2':"Second reading",
     'p404.e3':"Committee stage",
     'p404.e4':"Royal Assent",
-    'p404.blague':"This vote is a joke: it never took place, and there are not 404 MLAs. On this site, it is the only invented data. <a href=\"/votes\">The real votes are here.</a>",
+    'p404.blague':"This vote is a joke: it never took place, and there are not 404 MHAs. On this site, it is the only invented data. <a href=\"/votes\">The real votes are here.</a>",
     'p404.lien1':"The ones that actually exist, in plain language.",
-    'p404.lien2':"Who voted for what, MLA by MLA.",
+    'p404.lien2':"Who voted for what, MHA by MHA.",
     'p404.lien3':"What the parties promised, word for word.",
     'p404.accueil':"Home",
     'p404.lien4':"Let's start over, no hard feelings.",
@@ -884,7 +884,7 @@ function applyAssemblyState(){
 }
 
 /* LA BASCULE DE LANGUE EN DRAPEAUX (reprise du N.-B. par l'Alberta, 3 déc. 2026).
-   Une seule case, celle de l'AUTRE langue. L'Alberta y mettait le drapeau franco-albertain côté FR
+   Une seule case, celle de l'AUTRE langue. L'Newfoundland and Labrador y mettait le drapeau franco-albertain côté FR
    et le drapeau albertain côté EN, découpés dans les fichiers officiels d'alberta.ca.
    ⚠ T.-N.-L. (Martin, 16 déc. 2026) : « les Franco-Terreneuviens ont un drapeau différent de
    l'anglais ». Les deux images albertaines sont RETIRÉES. Le drapeau provincial est officiel
@@ -950,7 +950,7 @@ const seats = [
 // displayStep() replie « Adoption du principe » (2) et « Prise en considération » (4)
 // dans « Étude détaillée » — assez précis pour un lecteur pressé, et le détail réel
 // reste visible dans la note de chaque carte (« Adoption du principe le … »).
-const steps = ['Première lecture','Deuxième lecture et comité','Troisième lecture / Sanction'];   // N.-B. : les lectures de l'Assemblée législative
+const steps = ['Première lecture','Deuxième lecture et comité','Troisième lecture / Sanction'];   // N.-B. : les lectures de la Chambre d'assemblée
 const stepsEn = ['First reading','Second reading & committee','Third reading / Assent'];
 function displayStep(step){
   if(step === null || step === undefined) return step;
@@ -1206,7 +1206,7 @@ function renderFinancesSelect(){
   const tri = [...noms.values()].sort((a, b) => a.split(' ').pop().localeCompare(b.split(' ').pop(), 'fr'));
   sel.innerHTML = `<option value="">${isEn ? 'Choose a person…' : 'Choisir une personne…'}</option>`
     + tri.map(n => `<option value="${n.replace(/"/g, '&quot;')}">${n}</option>`).join('');
-  sel.setAttribute('aria-label', isEn ? 'Choose an MLA' : 'Choisir un·e député·e');
+  sel.setAttribute('aria-label', isEn ? 'Choose an MHA' : 'Choisir un·e député·e');
   const haut = document.getElementById('financesHaut');
   if(haut){ const e = isEn ? 'Back to the ministers' : 'Revenir aux ministres'; haut.title = e; haut.setAttribute('aria-label', e); }
   if(garde && tri.includes(garde)) sel.value = garde;
@@ -1337,7 +1337,7 @@ const partageBouton = (nom) => `<span class="part-elu"><button class="part-btn" 
 function resumeElu(nom, isEn){
   const dep = resolveDepute(nom);
   const ministre = ministers.find((m) => m.name === nom);
-  const role = ministre ? (isEn ? (ministre.roleEn || ministre.role) : ministre.role) : (isEn ? 'MLA' : 'Député·e');
+  const role = ministre ? (isEn ? (ministre.roleEn || ministre.role) : ministre.role) : (isEn ? 'MHA' : 'Député·e');
   const att = dep ? attendanceForAssnatId(dep.assnatId) : null;
   const parraines = billsSponsoredBy(nom);
   const pl = parraines.length;
@@ -1347,12 +1347,12 @@ function resumeElu(nom, isEn){
   const depuis = att?.depuis ? new Date(att.depuis + 'T12:00:00') : null;
   const ans = depuis ? Math.floor((Date.now() - depuis) / (365.25 * 864e5)) : null;
   const anciennete = ans !== null
-    ? (ans < 1 ? (isEn ? 'MLA for less than a year' : 'Député·e depuis moins d’un an')
-      : (isEn ? `MLA for at least ${ans} year${ans > 1 ? 's' : ''}` : `Député·e depuis au moins ${ans} an${ans > 1 ? 's' : ''}`))
+    ? (ans < 1 ? (isEn ? 'MHA for less than a year' : 'Député·e depuis moins d’un an')
+      : (isEn ? `MHA for at least ${ans} year${ans > 1 ? 's' : ''}` : `Député·e depuis au moins ${ans} an${ans > 1 ? 's' : ''}`))
     : (dep ? (isEn ? 'Newly elected on October 5, 2026' : 'Élu·e le 5 octobre 2026') : '');
   const morceaux = [
     ministre ? `${nom}, ${role},` : `${nom},`,
-    dep ? (isEn ? `MLA for ${dep.riding}` : `député·e de ${dep.riding}`) : '',
+    dep ? (isEn ? `MHA for ${dep.riding}` : `député·e de ${dep.riding}`) : '',
     (ministre?.party || dep?.party) ? `(${ministre?.party || dep.party})` : '',
   ].filter(Boolean).join(' ');
   const faits = [
@@ -1823,7 +1823,7 @@ async function mdRefonte(isEn, quota){
     debut.innerHTML = `<h2 class="mdr-h2">${isEn ? 'Getting started' : 'Pour commencer'}</h2>
       <div class="mdr-cartes">
         ${carte(1, isEn ? 'A bill' : 'Un projet de loi', isEn ? 'An alert at every stage' : 'Une alerte à chaque étape', [['/projets-de-loi', isEn ? 'Choose a bill →' : 'Choisir un projet →']])}
-        ${carte(2, isEn ? 'A member' : 'Un·e élu·e', isEn ? 'Their votes and bills' : 'Ses votes et ses projets', [['/ministres', isEn ? 'Find my MLA →' : 'Trouver mon député →']])}
+        ${carte(2, isEn ? 'A member' : 'Un·e élu·e', isEn ? 'Their votes and bills' : 'Ses votes et ses projets', [['/ministres', isEn ? 'Find my MHA →' : 'Trouver mon député →']])}
         ${''/* N.-B. (Martin) : pas de carte « Un projet de ville » (Québec ou Montréal) */}
       </div>`;
   }
@@ -2856,13 +2856,13 @@ function abMessageCode(code, quoi, isEn){
   return {
     sujet: isEn ? 'A DossierNewfoundland subscription for you' : 'Un abonnement à DossierNewfoundland pour vous',  // N.-B.
     corps: isEn
-      ? `I am giving you ${quoi} of DossierNewfoundland: bills, votes and MLAs of the Legislative Assembly of Alberta, with the subscriber tools.
+      ? `I am giving you ${quoi} of DossierNewfoundland: bills, votes and MHAs of the House of Assembly of Newfoundland and Labrador, with the subscriber tools.
 
 Click to activate it (the code is already filled in):
 ${lien}
 
 Code: ${code}`
-      : `Je vous offre ${quoi} à DossierNewfoundland : projets de loi, votes et élu·e·s de l'Assemblée législative de l’Alberta, avec les outils des abonné·e·s.
+      : `Je vous offre ${quoi} à DossierNewfoundland : projets de loi, votes et élu·e·s de la Chambre d'assemblée de Terre-Neuve-et-Labrador, avec les outils des abonné·e·s.
 
 Cliquez pour l’activer (le code est déjà inscrit) :
 ${lien}
@@ -2988,7 +2988,7 @@ function mdElus(isEn){
       <h2>${isEn ? 'Members you follow' : 'Élus suivis'}</h2>
       <span class="md-etiquette">${ministres.length + deps.length}</span>
     </div>
-    ${lignes ? `<ul class="md-liste">${lignes}</ul>` : `<p>${isEn ? 'No minister or MLA followed yet.' : 'Aucun ministre ni député suivi.'} <a class="md-lien" href="/ministres">${isEn ? 'Follow someone from the Ministers and MLAs page' : 'Suivez quelqu’un depuis la page Ministres et député·e·s'}</a></p>`}
+    ${lignes ? `<ul class="md-liste">${lignes}</ul>` : `<p>${isEn ? 'No minister or MHA followed yet.' : 'Aucun ministre ni député suivi.'} <a class="md-lien" href="/ministres">${isEn ? 'Follow someone from the Ministers and MHAs page' : 'Suivez quelqu’un depuis la page Ministres et député·e·s'}</a></p>`}
   </div>`;
 }
 
@@ -3028,7 +3028,7 @@ function renderAccountBox(){
         <span>${isEn ? 'Signed in as' : 'Connecté·e comme'} <span class="account-email">${displayName}</span></span>
         <button class="account-btn" onclick="signOutUser()">${isEn ? 'Sign out' : 'Se déconnecter'}</button>
       </div>
-      <div class="account-note">${isEn ? 'The ministers, MLAs, and bills you follow are now synced to your account, across devices.' : 'Les ministres, député·e·s et projets de loi que vous suivez sont maintenant synchronisés à votre compte, entre tous vos appareils.'}</div>
+      <div class="account-note">${isEn ? 'The ministers, MHAs, and bills you follow are now synced to your account, across devices.' : 'Les ministres, député·e·s et projets de loi que vous suivez sont maintenant synchronisés à votre compte, entre tous vos appareils.'}</div>
     `;
   } else {
     const saisie = document.getElementById('accountEmailInput')?.value || '';
@@ -3037,7 +3037,7 @@ function renderAccountBox(){
         <input type="email" id="accountEmailInput" placeholder="${isEn ? 'Your email' : 'Votre courriel'}">
         <button class="account-btn" id="magicLinkBtn" onclick="handleMagicLinkClick()">${isEn ? 'Send magic link' : 'Envoyer un lien de connexion'}</button>
       </div>
-      <div class="account-note" id="accountStatusNote">${isEn ? 'Sign in to sync the ministers, MLAs, and bills you follow across devices.' : 'Connectez-vous pour synchroniser les ministres, député·e·s et projets de loi que vous suivez entre vos appareils.'}</div>
+      <div class="account-note" id="accountStatusNote">${isEn ? 'Sign in to sync the ministers, MHAs, and bills you follow across devices.' : 'Connectez-vous pour synchroniser les ministres, député·e·s et projets de loi que vous suivez entre vos appareils.'}</div>
     `;
     const champ = document.getElementById('accountEmailInput');
     if(champ && saisie) champ.value = saisie;
@@ -3516,15 +3516,15 @@ function renderPetitions(targetId){
     // N.-B. : il n'existe pas de pétition en ligne. L'Assemblée n'accepte que les pétitions sur papier,
     // signées à la main et déposées par un·e député·e ; ses procès-verbaux n'en donnent que le numéro et l'objet.
     const emptyMsg = isEn
-      ? "There are no online petitions in Alberta. The Legislative Assembly only accepts paper petitions, signed by hand and tabled by an MLA. No button, here or elsewhere, has official value: the way in is through your MLA."
-      : "Il n'y a pas de pétition en ligne en Alberta. L'Assemblée législative n'accepte que les pétitions sur papier, signées à la main et déposées par un·e député·e. Aucun bouton, ici ou ailleurs, n'a de valeur officielle : le chemin passe par votre député·e.";
-    const emptyLinkText = isEn ? "Find your MLA →" : "Trouver votre député·e →";
+      ? "There are no online petitions in Newfoundland and Labrador. The House of Assembly only accepts paper petitions, signed by hand and tabled by an MHA. No button, here or elsewhere, has official value: the way in is through your MHA."
+      : "Il n'y a pas de pétition en ligne à Terre-Neuve-et-Labrador. La Chambre d'assemblée n'accepte que les pétitions sur papier, signées à la main et déposées par un·e député·e. Aucun bouton, ici ou ailleurs, n'a de valeur officielle : le chemin passe par votre député·e.";
+    const emptyLinkText = isEn ? "Find your MHA →" : "Trouver votre député·e →";
     const emptyUrl = isEn ? "/ministres?lang=en" : "/ministres";
     el.innerHTML = `<div class="no-results">${emptyMsg}</div>
     <a class="bill-more" href="${emptyUrl}" target="_blank" rel="noopener" style="display:inline-block; margin-top:12px;">${emptyLinkText}</a>`;
     return;
   }
-  const sponsorLabel = isEn ? "Sponsoring MLA" : "Députée ou député intermédiaire";
+  const sponsorLabel = isEn ? "Sponsoring MHA" : "Députée ou député intermédiaire";
   const openLabel = isEn ? "Open from" : "Ouverte du";
   const toLabel = isEn ? "to" : "au";
   const signatureLabel = isEn ? "signature" : "signature";
@@ -3686,7 +3686,7 @@ function personCard(p){
   const attTitle = presidingNote
     ? (isEn ? 'The Assembly\'s President and Vice-Presidents referee the debates (nothing to do with the Premier). To stay neutral, they vote little or not at all — so a low or absent vote count does not mean they were absent.' : 'La présidence et les vice-présidences de l\'Assemblée arbitrent les débats (rien à voir avec la ou le premier ministre). Par neutralité, elles votent peu ou pas du tout — un faible taux ou une absence de vote ne veut donc pas dire qu\'elles étaient absentes.')
     : isEn
-    ? 'Share of the recorded divisions of the 31st Legislature in which this MLA appears (for or against), counted from the start of the legislature, or from their by-election — an indicator of presence; the Assembly publishes no attendance.'
+    ? 'Share of the recorded divisions of the 31st Legislature in which this MHA appears (for or against), counted from the start of the legislature, or from their by-election — an indicator of presence; the Assembly publishes no attendance.'
     : "Part des votes par appel nominal de la 31e législature où cette personne apparaît (pour ou contre), comptée depuis le début de la législature, ou depuis son élection partielle — un indicateur de présence ; l'Assemblée ne publie pas d'assiduité.";
   // Carte au format de la maquette (Ministres.dc.html) : badge parti + Suivre
   // en tête, nom 800 uppercase, portefeuille bleu, puis les faits en rangées
@@ -5622,15 +5622,15 @@ const SLUG_VIEWS = { '':'apercu', 'ministres':'ministres', 'ministres/':'ministr
 // Titres ANGLAIS seulement : le français vient du <title> de la page (voir syncTitle).
 const PAGE_META = {
   bd:        { en:"Site updates — DossierNewfoundland" },
-  apercu:    { en:"Alberta's Legislative Assembly in plain language — DossierNewfoundland" },
-  ministres: { en:"Alberta's Executive Council and MLAs — DossierNewfoundland" },
+  apercu:    { en:"Newfoundland and Labrador's House of Assembly in plain language — DossierNewfoundland" },
+  ministres: { en:"Newfoundland and Labrador's Executive Council and MHAs — DossierNewfoundland" },
   // Page d'un ministre (/ministres/nicolas-marceau, scripts/build-minister-pages.js) : son titre anglais est dans la page.
-  ministre:  { get en(){ return document.getElementById('view-ministre')?.dataset.titreEn || 'Alberta minister — DossierNewfoundland'; } },
-  projets:   { en:"Alberta bills — DossierNewfoundland" },
-  votes:     { en:"Recorded divisions in Alberta — DossierNewfoundland" },
-  lexique:   { en:"Legislative Assembly glossary — DossierNewfoundland" },
+  ministre:  { get en(){ return document.getElementById('view-ministre')?.dataset.titreEn || 'Newfoundland and Labrador minister — DossierNewfoundland'; } },
+  projets:   { en:"Newfoundland and Labrador bills — DossierNewfoundland" },
+  votes:     { en:"Recorded divisions in Newfoundland and Labrador — DossierNewfoundland" },
+  lexique:   { en:"House of Assembly glossary — DossierNewfoundland" },
   represente:{ en:"Represent your city — DossierNewfoundland" },
-  'nouvelles-lois': { en:"New laws in Alberta, month by month — DossierNewfoundland" },
+  'nouvelles-lois': { en:"New laws in Newfoundland and Labrador, month by month — DossierNewfoundland" },
   mondossier:{ en:"My file — DossierNewfoundland" },
   introuvable:{ en:"Page not found (404) — DossierNewfoundland" },
   regles:    { en:"DossierNewfoundland's sourcing rules — DossierNewfoundland" },

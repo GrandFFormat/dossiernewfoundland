@@ -9,7 +9,7 @@
 // chaque build.
 import { readFileSync } from 'node:fs';
 
-const CONFIG = {"fuseau":"America/Edmonton","source":{"fr":"l’Assemblée législative de l’Alberta (assembly.nl.ca)","en":"the Legislative Assembly of Alberta (assembly.nl.ca)"}};
+const CONFIG = {"fuseau":"America/Edmonton","source":{"fr":"l’Chambre d'assemblée de Terre-Neuve-et-Labrador (assembly.nl.ca)","en":"the House of Assembly of Newfoundland and Labrador (assembly.nl.ca)"}};
 
 const MOIS = { fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
