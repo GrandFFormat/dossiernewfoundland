@@ -321,13 +321,13 @@ const translations = {
     'lex.6.t':"Committee", 'lex.6.d':"A smaller group of MHAs who study a subject or a bill in depth, may hear from experts and citizens, then report back to the full Assembly.",
     'lex.14.t':"Brief (to a committee)", 'lex.14.d':"A document that an organization, a business or a citizen submits to an Assembly committee to say what they think of a bill or a subject under study: what they support, what should change, what worries them. Some are invited to present it in person to the MHAs.",
     'lex.15.t':"Brief or lobbying?", 'lex.15.d':"Both try to influence a decision, but not in the same way. A <b>brief</b> is a public position, within a committee's official process: you know who is speaking and on what subject. <b>Lobbying</b> happens in private: meetings, calls or emails with a minister, a minister's office or public servants. The law only requires that it be entered in the province's lobbyists' registry, which says who is lobbying, for whom and on what subject, never what was said.",
-    'lex.7.t':"Recorded vote", 'lex.7.d':"A vote where each MHA's name and choice (for or against) are written down — as opposed to a voice vote, where only the result is noted. In Newfoundland and Labrador, those names appear only in the Hansard, in prose, not in the Votes and Proceedings. In Newfoundland and Labrador, many bills pass by voice vote, with no recorded division.",
-    'lex.8.t':"Votes and Proceedings", 'lex.8.d':"The official, summarized record of each sitting: decisions, votes, documents tabled. In Newfoundland and Labrador they do NOT give the names: for who voted which way, you need the Hansard.",
-    'lex.9.t':"Hansard", 'lex.9.d':"The complete, word-for-word transcript of everything said in the House — unlike the Votes and Proceedings, which only summarize the decisions. In Newfoundland and Labrador it is also the only place a recorded division gives the names.",
+    'lex.7.t':"Recorded vote", 'lex.7.d':"A vote where each MHA's name and choice (for or against) are written down — as opposed to a voice vote, where only the result is noted. In Newfoundland and Labrador, those names appear only in the Hansard, in prose, not in the Journals. In Newfoundland and Labrador, many bills pass by voice vote, with no recorded division.",
+    'lex.8.t':"Journals", 'lex.8.d':"The official record of the House's daily business, sitting day by sitting day: what was <i>done</i>, rather than what was <i>said</i>. The Journals do not give the names of a vote — for who voted which way, you need the Hansard. <b>Note:</b> the published series stops on May 22, 2025, and does not cover the current General Assembly.",
+    'lex.9.t':"Hansard", 'lex.9.d':"The complete, word-for-word transcript of everything said in the House — unlike the Journals, which only record the decisions. In Newfoundland and Labrador it is also the only place a recorded division gives the names.",
     'lex.10.t':"House leader", 'lex.10.d':"The MHA responsible for organizing their group's proceedings at the Assembly — a bit like the conductor of the calendar and debates for their party.",
     'lex.11.t':"Whip", 'lex.11.d':"The MHA in charge of making sure members of their parliamentary group are present for votes and follow the party line.",
     'lex.12.t':"Associate Minister / Minister Responsible for", 'lex.12.d':"A minister who isn't the main head of a department, but who officially holds responsibility for a specific file within or alongside it.",
-    'lex.13.t':"Attendance (%)", 'lex.13.d':"The figure shown under each MHA: out of the recorded divisions written in the legislature's Votes and Proceedings, the share in which this person appears as for or against — meaning they were present to vote, whichever way they voted. The count starts with the legislature's first recorded division, or at the member's first vote for someone elected later (by-election). The Assembly publishes no official attendance; this is an indicator of presence, not an official measure. A voice vote leaves no names: it is not part of the count.",
+    'lex.13.t':"Attendance (%)", 'lex.13.d':"The figure shown under each MHA: out of the recorded divisions written in the legislature's Hansard, the share in which this person appears as for or against — meaning they were present to vote, whichever way they voted. The count starts with the legislature's first recorded division, or at the member's first vote for someone elected later (by-election). The Assembly publishes no official attendance; this is an indicator of presence, not an official measure. A voice vote leaves no names: it is not part of the count.",
     // Who's involved
     'pers.sub':"The public roles we hadn't covered yet — real names, real current functions",
     'pers.g1':"Inside the Assembly",
@@ -3449,7 +3449,7 @@ function detailMotion(m, isEn){
   // Alberta : la source est le procès-verbal du jour (Votes and Proceedings, AAAAMMJJ_…_vp.pdf), en anglais seulement.
   const d = url.match(/\/(\d{4})(\d{2})(\d{2})_\d{4}_\d{2}_vp\.pdf$/i);
   const quand = d ? new Date(Number(d[1]), Number(d[2]) - 1, Number(d[3])).toLocaleDateString(isEn ? 'en-CA' : 'fr-CA', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-  const lien = isEn ? `Votes and Proceedings${quand ? ` of ${quand}` : ''} (PDF)` : `Procès-verbal${quand ? ` du ${quand.replace(/^1 /, '1er ')}` : ''} (PDF, en anglais)`;
+  const lien = isEn ? `Official record${quand ? ` of ${quand}` : ''} (PDF)` : `Document officiel${quand ? ` du ${quand.replace(/^1 /, '1er ')}` : ''} (PDF, en anglais)`;
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const auteur = m.auteur ? `<p class="nb-motion-source">${isEn ? 'Moved by' : 'Proposée par'} ${esc(m.auteur)}</p>` : '';
   const texte = m.texte ? `<p class="nb-motion-texte" lang="en">${esc(m.texte)}</p>` : '';
@@ -5463,7 +5463,7 @@ function renderVotes(keyword){
           <div class="vc-ncols"></div>
           <div class="vc-foot">
             <span class="vc-foot-note">${isEn ? 'An abstention is not a « no » vote — mission, illness, scheduling.' : 'Une abstention n\'est pas un vote « non » — mission, maladie, horaire.'}</span>
-            <a class="bill-more" href="${v.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${isEn ? 'Votes and Proceedings → assembly.nl.ca' : 'Le procès-verbal → assembly.nl.ca'}</a>
+            <a class="bill-more" href="${v.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${isEn ? 'Hansard → assembly.nl.ca' : 'Le Hansard → assembly.nl.ca'}</a>
           </div>
         </div>
       </div>
