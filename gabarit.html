@@ -163,8 +163,7 @@
     <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première
          législature terminée. Toujours pas de page Promesses : aucune promesse du N.-B. -->
     <a href="/nouvelles-lois" data-view="nouvelles-lois"><span class="n">04</span><span data-i18n="nav.nouvelleslois">Loi +</span></a>
-    <a href="/archives" data-view="archives"><span class="n">05</span><span data-i18n="nav.archives">Archives</span></a>
-    <a href="/lexique" data-view="lexique"><span class="n">06</span><span data-i18n="nav.lexique">Lexique</span></a>
+    <a href="/lexique" data-view="lexique"><span class="n">05</span><span data-i18n="nav.lexique">Lexique</span></a>
     <a href="/mon-dossier" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">Mon dossier</span></a>
     <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
          pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
@@ -635,10 +634,6 @@ function goToFederal(evt){
     </div></div>
   </section>
 
-  <!-- ARCHIVES (N.-B., Martin, 9 nov. 2026) : copiée de DQ. Les législatures terminées, une carte
-       chacune (projets de loi, votes), dessinées par commun/dq.js (renderArchives) depuis
-       data/archives/index.json. La 61e y entrera seule à l'ouverture de la 62e ; d'ici là, la
-       page le dit. Pas de promesses ni d'anciens ministres, contrairement à DQ. -->
   <!-- LES NOUVELLES LOIS (14 déc. 2026, repris de DossierQuébec) : scripts/build-nouvelles-lois.js. -->
   <section class="view" id="view-nouvelles-lois">
     <div class="view-hero">
@@ -652,17 +647,6 @@ function goToFederal(evt){
     <!--PRERENDU:nouvellesLois-->
   </section>
 
-  <section class="view" id="view-archives">
-    <div class="view-hero">
-      <h2 class="hero-h1 hero-h1-md">
-        <span class="hero-sujet" data-i18n="sujet.archives">Archives de l'Assemblée législative</span>
-        <span data-i18n="archhero.l1">Les archives,</span>
-        <span class="hero-outline" data-i18n="archhero.l2">législature par législature.</span>
-      </h2>
-      <p class="view-hero-sub" data-i18n="archhero.sub">Les projets de loi et les votes nominaux des législatures terminées, tels qu'ils étaient à la dernière séance. <b>Rien n'y change après coup.</b></p>
-    </div>
-    <ol class="regles-liste" id="archivesListe"></ol>
-  </section>
 
   <!-- LEXIQUE (fusion : personnes, lexique, apropos) -->
   <section class="view" id="view-lexique">
@@ -1154,7 +1138,6 @@ function goToFederal(evt){
     <a href="/ministres" data-i18n="nav.ministres">Ministres</a>
     <a href="/projets-de-loi" data-i18n="nav.projets">Projets de loi</a>
     <a href="/votes" data-i18n="nav.votes">Votes</a>
-    <a href="/archives" data-i18n="nav.archives">Archives</a>
     <a href="/nouvelles-lois" data-i18n="fil.nouvelleslois">Nouvelles lois</a>
     <a href="/lexique" data-i18n="nav.lexique">Lexique</a>
     <a href="/sources" data-i18n="fil.bd">Mises à jour du site</a>

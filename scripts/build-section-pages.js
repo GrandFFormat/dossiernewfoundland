@@ -240,15 +240,6 @@ const PAGES = [
     fil: "Nouvelles lois", cle: 'fil.nouvelleslois', frequence: 'weekly', priorite: '0.8',
   },
   {
-    // Les législatures terminées (N.-B., 9 nov. 2026, comme chez DQ) : leurs projets de loi et leurs
-    // votes. La liste se dessine depuis data/archives/index.json ; vide jusqu'à la 62e législature.
-    fichier: 'archives.html', vue: 'archives', onglet: 'archives', url: '/archives',
-    donnees: [],
-    title: "Archives de l'Assemblée législative — DossierNewfoundland",
-    desc: "Les législatures terminées de l'Assemblée législative de l’Alberta : leurs projets de loi et leurs votes nominaux, tels qu'ils étaient à la dernière séance.",
-    fil: 'Archives', cle: 'fil.archives', frequence: 'monthly', priorite: '0.5',
-  },
-  {
     fichier: 'lexique.html', vue: 'lexique', onglet: 'lexique', url: '/lexique',
     donnees: [],
     title: "Lexique de l'Assemblée législative — DossierNewfoundland",
@@ -836,7 +827,6 @@ const EN = {
   "/votes": ["Recorded divisions in Alberta — DossierNewfoundland", "Recorded divisions of Alberta’s Legislative Assembly, read from its Votes and Proceedings: who voted for or against, MLA by MLA, without interpretation."],
   "/represente-ta-ville": ["Represent your city — DossierNewfoundland", "Put your city council’s decisions in plain language on DossierNewfoundland: how it works, what it costs, and the price for every Alberta city."],
   "/nouvelles-lois": ["New laws in Alberta, month by month — DossierNewfoundland", "Every Alberta law given Royal Assent since January 2026, month by month: what it changes, what is already in force and what is still to come."],
-  "/archives": ["Legislative Assembly archives — DossierNewfoundland", "Past legislatures of Alberta’s Legislative Assembly: their bills and recorded divisions, as they stood at the last sitting."],
   "/lexique": ["Legislative Assembly glossary — DossierNewfoundland", "First reading, royal assent, recorded division: the vocabulary of Alberta’s Legislative Assembly explained simply, with sources."],
   "/benevoles": ["Volunteers: bill summaries — DossierNewfoundland", "Help replace AI summaries of Alberta bills with summaries written and reviewed by people, on r/DossierCanada."],
   "/regles": ["DossierNewfoundland’s sourcing rules — DossierNewfoundland", "DossierNewfoundland’s nine sourcing rules: never invented data, primary sources only, no media, word-for-word quotes, no verdict."],
