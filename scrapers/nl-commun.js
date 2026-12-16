@@ -181,9 +181,14 @@ export function cleNom(nom) {
 }
 
 /**
- * Les partis siégeant à la Chambre d'assemblée, tels qu'elle les nomme. Le nom français est une
- * TRADUCTION (aucun texte officiel français à T.-N.-L.) : titreFrOfficiel vaut false partout.
- * Un parti absent de cette table arrête deputes.js : on n'étiquette personne au hasard.
- * ⚠ À remplir depuis members.aspx, pas de mémoire.
+ * Les partis siégeant à la Chambre d'assemblée, tels que members-index.js les écrit, relevés le
+ * 16 déc. 2026 : Progressive Conservative 20, Liberal 15, Independent/Non-Affiliated 3,
+ * New Democrat 2 = 40. Le nom français est une TRADUCTION — T.-N.-L. ne publie aucun nom de parti
+ * en français. Un parti absent de cette table arrête deputes.js : on n'étiquette personne au hasard.
  */
-export const PARTIS = {};
+export const PARTIS = {
+  'Progressive Conservative':   { code: 'PC',  en: 'Progressive Conservative',     fr: 'Parti progressiste-conservateur' },
+  'Liberal':                    { code: 'LIB', en: 'Liberal',                      fr: 'Parti libéral' },
+  'New Democrat':               { code: 'NPD', en: 'New Democrat',                 fr: 'Nouveau Parti démocratique' },
+  'Independent/Non-Affiliated': { code: 'IND', en: 'Independent/Non-Affiliated',   fr: 'Indépendant·e / non inscrit·e' },
+};
