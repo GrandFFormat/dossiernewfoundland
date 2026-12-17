@@ -40,8 +40,8 @@
      apropos.sources.p), et l'en-tête de DRAPEAUX_LANGUE dans dq.js. */
   --nb-hero-fond:#001689;
   --nb-hero-embleme:url('/commun/voile-franco.svg');
-  --nb-hero-l:420px;  --nb-hero-ratio:0.924;   /* la voile : 1856 × 2009 */
-  --nb-hero-x:-48px;  --nb-hero-y:-72px;
+  --nb-hero-l:380px;  --nb-hero-ratio:0.924;   /* la voile : 1856 × 2009 */
+  --nb-hero-x:-30px;  --nb-hero-y:-64px;
   --nb-hero-symbole:none;   /* les emblèmes albertains à masque, retirés */
   --nb-hero-couleur:transparent;
   --nb-boite-symbole:none;   /* idem : attend le symbole franco-terreneuvien */
@@ -467,8 +467,8 @@ html[data-theme="dark"] #view-apercu .hero-cta:hover{color:#fff;}
 
 @media (max-width:900px){
   #view-apercu .hero-h1{padding-bottom:40px;}
-  #view-apercu .hero-h1::after{--nb-hero-l:190px; --nb-hero-x:-34px; --nb-hero-y:-36px;}
-  html[lang="en"] #view-apercu .hero-h1::after{--nb-hero-l:215px; --nb-hero-x:-30px; --nb-hero-y:-28px;}
+  #view-apercu .hero-h1::after{--nb-hero-l:172px; --nb-hero-x:-40px; --nb-hero-y:-32px;}
+  html[lang="en"] #view-apercu .hero-h1::after{--nb-hero-l:196px; --nb-hero-x:-22px; --nb-hero-y:-26px;}
 }
 
 /* Quand le Hansard ne nomme pas l'objet du vote, la carte le dit à la place du titre vide. */
@@ -737,8 +737,8 @@ html[lang="en"]{
      qu'il traverse. L'or tient sur les deux fonds. */
   --nb-hero-fond:#ba0c2f;
   --nb-hero-embleme:url('/commun/trident-nl.svg');
-  --nb-hero-l:400px;  --nb-hero-ratio:1.237;   /* le trident : 24494 × 19800 */
-  --nb-hero-x:-58px;  --nb-hero-y:-54px;
+  --nb-hero-l:370px;  --nb-hero-ratio:1.237;   /* le trident : 24494 × 19800 */
+  --nb-hero-x:-45px;  --nb-hero-y:-54px;
   --nb-rouge-encre:#a85512;
   --nb-bleu:#a85512;
   --nb-bleu-fonce:#8a440d;
@@ -977,8 +977,8 @@ html.etroit .city-flip{padding:0 6px;}
   /* L'emblème a sa propre bande sous le titre, sinon il lui passe dessus : sur téléphone
      le panneau coloré n'a que la hauteur du titre. */
   #view-apercu .hero-h1{position:relative; overflow:hidden; padding-bottom:104px;}
-  #view-apercu .hero-h1::after{--nb-hero-l:150px; --nb-hero-x:-20px; --nb-hero-y:-22px;}
-  html[lang="en"] #view-apercu .hero-h1::after{--nb-hero-l:190px; --nb-hero-x:-22px; --nb-hero-y:-14px;}
+  #view-apercu .hero-h1::after{--nb-hero-l:136px; --nb-hero-x:-24px; --nb-hero-y:-20px;}
+  html[lang="en"] #view-apercu .hero-h1::after{--nb-hero-l:172px; --nb-hero-x:-16px; --nb-hero-y:-13px;}
   #view-apercu .hero-poster > *{margin-inline:calc(-1 * var(--nb-gouttiere));}
   #view-apercu .hero-session{order:1;}
   #view-apercu .hero-h1{order:2;}
