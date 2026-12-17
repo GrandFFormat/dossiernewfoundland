@@ -32,7 +32,8 @@
      qu'on LIT — franco-terreneuvien en français (ci-dessous), terreneuvien en anglais (html[lang="en"]).
      Un drapeau est en couleur : il ne peut pas passer par -webkit-mask comme les anciens emblèmes
      albertains, qui étaient des silhouettes d'une seule teinte. C'est donc une vraie image.
-     Crédits et licences : page /sources, et l'en-tête de DRAPEAUX_LANGUE dans dq.js. */
+     Crédits et licences : /lexique, bloc « Sources publiques utilisées ici » (clé
+     apropos.sources.p), et l'en-tête de DRAPEAUX_LANGUE dans dq.js. */
   --nb-hero-drapeau:url('/commun/drapeau-franco-tnl.png');
   --nb-hero-symbole:none;   /* les emblèmes albertains à masque, retirés */
   --nb-hero-couleur:transparent;

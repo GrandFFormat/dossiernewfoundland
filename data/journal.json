@@ -1,0 +1,38 @@
+[
+  {
+    "date": "2026-12-17",
+    "volet": "assemblee",
+    "fr": {
+      "titre": "Le drapeau de l'affiche change avec la langue",
+      "texte": "L'affiche d'accueil porte le drapeau de la langue qu'on lit : le drapeau franco-terreneuvien en français, celui de Terre-Neuve-et-Labrador en anglais. Les deux images viennent de Wikimedia Commons et leurs licences sont dites plus bas, dans les sources."
+    },
+    "en": {
+      "titre": "The poster's flag changes with the language",
+      "texte": "The home poster carries the flag of the language you are reading: the Franco-Newfoundlander flag in French, the Newfoundland and Labrador flag in English. Both images come from Wikimedia Commons and their licences are given below, in the sources."
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "volet": "assemblee",
+    "fr": {
+      "titre": "Les 15 votes nominatifs de la 51e Assemblée, nom par nom",
+      "texte": "La Chambre d'assemblée ne publie pas de registre des votes pour la législature en cours. Les noms ne paraissent que dans le Hansard, le compte rendu mot pour mot des débats, en prose. Les 56 séances de la session ont été lues une par une : 15 votes par appel nominal en sortent, avec les deux camps nommés. Quand les totaux annoncés à la Chambre ne concordent pas avec ce qui a été lu, le vote n'est pas publié."
+    },
+    "en": {
+      "titre": "The 51st General Assembly's 15 recorded divisions, name by name",
+      "texte": "The House of Assembly does not publish a register of votes for the current General Assembly. Names appear only in the Hansard, the word-for-word record of the debates, in prose. All 56 sittings of the session were read one by one: 15 recorded divisions come out of them, with both sides named. When the totals announced in the House do not match what was read, the vote is not published."
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "volet": "assemblee",
+    "fr": {
+      "titre": "Une présence aux votes et ce qu'elle ne dit pas",
+      "texte": "Chaque député·e porte maintenant la part des votes par appel nominal où son nom apparaît. Un vote qu'une personne a présidé ne compte pas dans son total, ni à l'Assemblée ni en comité plénier. Ce taux ne dit pas qui était en Chambre : la plupart des projets de loi sont adoptés de vive voix, sans qu'aucun nom soit consigné."
+    },
+    "en": {
+      "titre": "Attendance at votes and what it does not say",
+      "texte": "Each MHA now carries the share of recorded divisions in which their name appears. A division a member presided over does not count in their total, neither in the Assembly nor in the Committee of the Whole. This rate does not say who was in the House: most bills are adopted on a voice vote, with no name recorded."
+    }
+  }
+]
