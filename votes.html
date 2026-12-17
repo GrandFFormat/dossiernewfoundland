@@ -253,7 +253,7 @@ function goToFederal(evt){
     <div class="section-head">
       <div>
         <h2 data-i18n="h.votes" class="visually-hidden-title">Registre des votes</h2>
-        <div class="sub" data-i18n="votes.sub">La législature en cours — pour cette législature, les noms ne sont publiés que dans le Hansard — et ne sont pas encore relevés</div>
+        <div class="sub" data-i18n="votes.sub">La législature en cours — les noms ne sont publiés que dans le Hansard, le compte rendu mot pour mot des débats</div>
       </div>
       <div class="toolbar">
         <input type="text" id="searchVotes" data-i18n-placeholder="ph.searchVotes" placeholder="Mot-clé : sujet, numéro de projet de loi…">
@@ -265,12 +265,26 @@ function goToFederal(evt){
     <div id="votesList"></div>
     <div class="prerendu" data-prerendu="votes">
       <ul aria-label="Votes nominatifs récents">
-
+        <li><span class="pr-meta">18 novembre 2026 —</span> Motion — Motion mise aux voix <span class="pr-meta">· pour 19, contre 20, abstentions </span></li>
+        <li><span class="pr-meta">4 novembre 2026 —</span> Motion — Motion mise aux voix <span class="pr-meta">· pour 21, contre 15, abstentions </span></li>
+        <li><span class="pr-meta">28 octobre 2026 —</span> Motion — Motion mise aux voix <span class="pr-meta">· pour 16, contre 21, abstentions </span></li>
+        <li><span class="pr-meta">17 septembre 2026 —</span> Motion — Motion mise aux voix <span class="pr-meta">· pour 21, contre 18, abstentions </span></li>
+        <li><span class="pr-meta">14 septembre 2026 —</span> Motion — Motion mise aux voix <span class="pr-meta">· pour 21, contre 17, abstentions </span></li>
+        <li><span class="pr-meta">27 mai 2026 —</span> Motion — Motion du budget <span class="pr-meta">· pour 22, contre 16, abstentions </span></li>
+        <li><span class="pr-meta">5 mai 2026 —</span> <a href="/projets-de-loi/9-51-1">Troisième lecture — projet de loi n° 9 — Projet de loi 9, Future Fund Act (Amdt.)</a> <span class="pr-meta">· pour 22, contre 16, abstentions </span></li>
+        <li><span class="pr-meta">22 avril 2026 —</span> Motion — Motion amendée <span class="pr-meta">· pour 20, contre 17, abstentions </span></li>
+        <li><span class="pr-meta">22 avril 2026 —</span> Amendement — Amendement <span class="pr-meta">· pour 20, contre 17, abstentions </span></li>
+        <li><span class="pr-meta">1er avril 2026 —</span> Motion — Motion mise aux voix <span class="pr-meta">· pour 24, contre 12, abstentions </span></li>
+        <li><span class="pr-meta">30 mars 2026 —</span> Amendement — Amendement <span class="pr-meta">· pour 17, contre 21, abstentions </span></li>
+        <li><span class="pr-meta">30 mars 2026 —</span> <a href="/projets-de-loi/5-51-1">Clôture — projet de loi n° 5 — Projet de loi 5, Revenue Administration Act No. 2 (Amdt.)</a> <span class="pr-meta">· pour 21, contre 17, abstentions </span></li>
+        <li><span class="pr-meta">18 mars 2026 —</span> Motion — Motion mise aux voix <span class="pr-meta">· pour 17, contre 22, abstentions </span></li>
+        <li><span class="pr-meta">11 mars 2026 —</span> Amendement — Amendement <span class="pr-meta">· pour 16, contre 21, abstentions </span></li>
+        <li><span class="pr-meta">4 mars 2026 —</span> Motion — Motion mise aux voix <span class="pr-meta">· pour 14, contre 23, abstentions </span></li>
       </ul>
-      <p class="pr-note">Les 0 votes les plus récents, sur 0. Source officielle : le Hansard de l’Assemblée, <a href="https://www.assembly.nl.ca/" rel="noopener">assembly.nl.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
+      <p class="pr-note">Les 15 votes les plus récents, sur 15. Source officielle : le Hansard de l’Assemblée, <a href="https://www.assembly.nl.ca/" rel="noopener">assembly.nl.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
     </div>
     <div class="info-box">
-      <b data-i18n="votes.info.b">Sur le détail « qui a voté quoi »</b> <span data-i18n="votes.info.text">— la Chambre d'assemblée ne tient pas de registre des votes : pour la législature en cours, le nom de chaque député·e n'est publié que dans le Hansard, le compte rendu mot pour mot des débats, lors d'un vote par appel nominal. Aucun détail nominatif n'est encore publié ici : ce relevé reste à faire. Un vote dont un seul nom ne se rattache pas à la liste des député·e·s n'est pas publié. Le parti affiché est le parti actuel de chaque député·e.</span>
+      <b data-i18n="votes.info.b">Sur le détail « qui a voté quoi »</b> <span data-i18n="votes.info.text">— la Chambre d'assemblée ne tient pas de registre des votes : pour la législature en cours, le nom de chaque député·e n'est publié que dans le Hansard, le compte rendu mot pour mot des débats, lors d'un vote par appel nominal. C'est là qu'on les relève, séance par séance. Bien des projets de loi sont adoptés de vive voix, sans appel nominal : l'absence de vote nominatif ne veut pas dire l'absence de vote. Quand le greffier annonce les totaux, on les compare à ce qu'on a lu, et le vote n'est pas publié s'ils divergent. Un vote dont un seul nom ne se rattache pas à la liste des député·e·s n'est pas publié. Le parti affiché est le parti actuel de chaque député·e.</span>
     </div>
 
     <!-- « Comment lire un vote » : bande bleue pédagogique (maquette) -->

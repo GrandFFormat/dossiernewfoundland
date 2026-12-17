@@ -48,7 +48,7 @@ const SCRAPERS = [
   // projet) ; bills.js les verse dans les projets au passage suivant. Doux : une panne de l'API ne
   // bloque pas le reste.
   ['Résumés IA des projets qui n’en ont pas', ['scrapers/nl-resumes.js'], { soft: true }],
-  ['Scrape : votes nominatifs (Hansard, assembly.nl.ca) — CODE ALBERTAIN, rien de recolte', ['scrapers/votes.js']],
+  ['Scrape : votes nominatifs (Hansard, assembly.nl.ca)', ['scrapers/votes.js']],
   ['Scrape : motions (source NON arretee, assembly.nl.ca) — CODE ALBERTAIN', ['scrapers/motions.js'], { soft: true }],
   // Le lobbying déclaré sur les projets de loi : le LUNDI seulement (Martin, 7 déc. 2026), dans l'envoi
   // du matin, donc sans construction Vercel de plus. LOBBY=1 force la lecture un autre jour. Après

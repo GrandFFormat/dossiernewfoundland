@@ -1,6 +1,10 @@
 // Scraper — les motions de l'Assemblée législative de l’Alberta (data/motions.json), pour « Quoi de neuf ».
 //
-// SOURCE : les « Votes and Proceedings » (procès-verbaux quotidiens, PDF), les mêmes que votes.js.
+// ⚠ CODE ALBERTAIN, PAS ENCORE ADAPTÉ — il ne tourne sur rien (data/motions.json : 0 entrée).
+// SOURCE ALBERTAINE : les « Votes and Proceedings » (procès-verbaux quotidiens, PDF).
+// À Terre-Neuve-et-Labrador, ces documents N'EXISTENT PAS : la Chambre publie des « Journals »,
+// dont la série s'arrête au 22 mai 2025 et ne couvre pas la 51e. votes.js, lui, est adapté :
+// il lit le Hansard. Ce fichier-ci reste à refaire sur une source arrêtée.
 // Chaque motion numérotée y paraît sous « Government Motions » ou « Motions Other Than Government
 // Motions » :
 //   516. Moved by Mr. Deol:

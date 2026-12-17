@@ -37,7 +37,7 @@ export function construireLlms() {
     "- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (assembly.nl.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierNewfoundland, pas DossierNewfoundland seul.",
     "- Aucune donnée n'est inventée : une information manquante reste vide, ou le site dit qu'elle manque.",
     "- Source primaire seulement : la Chambre d'assemblée de Terre-Neuve-et-Labrador. Rien n'est tiré des médias.",
-    "- Pour la législature en cours, les votes nominatifs ne sont publiés que dans le Hansard, en prose ; aucun n'est encore relevé ici. Bien des projets de loi sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire « unanime ».",
+    "- Pour la législature en cours, les votes nominatifs ne sont publiés que dans le Hansard, en prose ; c'est là qu'ils sont relevés, séance par séance. Bien des projets de loi sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire « unanime ».",
     `- Les règles complètes : ${SITE}/regles`,
     '',
     "## Chambre d'assemblée de Terre-Neuve-et-Labrador",
