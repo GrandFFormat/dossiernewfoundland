@@ -2218,7 +2218,7 @@ async function mdTelecharger(jeu, bouton){
     const blob = await r.blob();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = (r.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/)?.[1] || `dossierquebec-${jeu}.csv`;
+    a.download = (r.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/)?.[1] || `dossiernewfoundland-${jeu}.csv`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }catch(e){
@@ -4279,14 +4279,12 @@ async function remplirResume(el){
   if(texte) el.dataset.rempli = '1';
   remplirMemoires(corps);
   remplirVotesProjet(corps);
-  remplirLobby(el.dataset.bill, el);
 }
 
-// LE LOBBYING DÉCLARÉ SUR UN PROJET (Martin, 7 déc. 2026). scrapers/lobby.js lit le registre des
-// lobbyistes de l'Alberta le lundi et garde les sujets de type « Legislative Proposal, Bill or
-// Resolution » qui nomment un projet. Le texte est celui que le lobbyiste a inscrit, en anglais : le
-// registre n'existe qu'en anglais, comme les procès-verbaux. Le fichier n'arrive qu'à l'ouverture
-// d'une carte, une seule fois. L'encadré va au bas de la carte, sous la mention du résumé IA.
+// LE LOBBYING DÉCLARÉ SUR UN PROJET : ÉTEINT à Terre-Neuve (17 déc. 2026). Le code vient de
+// l'Alberta, dont le registre des lobbyistes n'a pas d'équivalent lisible ici. L'appel est retiré :
+// il cherchait /data/site/lobby-projets.json à chaque ouverture de fiche, soit une erreur de console
+// par visiteur sur 44 pages. La fonction reste pour le jour où une source d'ici existera.
 let _lobbyP = null;
 async function remplirLobby(id, carte){
   if(!_lobbyP) _lobbyP = fetch('/data/site/lobby-projets.json').then(r => r.ok ? r.json() : null).catch(() => null);

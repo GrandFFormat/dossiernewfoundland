@@ -144,7 +144,7 @@ export default async function handler(req, res) {
     const fichier = await fabriquer(jeu, mois);
     const jour = mois;
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', `attachment; filename="dossierquebec-${jeu}-${jour}.csv"`);
+    res.setHeader('Content-Disposition', `attachment; filename="dossiernewfoundland-${jeu}-${jour}.csv"`);
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).send(fichier);
   } catch (e) {

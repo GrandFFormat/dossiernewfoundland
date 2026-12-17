@@ -18,6 +18,9 @@ const HTML_PATH = 'gabarit.html';   // le MODÈLE, jamais servi : les pages en s
 // avant les réécritures, donc un /feed.xml statique court-circuiterait la
 // fonction api/feed.js qui compte les lectures. api/ n'est pas servi tel quel.
 const FEED_PATH = 'api/feed-data.xml';
+// L'adresse PUBLIQUE du flux, celle que les agregateurs lisent dans <atom:link rel="self">.
+// Elle differe du chemin d'ecriture : vercel.json sert api/feed-data.xml sous /feed.xml.
+const FEED_URL = 'feed.xml';
 const SITE = 'https://dossiernewfoundland.ca';
 const START_MARKER = '/* NEWS_DATA_START';
 const END_MARKER = '/* NEWS_DATA_END */';
@@ -159,7 +162,7 @@ function rss(items) {
   <channel>
     <title>DossierNewfoundland — Quoi de neuf</title>
     <link>${SITE}/</link>
-    <atom:link href="${SITE}/${FEED_PATH}" rel="self" type="application/rss+xml"/>
+    <atom:link href="${SITE}/${FEED_URL}" rel="self" type="application/rss+xml"/>
     <description>Les motions de la Chambre d'assemblée de Terre-Neuve-et-Labrador : inscrites au Feuilleton, adoptées, rejetées ou retirées. Site citoyen indépendant, données publiques officielles.</description>
     <language>fr-CA</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
