@@ -26,7 +26,7 @@ import { utilisateurDe, ligneAbonnement, estActive } from './_stripe.js';
 import { chargerConsultations, consultationsAVenir, memoiresDe } from './_consultations.js';
 import { indexOrganismes, chercherOrganismes, organisme, ORGANISMES_MAX, CLE_MAX } from './_organismes.js';
 
-const SITE = process.env.PUBLIC_SITE_URL || 'https://dossierquebec.ca';
+const SITE = process.env.PUBLIC_SITE_URL || 'https://dossiernewfoundland.ca';
 const lire = async (chemin) => {
   const r = await fetch(`${SITE}${chemin}`);
   if (!r.ok) throw new Error(`${chemin} → ${r.status}`);
