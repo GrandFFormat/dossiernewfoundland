@@ -27,8 +27,14 @@
   --nb-roc:none;   /* ⚠ les ROCHEUSES retirées : Terre-Neuve-et-Labrador n’en a pas. Le motif
                       géographique de la province reste à dessiner — décision de design, pas de
                       couleur, donc elle attend Martin. */
-  /* Français : la rose dans l'affiche, la fleur de lys dans la boîte et devant le nom (les 2 fleurs du drapeau). */
-  --nb-hero-symbole:none;   /* la rose en couleur : voir la fin du fichier */
+  /* L'AFFICHE D'ACCUEIL PORTE UN DRAPEAU, ET IL CHANGE AVEC LA LANGUE (Martin, 17 déc. 2026) :
+     « met le hero image lun drapeau franco et lautre anglo ». Le drapeau est celui de la langue
+     qu'on LIT — franco-terreneuvien en français (ci-dessous), terreneuvien en anglais (html[lang="en"]).
+     Un drapeau est en couleur : il ne peut pas passer par -webkit-mask comme les anciens emblèmes
+     albertains, qui étaient des silhouettes d'une seule teinte. C'est donc une vraie image.
+     Crédits et licences : page /sources, et l'en-tête de DRAPEAUX_LANGUE dans dq.js. */
+  --nb-hero-drapeau:url('/commun/drapeau-franco-tnl.png');
+  --nb-hero-symbole:none;   /* les emblèmes albertains à masque, retirés */
   --nb-hero-couleur:transparent;
   --nb-boite-symbole:none;   /* idem : attend le symbole franco-terreneuvien */
   --nb-boite-couleur:#ffffff;
@@ -381,14 +387,16 @@ nav.tabs a, .nav-villes{padding:6px 5px;}
 #view-apercu .hero-h1{
   grid-column:1; grid-row:2;
   position:relative; overflow:hidden; background:var(--nb-bleu); color:#fff;
-  padding:0 44px 56px; font-size:clamp(38px, 5vw, 64px); line-height:.98; letter-spacing:.01em;
+  padding:0 44px 150px; font-size:clamp(38px, 5vw, 64px); line-height:.98; letter-spacing:.01em;
 }
 #view-apercu .hero-session[hidden] + .hero-h1{grid-row:1 / 3; padding-top:56px;}
-/* Le symbole (fleur de lys en français, rose sauvage en anglais), en bas à droite du bloc bleu : décor seulement. */
+/* Le drapeau de la langue lue, en bas à droite de l'affiche. Entièrement visible : un drapeau
+   coupé par le bord se lit comme une erreur, pas comme un décor. Le filet clair empêche la bande
+   blanche du drapeau franco de se fondre dans le fond. */
 #view-apercu .hero-h1::after{
-  content:''; position:absolute; right:-45px; bottom:-45px; width:240px; height:240px;
-  background:var(--nb-hero-couleur); opacity:.95; pointer-events:none;
-  -webkit-mask:var(--nb-hero-symbole) center / contain no-repeat; mask:var(--nb-hero-symbole) center / contain no-repeat;
+  content:''; position:absolute; right:44px; bottom:40px; width:132px; height:80px;
+  background:var(--nb-hero-drapeau) center / contain no-repeat;
+  box-shadow:0 0 0 1px rgba(255,255,255,.55); pointer-events:none;
 }
 #view-apercu .hero-h1 > span{position:relative; z-index:1;}
 #view-apercu .hero-h1 .hero-sujet{
@@ -438,7 +446,12 @@ html[data-theme="dark"] #view-apercu .hero-cta:hover{color:#fff;}
   #view-apercu .stat-band{grid-template-rows:none; grid-template-columns:repeat(3, 1fr); gap:16px; padding-block:32px;}
   #view-apercu .stat-cell + .stat-cell{border-top:0; border-left:1px solid rgba(255,255,255,.35); padding-left:16px;}
   #view-apercu .stat-cell b{font-size:44px;}
-  #view-apercu .hero-h1::after{width:170px; height:170px; right:-40px; bottom:-40px;}
+  #view-apercu .hero-h1::after{width:154px; height:94px; right:44px; bottom:44px;}
+}
+
+@media (max-width:900px){
+  #view-apercu .hero-h1{padding-bottom:96px;}
+  #view-apercu .hero-h1::after{width:88px; height:53px; right:20px; bottom:20px;}
 }
 
 /* Les bandes : plus de trait noir entre elles. */
@@ -698,6 +711,8 @@ html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
    l'Alberta ; les jetons --nb-rouge* portent aussi le bleu. Tout passe par html[lang="en"], que dq.js
    tient à jour. Les jetons --nb-bleu* gardent leur nom : ici, ils portent le rouge. */
 html[lang="en"]{
+  /* L'affiche en anglais porte le drapeau de Terre-Neuve-et-Labrador (domaine public). */
+  --nb-hero-drapeau:url('/commun/drapeau-nl.png');
   --nb-rouge-encre:#a85512;
   --nb-bleu:#a85512;
   --nb-bleu-fonce:#8a440d;
@@ -742,8 +757,8 @@ html[lang="en"][data-theme="dark"] .band-blue{--gold:#f78e43;}
 /* L'en-tête : pas de fleur de lys devant le nom. */
 html[lang="en"] .brand-text .brand-title::before{content:none;}
 
-/* L'affiche : chiffres sur l'or, chapô sans surligneur (la rose vient de --nb-symbole). */
-html[lang="en"] #view-apercu .hero-h1::after{right:-6px; bottom:-2px; width:250px; height:125px;}
+/* L'affiche : chiffres sur l'or, chapô sans surligneur. Le drapeau se pose au même endroit dans
+   les deux langues : seule l'image change (--nb-hero-drapeau). */
 html[lang="en"] .nb-boite.promo-accueil::after{top:-6px; right:-10px; width:130px; height:65px;}
 html[lang="en"] #view-apercu .hero-manifesto p b{background:none; padding:0; color:var(--ink);}
 html[lang="en"] #view-apercu .stat-band{background:var(--nb-jaune); color:#1d1f20;}
@@ -848,27 +863,21 @@ html[data-theme="dark"] #view-apercu .ch-badge.ch-rang{color:var(--gold);}
 html[data-theme="dark"]:not([lang="en"]){--nb-surligne:#ed3626;}
 html[data-theme="dark"]:not([lang="en"]) #view-apercu .hero-manifesto p b{color:#fff;}
 
-/* Alberta FR (Martin, 3 déc. 2026) : la fleur de lys blanche dans l'affiche bleue ; la rose sauvage
-   (découpée dans le drapeau franco-albertain) dans le bloc bleu des chiffres, à droite. */
-html:not([lang="en"]) #view-apercu .hero-h1::after{background:#fff; opacity:1; right:36px; bottom:36px; width:118px; height:171px;
-  -webkit-mask:var(--nb-lys) center / contain no-repeat; mask:var(--nb-lys) center / contain no-repeat;}
+/* La fleur de lys franco-albertaine est retirée : c'était un aplat BLANC découpé par --nb-lys, et
+   comme ce masque vaut none depuis le 16 déc., l'aplat se voyait en entier — un rectangle blanc de
+   118 sur 171 par-dessus le titre. L'affiche porte maintenant un drapeau, dans les deux langues. */
 html:not([lang="en"]) #view-apercu .stat-band{position:relative; overflow:hidden;}
 html:not([lang="en"]) #view-apercu .stat-band > *{position:relative; z-index:1;}
 html:not([lang="en"]) #view-apercu .stat-band::after{
   content:''; position:absolute; right:32px; bottom:32px; width:150px; height:148px; pointer-events:none;
   background:none;   /* la ROSE SAUVAGE d'Alberta retirée ; attend l'emblème de T.-N.-L. */
 }
-@media (max-width:900px){ html:not([lang="en"]) #view-apercu .stat-band::after{width:70px; height:69px; right:16px; bottom:16px;}
-  html:not([lang="en"]) #view-apercu .hero-h1::after{width:70px; height:102px; right:16px; bottom:16px;} }
+@media (max-width:900px){ html:not([lang="en"]) #view-apercu .stat-band::after{width:70px; height:69px; right:16px; bottom:16px;} }
 
-/* Alberta EN (Martin, 3 déc. 2026) : les Rocheuses redessinées d'après l'écu de l'Alberta (sommets
-   enneigés, roc, colline devant), en couleur ; la chaîne court sur toute la largeur du bas de l'affiche. */
-html[lang="en"] #view-apercu .hero-h1{padding-bottom:150px;}
-html[lang="en"] #view-apercu .hero-h1::after{left:0; right:0; bottom:0; width:auto; height:auto; aspect-ratio:360 / 100;
-  -webkit-mask:none; mask:none; opacity:1; background:var(--nb-roc) center bottom / 100% auto no-repeat;}
+/* Les Rocheuses albertaines qui couraient sur toute la largeur du bas de l'affiche sont retirées :
+   Terre-Neuve-et-Labrador n'a pas de Rocheuses, et l'affiche porte maintenant un drapeau. */
 html[lang="en"] .nb-boite.promo-accueil::after{top:10px; right:10px; width:150px; height:42px;
   -webkit-mask:none; mask:none; background:var(--nb-roc) center / contain no-repeat;}
-@media (max-width:900px){ html[lang="en"] #view-apercu .hero-h1{padding-bottom:100px;} }
 
 /* ===== Alberta, 5 déc. 2026 : audit de Clara (repris des corrections de DQ du 4 déc.) ===== */
 /* Lien « Aller au contenu » : caché jusqu'à la première touche Tab. */
@@ -1068,14 +1077,12 @@ html[data-theme="dark"] .th-commerce{--th:#aeadf5;}
 @media (max-width:600px){ .nl-etude-liste{grid-template-columns:1fr;} }
 
 /* ---------- SANS EMBLÈME : on n'affiche pas l'aplat tout seul ----------
-   Les pseudo-éléments de l'affiche et de la boîte peignent un aplat (--nb-*-couleur) découpé par
-   un masque (--nb-*-symbole). Les emblèmes albertains étant retirés et aucun emblème de T.-N.-L.
-   n'étant encore choisi, le masque vaut none — et sans masque, l'aplat se voit en ENTIER : un gros
-   rectangle blanc par-dessus le titre. Tant qu'il n'y a pas de symbole, on les cache.
-   À SUPPRIMER le jour où --nb-lys et --nb-roc reçoivent une vraie image. */
-#view-apercu .hero-h1::after,
-html:not([lang="en"]) #view-apercu .hero-h1::after,
-html[lang="en"] #view-apercu .hero-h1::after,
+   Ces pseudo-éléments peignent un aplat (--nb-*-couleur) découpé par un masque (--nb-*-symbole).
+   Les emblèmes albertains sont retirés et aucun emblème de T.-N.-L. n'est encore choisi : le masque
+   vaut none — et sans masque, l'aplat se voit en ENTIER, un gros rectangle blanc par-dessus le
+   texte. Tant qu'il n'y a pas de symbole, on les cache.
+   L'AFFICHE N'EST PLUS DANS LA LISTE depuis le 17 déc. 2026 : elle porte un vrai drapeau, en
+   image et non en masque (--nb-hero-drapeau). Les deux autres attendent toujours. */
 .nb-boite.promo-accueil::after,
 html:not([lang="en"]) #view-apercu .stat-band::after{ content:none; }
 
