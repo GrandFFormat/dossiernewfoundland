@@ -1,10 +1,11 @@
 {
  "legislature": 51,
  "source": "https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/",
- "scrapedAt": "2026-12-17T00:34:13.516Z",
+ "scrapedAt": "2026-12-17T00:46:19.417Z",
  "note": "Votes nominatifs lus dans le Hansard de la Chambre d'assemblée de Terre-Neuve-et-Labrador, le seul compte rendu publié pour la législature en cours. Bien des projets de loi y sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire l'absence de vote.",
  "seancesLues": 56,
  "votesNonPublies": [],
+ "avertissements": [],
  "count": 15,
  "votes": [
   {
@@ -27,6 +28,7 @@
     "contre": 23,
     "abstentions": null
    },
+   "presidence": 21,
    "pour": [
     {
      "assnatId": 16,
@@ -275,6 +277,7 @@
     "contre": 21,
     "abstentions": null
    },
+   "presidence": 21,
    "pour": [
     {
      "assnatId": 16,
@@ -523,6 +526,7 @@
     "contre": 22,
     "abstentions": null
    },
+   "presidence": 21,
    "pour": [
     {
      "assnatId": 16,
@@ -783,6 +787,7 @@
     "contre": 17,
     "abstentions": null
    },
+   "presidence": 10,
    "pour": [
     {
      "assnatId": 38,
@@ -1037,6 +1042,7 @@
     "contre": 21,
     "abstentions": null
    },
+   "presidence": 10,
    "pour": [
     {
      "assnatId": 16,
@@ -1291,6 +1297,7 @@
     "contre": 12,
     "abstentions": null
    },
+   "presidence": 21,
    "pour": [
     {
      "assnatId": 38,
@@ -1533,6 +1540,7 @@
     "contre": 17,
     "abstentions": null
    },
+   "presidence": 21,
    "pour": [
     {
      "assnatId": 38,
@@ -1781,6 +1789,7 @@
     "contre": 17,
     "abstentions": null
    },
+   "presidence": 21,
    "pour": [
     {
      "assnatId": 38,
@@ -2029,6 +2038,7 @@
     "contre": 16,
     "abstentions": null
    },
+   "presidence": 21,
    "pour": [
     {
      "assnatId": 38,
@@ -2283,6 +2293,7 @@
     "contre": 16,
     "abstentions": null
    },
+   "presidence": 21,
    "pour": [
     {
      "assnatId": 38,
@@ -2537,6 +2548,7 @@
     "contre": 17,
     "abstentions": null
    },
+   "presidence": 21,
    "pour": [
     {
      "assnatId": 38,
@@ -2791,6 +2803,7 @@
     "contre": 18,
     "abstentions": null
    },
+   "presidence": 21,
    "pour": [
     {
      "assnatId": 38,
@@ -3051,6 +3064,7 @@
     "contre": 21,
     "abstentions": null
    },
+   "presidence": 21,
    "pour": [
     {
      "assnatId": 16,
@@ -3299,6 +3313,7 @@
     "contre": 15,
     "abstentions": null
    },
+   "presidence": 21,
    "pour": [
     {
      "assnatId": 38,
@@ -3541,6 +3556,7 @@
     "contre": 20,
     "abstentions": null
    },
+   "presidence": 21,
    "pour": [
     {
      "assnatId": 16,

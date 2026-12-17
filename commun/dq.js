@@ -5405,7 +5405,7 @@ function renderVotes(keyword){
   const correspondants = new Set(votes.filter(v=>{
     if(!kw) return true;
     const bill = v.billId ? bills.find(b=>b.id===v.billId) : null;
-    const haystack = norm([v.subject, v.stage, bill?bill.title:'', v.billNum?('projet de loi n° '+v.billNum):''].join(' '));
+    const haystack = norm([v.subject, v.subjectEn, v.stage, v.stageEn, bill?bill.title:'', bill?bill.titleEn:'', v.billNum?('projet de loi n° '+v.billNum):'', v.billNum?('bill '+v.billNum):''].join(' '));
     return haystack.includes(kw);
   }).map(v=>v.id));
   const correspondRecherche = v => correspondants.has(v.id);
@@ -5425,17 +5425,19 @@ function renderVotes(keyword){
   el.innerHTML = list.length ? list.map(v=>{
     const total = v.totals.pour + v.totals.contre + (v.totals.abstentions ?? 0);
     const bill = v.billId ? bills.find(b=>b.id===v.billId) : null;
-    const title = bill ? (isEn ? (bill.titleEn||bill.title) : bill.title) : v.subject;
+    const title = bill ? (isEn ? (bill.titleEn||bill.title) : bill.title) : (isEn ? (v.subjectEn || v.subject) : v.subject);
+    // L'étape aussi se dit dans la langue de la page.
+    const etape = isEn ? (v.stageEn || v.stage) : v.stage;
     const domId = 'nominal-' + v.id;
     const wrapId = `votecard-${v.id}`;
     const whoLabel = isEn ? 'who voted what' : 'qui a voté quoi';
-    const numLine = (v.billNum ? `${billLabel} ${v.billNum} — ` : '') + (v.stage ? v.stage + ' — ' : '') + v.date;
+    const numLine = (v.billNum ? `${billLabel} ${v.billNum} — ` : '') + (etape ? etape + ' — ' : '') + v.date;
     const sponsorParty_ = bill && bill.sponsor ? sponsorParty(bill.sponsor) : null;
     const sponsorBadge = sponsorParty_ ? `<span class="depute-party" style="background:${partyColors[sponsorParty_]}; color:${partyText(sponsorParty_)}">${sigleParti(sponsorParty_)}</span>` : '';
     const sponsorLine = bill && bill.sponsor ? `<div class="meta">${sponsorLabel} : ${bill.sponsor} ${sponsorBadge}</div>` : '';
     const isAdopted = v.totals.pour > v.totals.contre;
-    const headTitle = (v.stage ? v.stage + ' — ' : '') + (v.billNum ? `${isEn ? 'Bill' : 'PL'} ${v.billNum}, ` : '') + title;
-    const metaLine = `${v.date} · ${isEn ? 'Recorded division' : 'Vote nominal'}${v.stage ? ' · ' + v.stage : ''}`;
+    const headTitle = (etape ? etape + ' — ' : '') + (v.billNum ? `${isEn ? 'Bill' : 'PL'} ${v.billNum}, ` : '') + title;
+    const metaLine = `${v.date} · ${isEn ? 'Recorded division' : 'Vote nominal'}${etape ? ' · ' + etape : ''}`;
     const seg = (g) => total ? (v.totals[g]/total*100).toFixed(1) : 0;
 
     return `
@@ -5516,7 +5518,7 @@ function contenuNominal(v, nominal, isEn){
       <div class="vc-pbody">
         <div class="vc-prow"><span style="color:var(--green)">${isEn?'Yea':'Pour'}</span><b>${perParty[p].pour}</b></div>
         <div class="vc-prow"><span style="color:var(--red)">${isEn?'Nay':'Contre'}</span><b>${perParty[p].contre}</b></div>
-        <div class="vc-prow"><span style="color:var(--slate)">${isEn?'Abst.':'Abst.'}</span><b>${perParty[p].abstentions}</b></div>
+        ${v.totals.abstentions == null ? '' : `<div class="vc-prow"><span style="color:var(--slate)">${isEn?'Abst.':'Abst.'}</span><b>${perParty[p].abstentions}</b></div>`}
       </div>
     </div>`).join('');
 

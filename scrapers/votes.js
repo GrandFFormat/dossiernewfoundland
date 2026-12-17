@@ -93,6 +93,11 @@ const ISSUE = /\bThe (amendment|motion|resolution|subamendment|bill|closure moti
 // called » : le 22 avril 2026, la présidence a dit « I'm assuming Division is being
 // called. I never heard anyone say the word. » — la formule manquait, le vote non.
 const BLOC_DIVISION = /\bDivision\s+(?:SPEAKER|CHAIR)\b/g;
+// QUI PRÉSIDE CE VOTE-LÀ. Le Hansard le nomme entre parenthèses (« CHAIR (Dwyer): »,
+// « SPEAKER (Lane): »). Il faut le savoir : qui préside ne vote pas, et sans ça le
+// taux de présence le compte absent. Jeff Dwyer affichait 80 % alors qu'il présidait
+// les trois votes « manqués ».
+const PRESIDE = /\b(SPEAKER|CHAIR)\s*\(([^)]{2,40})\)\s*:/g;
 
 /**
  * Les noms d'un segment : « John Hogan, Lisa Dempster, … »
@@ -254,6 +259,11 @@ export function lireVotes(t) {
       annonce: tot ? { pour: Number(tot[1]), contre: Number(tot[2]) } : null,
       issue: iss ? { quoi: iss[1].toLowerCase(), resultat: /carried|passed/i.test(iss[2]) ? 'adopte' : 'rejete' } : null,
       preside: /CHAIR\s*:\s*[^.]{0,120}$/i.test(t.slice(Math.max(0, a.index - 200), a.index)) ? 'comite' : 'chambre',
+      // Le dernier nommé avant le vote : la présidence peut changer en cours de séance.
+      presideNom: (() => {
+        const tous = [...avant.matchAll(PRESIDE)];
+        return tous.length ? tous[tous.length - 1][2].replace(/\s+/g, ' ').trim() : null;
+      })(),
     });
     i++;   // l'appel « against » est consommé
   }
@@ -281,6 +291,11 @@ function rattacheur(personnes) {
     const n = plier(nom);
     if (parComplet.has(n)) return parComplet.get(n);
     const mots = n.split(' ');
+    // Un nom seul : c'est ainsi que le Hansard nomme la présidence (« SPEAKER (Lane): »).
+    // La boucle ci-dessous partait de k = 1 et ne voyait donc jamais ce cas — les 15 votes
+    // sortaient « présidence non relevée ».
+    const seul = mots.length === 1 ? parFamille.get(n) : null;
+    if (seul && seul.length === 1) return seul[0];
     for (let k = 1; k < mots.length; k++) {
       const fam = mots.slice(k).join(' ');
       const liste = parFamille.get(fam);
@@ -308,7 +323,7 @@ async function main() {
   // Le cache garde les votes DÉJÀ LUS, pas le texte des séances. Une correction de la
   // grammaire doit donc tout faire relire : on l'estampille. À monter d'un cran chaque
   // fois que lireVotes() change, sinon les vieilles lectures survivent à la correction.
-  const PARSEUR = 7;
+  const PARSEUR = 8;
   const cache = existsSync(CACHE_PATH) ? JSON.parse(readFileSync(CACHE_PATH, 'utf-8')) : {};
   if (cache.province !== 'NL' || cache.parseur !== PARSEUR || !cache.seances) {
     if (cache.seances) console.log('  la grammaire a changé : toutes les séances sont relues');
@@ -343,6 +358,8 @@ async function main() {
 
   const votes = [];
   const rejetes = [];
+  // Ce qui mérite d'être dit sans empêcher la publication (ne pas mêler aux refus).
+  const avertissements = [];
   const numParSession = {};
   for (const s of Object.values(cache.seances).sort((a, b) => a.fichier.localeCompare(b.fichier))) {
     for (const v of s.votes) {
@@ -365,6 +382,13 @@ async function main() {
       numParSession[s.session] = (numParSession[s.session] || 0) + 1;
       const numVote = numParSession[s.session];
       if (raisons.length) { rejetes.push(`${s.fichier} : ${raisons.join(' ; ')}`); continue; }
+
+      // La présidence du vote : on la nomme si on la rattache, et on le dit si on n'y
+      // arrive pas. Elle ne compte jamais comme absente pour CE vote.
+      const chef = v.presideNom ? trouver(v.presideNom) : null;
+      if (v.presideNom && !chef) {
+        avertissements.push(`${s.fichier} : la présidence « ${v.presideNom} » ne se rattache à personne — le vote est publié, mais son taux de présence sera faussé`);
+      }
 
       const [stage, stageEn] = ETAPES[v.etape];
       const bill = v.billNum ? billSession(s.session, v.billNum) : null;
@@ -390,6 +414,8 @@ async function main() {
         // L'issue annoncée par la présidence fait foi ; à défaut, le compte.
         resultat: v.issue ? v.issue.resultat : (pour.length > contre.length ? 'adopte' : 'rejete'),
         totals: { pour: pour.length, contre: contre.length, abstentions: null },
+        // Qui présidait : exclu·e du calcul de présence pour ce vote-là.
+        presidence: chef ? chef.assnatId : null,
         pour,
         contre,
         // Le Hansard ne consigne aucune abstention : qui ne se lève pas n'est pas nommé.
@@ -415,12 +441,14 @@ async function main() {
     note: "Votes nominatifs lus dans le Hansard de la Chambre d'assemblée de Terre-Neuve-et-Labrador, le seul compte rendu publié pour la législature en cours. Bien des projets de loi y sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire l'absence de vote.",
     seancesLues: Object.keys(cache.seances).length,
     votesNonPublies: rejetes,
+    avertissements,
     count: votes.length,
     votes,
   }, null, 1) + '\n');
 
   console.log(`${votes.length} votes nominatifs écrits dans ${OUT_PATH} — ${votes.filter((v) => v.billNum).length} sur un projet de loi`);
   if (rejetes.length) { console.log(`  ⚠ ${rejetes.length} vote(s) NON publié(s) :`); for (const r of rejetes) console.log(`    ${r}`); }
+  if (avertissements.length) { console.log(`  ⚠ ${avertissements.length} avertissement(s) :`); for (const a of avertissements) console.log(`    ${a}`); }
 }
 
 // Essai sur un texte déjà lu : node scrapers/votes.js --essai fichier.txt

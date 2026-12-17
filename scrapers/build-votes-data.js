@@ -105,7 +105,9 @@ function calculerPresences(out) {
     // de son premier vote ; pour les autres, du premier vote de la législature.
     const nouvelle = Number(id) > premiersIds;
     const depuis = ELU_LE[id] || (nouvelle ? siens[0].date : parDate[0].date);
-    const eligibles = parDate.filter((v) => v.date >= depuis);
+    // Qui préside un vote ne vote pas : ce vote-là ne compte pas dans son dénominateur.
+    // Sans ça, Jeff Dwyer tombait à 80 % pour trois votes qu'il avait présidés lui-même.
+    const eligibles = parDate.filter((v) => v.date >= depuis && Number(v.presidence) !== Number(id));
     const participes = eligibles.filter((v) => apparus.has(v.id)).length;
     presences[id] = { participated: participes, total: eligibles.length, rate: Math.round((participes / eligibles.length) * 100), depuis };   // depuis : date du premier vote nominal (partage des fiches, 22 oct. 2026)
   }
@@ -210,9 +212,14 @@ function main() {
       id: `${v.session}-${v.num}`,
       date: v.date,
       stage: v.stage,
+      // L'anglais aussi : sans lui, /en/votes affichait « Troisième lecture — Motion mise
+      // aux voix » sur une page anglaise. Quelques centaines d'octets pour 15 votes.
+      stageEn: v.stageEn ?? v.stage,
       subject: v.subject,
+      subjectEn: v.subjectEn ?? v.subject,
       billNum: v.billNum,
       billId: bill ? bill.id : null,
+      presidence: v.presidence ?? null,
       url: v.url,
       totals: v.totals,
       nominal: {
