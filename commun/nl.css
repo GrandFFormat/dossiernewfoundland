@@ -27,14 +27,21 @@
   --nb-roc:none;   /* ⚠ les ROCHEUSES retirées : Terre-Neuve-et-Labrador n’en a pas. Le motif
                       géographique de la province reste à dessiner — décision de design, pas de
                       couleur, donc elle attend Martin. */
-  /* L'AFFICHE D'ACCUEIL PORTE UN DRAPEAU, ET IL CHANGE AVEC LA LANGUE (Martin, 17 déc. 2026) :
-     « met le hero image lun drapeau franco et lautre anglo ». Le drapeau est celui de la langue
-     qu'on LIT — franco-terreneuvien en français (ci-dessous), terreneuvien en anglais (html[lang="en"]).
-     Un drapeau est en couleur : il ne peut pas passer par -webkit-mask comme les anciens emblèmes
-     albertains, qui étaient des silhouettes d'une seule teinte. C'est donc une vraie image.
+  /* L'AFFICHE D'ACCUEIL EST LE DRAPEAU DE LA LANGUE QU'ON LIT (Martin, 17 déc. 2026) :
+     « le hero doit etre leur drapeau respectif », « inspire toi du nb ». Au N.-B., l'affiche est
+     le champ bleu du drapeau acadien avec l'étoile qui déborde du coin. Ici, pareil, mais
+     Terre-Neuve n'a pas d'étoile : c'est la voile jaune du drapeau franco (« l'espece de voile
+     bizarre », Martin).
+     LES DEUX DRAPEAUX SONT BLEU-BLANC-ROUGE (Martin : « les couleurs vont similaire »). On les
+     sépare par le champ, comme le N.-B. sépare son bleu acadien de son rouge : le français prend
+     le BLEU ROYAL franco (#001689), l'anglais le CRAMOISI terre-neuvien (#ba0c2f).
+     Les deux emblèmes sortent des fichiers officiels de Wikimedia Commons, fond retiré.
      Crédits et licences : /lexique, bloc « Sources publiques utilisées ici » (clé
      apropos.sources.p), et l'en-tête de DRAPEAUX_LANGUE dans dq.js. */
-  --nb-hero-drapeau:url('/commun/drapeau-franco-tnl.png');
+  --nb-hero-fond:#001689;
+  --nb-hero-embleme:url('/commun/voile-franco.svg');
+  --nb-hero-l:420px;  --nb-hero-ratio:0.924;   /* la voile : 1856 × 2009 */
+  --nb-hero-x:-48px;  --nb-hero-y:-72px;
   --nb-hero-symbole:none;   /* les emblèmes albertains à masque, retirés */
   --nb-hero-couleur:transparent;
   --nb-boite-symbole:none;   /* idem : attend le symbole franco-terreneuvien */
@@ -375,10 +382,13 @@ nav.tabs a, .nav-villes{padding:6px 5px;}
 }
 #view-apercu .hero-poster{
   display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto 1fr; padding:0; min-height:460px;
+  container-type:inline-size;   /* le titre se mesure sur l'affiche, pas sur l'écran */
+  position:relative; overflow:hidden;   /* l'emblème déborde du panneau, jamais de l'affiche */
+  background:var(--paper);              /* le blanc de la colonne du milieu, sous l'emblème */
 }
 /* Le surtitre (législature · session), en haut du bloc bleu. */
 #view-apercu .hero-session{
-  grid-column:1; grid-row:1; margin:0; padding:56px 44px 12px; background:var(--nb-bleu); color:#fff;
+  grid-column:1; grid-row:1; margin:0; padding:56px 44px 12px; background:var(--nb-hero-fond); color:#fff;
   font-family:var(--nb-titre); font-weight:600; font-size:12px; letter-spacing:.1em; text-transform:uppercase; opacity:1;
 }
 #view-apercu .hero-session sup{font-size:.75em; line-height:0;}
@@ -387,30 +397,36 @@ nav.tabs a, .nav-villes{padding:6px 5px;}
 #view-apercu .calendar-box .hero-drapeau a:hover, #view-apercu .calendar-box > a:hover{text-decoration-thickness:2px;}
 #view-apercu .hero-h1{
   grid-column:1; grid-row:2;
-  position:relative; overflow:hidden; background:var(--nb-bleu); color:#fff;
-  padding:0 44px 150px; font-size:clamp(38px, 5vw, 64px); line-height:.98; letter-spacing:.01em;
+  position:relative; z-index:1; background:var(--nb-hero-fond); color:#fff;
+  padding:0 44px 56px; font-size:clamp(32px, 6cqw, 64px); line-height:.98; letter-spacing:.01em;
 }
 #view-apercu .hero-session[hidden] + .hero-h1{grid-row:1 / 3; padding-top:56px;}
-/* Le drapeau de la langue lue, en bas à droite de l'affiche. Entièrement visible : un drapeau
-   coupé par le bord se lit comme une erreur, pas comme un décor. Le filet clair empêche la bande
-   blanche du drapeau franco de se fondre dans le fond. */
+/* L'emblème du drapeau, qui déborde du coin de l'affiche. Décor seulement : le vrai drapeau,
+   entier, est dans la bascule de langue en haut à droite. */
 #view-apercu .hero-h1::after{
-  content:''; position:absolute; right:44px; bottom:40px; width:132px; height:80px;
-  background:var(--nb-hero-drapeau) center / contain no-repeat;
-  box-shadow:0 0 0 1px rgba(255,255,255,.55); pointer-events:none;
+  content:''; position:absolute; pointer-events:none;
+  right:var(--nb-hero-x); bottom:var(--nb-hero-y);
+  width:var(--nb-hero-l); height:calc(var(--nb-hero-l) / var(--nb-hero-ratio));
+  background:var(--nb-hero-embleme) center / contain no-repeat;
 }
 #view-apercu .hero-h1 > span{position:relative; z-index:1;}
 #view-apercu .hero-h1 .hero-sujet{
   width:auto; font-family:var(--nb-titre); font-weight:600; font-size:1em; line-height:.98; letter-spacing:.01em;
   color:#fff; background:transparent; border:0; padding:0; margin:0 0 20px;
 }
-#view-apercu .hero-h1 span:not(.hero-sujet){font-size:22px; line-height:1.25; letter-spacing:.03em; color:#fff;}
+#view-apercu .hero-devise{
+  margin:0 0 4px; font-family:var(--nb-titre); font-weight:600; text-transform:uppercase;
+  font-size:22px; line-height:1.25; letter-spacing:.03em; color:var(--ink);
+}
+#view-apercu .hero-devise span{display:block;}
+#view-apercu .hero-devise .hero-outline,
+#view-apercu .hero-devise .hero-blue{color:var(--ink); -webkit-text-stroke:0;}
 #view-apercu .hero-outline{-webkit-text-stroke:0; color:#fff;}
 #view-apercu .hero-blue{color:#fff;}
-#view-apercu .hero-row{
+#view-apercu .hero-row{position:relative; z-index:2;
   grid-column:2; grid-row:1 / 3;
   margin:0; padding:56px 44px; display:flex; flex-direction:column; justify-content:flex-start;
-  align-items:flex-start; gap:12px; background:var(--paper);
+  align-items:flex-start; gap:12px; background:transparent;
 }
 /* Les deux boutons, côte à côte en bas de la colonne (maquette). */
 #view-apercu .hero-row{flex-direction:row; flex-wrap:wrap; align-content:space-between;}
@@ -447,12 +463,12 @@ html[data-theme="dark"] #view-apercu .hero-cta:hover{color:#fff;}
   #view-apercu .stat-band{grid-template-rows:none; grid-template-columns:repeat(3, 1fr); gap:16px; padding-block:32px;}
   #view-apercu .stat-cell + .stat-cell{border-top:0; border-left:1px solid rgba(255,255,255,.35); padding-left:16px;}
   #view-apercu .stat-cell b{font-size:44px;}
-  #view-apercu .hero-h1::after{width:154px; height:94px; right:44px; bottom:44px;}
 }
 
 @media (max-width:900px){
-  #view-apercu .hero-h1{padding-bottom:96px;}
-  #view-apercu .hero-h1::after{width:88px; height:53px; right:20px; bottom:20px;}
+  #view-apercu .hero-h1{padding-bottom:40px;}
+  #view-apercu .hero-h1::after{--nb-hero-l:190px; --nb-hero-x:-34px; --nb-hero-y:-36px;}
+  html[lang="en"] #view-apercu .hero-h1::after{--nb-hero-l:215px; --nb-hero-x:-30px; --nb-hero-y:-28px;}
 }
 
 /* Quand le Hansard ne nomme pas l'objet du vote, la carte le dit à la place du titre vide. */
@@ -715,8 +731,14 @@ html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
    l'Alberta ; les jetons --nb-rouge* portent aussi le bleu. Tout passe par html[lang="en"], que dq.js
    tient à jour. Les jetons --nb-bleu* gardent leur nom : ici, ils portent le rouge. */
 html[lang="en"]{
-  /* L'affiche en anglais porte le drapeau de Terre-Neuve-et-Labrador (domaine public). */
-  --nb-hero-drapeau:url('/commun/drapeau-nl.png');
+  /* L'affiche en anglais : le cramoisi du drapeau de Terre-Neuve-et-Labrador, avec son trident
+     et sa flèche. Les deux sont peints EN OR : le trident est rouge sur le drapeau, donc
+     invisible sur une affiche cramoisie, et en blanc il disparaîtrait sur la colonne blanche
+     qu'il traverse. L'or tient sur les deux fonds. */
+  --nb-hero-fond:#ba0c2f;
+  --nb-hero-embleme:url('/commun/trident-nl.svg');
+  --nb-hero-l:400px;  --nb-hero-ratio:1.237;   /* le trident : 24494 × 19800 */
+  --nb-hero-x:-58px;  --nb-hero-y:-54px;
   --nb-rouge-encre:#a85512;
   --nb-bleu:#a85512;
   --nb-bleu-fonce:#8a440d;
@@ -761,14 +783,14 @@ html[lang="en"][data-theme="dark"] .band-blue{--gold:#f78e43;}
 /* L'en-tête : pas de fleur de lys devant le nom. */
 html[lang="en"] .brand-text .brand-title::before{content:none;}
 
-/* L'affiche : chiffres sur l'or, chapô sans surligneur. Le drapeau se pose au même endroit dans
-   les deux langues : seule l'image change (--nb-hero-drapeau). */
+/* L'affiche : chiffres sur l'or, chapô sans surligneur. Le champ et l'emblème changent avec la
+   langue (--nb-hero-fond, --nb-hero-embleme et les quatre mesures). */
 html[lang="en"] .nb-boite.promo-accueil::after{top:-6px; right:-10px; width:130px; height:65px;}
 html[lang="en"] #view-apercu .hero-manifesto p b{background:none; padding:0; color:var(--ink);}
-html[lang="en"] #view-apercu .stat-band{background:var(--nb-jaune); color:#1d1f20;}
-html[lang="en"] #view-apercu .stat-cell + .stat-cell{border-color:rgba(29,31,32,.22);}
+html[lang="en"] #view-apercu .stat-band{background:#003865; color:#fff;}
+html[lang="en"] #view-apercu .stat-cell + .stat-cell{border-color:rgba(255,255,255,.28);}
 html[lang="en"] #view-apercu .stat-cell b,
-html[lang="en"] #view-apercu .stat-cell span{color:#1d1f20;}
+html[lang="en"] #view-apercu .stat-cell span{color:#fff;}
 
 /* Le bandeau d'état : jaune pâle, texte rouge foncé. */
 html[lang="en"] #view-apercu .calendar-box.nb-etat,
@@ -944,6 +966,11 @@ html.etroit .city-flip{padding:0 6px;}
   #view-apercu{display:flex; flex-direction:column;}
   #view-apercu > *{order:10;}
   #view-apercu > .hero-poster{display:contents;}
+  /* L'emblème a sa propre bande sous le titre, sinon il lui passe dessus : sur téléphone
+     le panneau coloré n'a que la hauteur du titre. */
+  #view-apercu .hero-h1{position:relative; overflow:hidden; padding-bottom:104px;}
+  #view-apercu .hero-h1::after{--nb-hero-l:150px; --nb-hero-x:-20px; --nb-hero-y:-22px;}
+  html[lang="en"] #view-apercu .hero-h1::after{--nb-hero-l:190px; --nb-hero-x:-22px; --nb-hero-y:-14px;}
   #view-apercu .hero-poster > *{margin-inline:calc(-1 * var(--nb-gouttiere));}
   #view-apercu .hero-session{order:1;}
   #view-apercu .hero-h1{order:2;}

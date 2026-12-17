@@ -411,7 +411,7 @@ const translations = {
     'footer.villes':"Cities:",
     'maj.sub':"What changed on DossierNewfoundland, newest first",
     'bd.intro1':"Hi! My name is",
-    'bd.intro3':"I'm 45 and dossiernewfoundland.ca is your first step into democracy!",
+    'bd.intro3':"and dossiernewfoundland.ca is your first step into democracy!",
     'bd.mot1':"If we want people to understand politics, politics has to be put in their words.",
     'bd.mot2':"When I first tried to take an interest in it, on top of not knowing the jargon, bills came as two lines… and fifty PDFs. Most people would simply walk away.",
     'bd.mot3':"So I had an idea: use artificial intelligence first to read through all of it, then to put it in plain words. That's how DossierQuébec was born — and now DossierNewfoundland.",
@@ -894,15 +894,21 @@ function applyAssemblyState(){
        Ne pas retirer ce crédit sans retirer l'image. Le drapeau lui-même appartient à la
        Fédération des francophones de Terre-Neuve et du Labrador.
    applyLanguage appelle cette fonction avant que le reste du fichier soit lu. */
-// Martin (17 déc. 2026) : « met le hero image lun drapeau franco et lautre anglo ». Les deux
-// drapeaux vont dans l'affiche d'accueil, pas ici : un drapeau dans le hero et un autre dans la
-// bascule, c'est deux drapeaux différents à l'écran en même temps. Un mot suffit à les remettre.
-const DRAPEAUX_LANGUE = { fr: null, en: null };
+// Martin (17 déc. 2026) : « au lieu de en et fr, met leur drapeau respectif », « inspire toi
+// du nb ». Une seule case, celle de l'AUTRE langue, comme au N.-B. : le drapeau entier, plus
+// le code de la langue. L'affiche d'accueil, elle, ne porte que l'emblème (voir --nb-hero-embleme
+// dans nl.css) : le drapeau au complet ne se montre qu'ici.
+// Les deux images n'ont pas la même forme — 2:1 pour Terre-Neuve, 5:3 pour le franco — et une
+// hauteur commune les déformerait.
+const DRAPEAUX_LANGUE = {
+  fr: { src: '/commun/drapeau-franco-tnl.png', l: 24, h: 14 },   // CC BY-SA 4.0, crédité au lexique
+  en: { src: '/commun/drapeau-nl.png',         l: 28, h: 14 },   // domaine public
+};
 function poserBasculeLangue(b){
   const fr = currentLang !== 'en';
-  const src = fr ? DRAPEAUX_LANGUE.en : DRAPEAUX_LANGUE.fr;
-  const img = src ? '<img class="lg-drapeau" src="' + src + '" alt="" width="28" height="14">' : '';
-  if(src) b.classList.add('lang-drapeaux'); else b.classList.remove('lang-drapeaux');
+  const d = fr ? DRAPEAUX_LANGUE.en : DRAPEAUX_LANGUE.fr;
+  const img = d ? '<img class="lg-drapeau" src="' + d.src + '" alt="" width="' + d.l + '" height="' + d.h + '">' : '';
+  if(d) b.classList.add('lang-drapeaux'); else b.classList.remove('lang-drapeaux');
   b.innerHTML = fr ? '<span class="lg" lang="en">' + img + '<b>EN</b></span>'
                   : '<span class="lg" lang="fr">' + img + '<b>FR</b></span>';
   const t = fr ? 'English version' : 'Version française';
