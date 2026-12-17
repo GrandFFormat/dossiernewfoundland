@@ -1,248 +1,208 @@
 {
- "source": "https://www.assembly.nl.ca/js/members-index.js",
- "scrapedAt": "2026-12-17T00:13:44.518Z",
- "note": "Courriel et téléphone officiels publiés par assembly.nl.ca, jamais de réseaux sociaux.",
- "count": 40,
- "contacts": [
-  {
-   "name": "Riley Balsom",
-   "email": "MHARileyBalsom@assembly.nl.ca",
-   "telephone": "(709) 596-8195",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/BalsomRiley.aspx"
-  },
-  {
-   "name": "Andrea Barbour",
-   "email": "MHAAndreaBarbour@assembly.nl.ca",
-   "telephone": "(709) 454-2633",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/BarbourAndrea.aspx"
-  },
-  {
-   "name": "Mark Butt",
-   "email": "MHAMarkButt@assembly.nl.ca",
-   "telephone": "(709) 535-2131",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/ButtMark.aspx"
-  },
-  {
-   "name": "Helen Conway Ottenheimer",
-   "email": "MHAHelenOttenheimer@assembly.nl.ca",
-   "telephone": "(709) 229-0160",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/ConwayOttenheimerHelen.aspx"
-  },
-  {
-   "name": "Hal Cormier",
-   "email": "MHAHalCormier@assembly.nl.ca",
-   "telephone": "(709) 646-3108",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/CormierHal.aspx"
-  },
-  {
-   "name": "Bernard Davis",
-   "email": "MHABernardDavis@assembly.nl.ca",
-   "telephone": "(709) 729-5980",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/DavisBernard.aspx"
-  },
-  {
-   "name": "Lisa Dempster",
-   "email": "MHALisaDempster@assembly.nl.ca",
-   "telephone": "(709) 931-2118",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/DempsterLisa.aspx"
-  },
-  {
-   "name": "James Dinn",
-   "email": "MHAJamesDinn@assembly.nl.ca",
-   "telephone": "(709) 729-2638",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/DinnJames.aspx"
-  },
-  {
-   "name": "Paul Dinn",
-   "email": "MHAPaulDinn@assembly.nl.ca",
-   "telephone": "(709) 729-6670",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/DinnPaul.aspx"
-  },
-  {
-   "name": "Jeff Dwyer",
-   "email": "MHAJeffDwyer@assembly.nl.ca",
-   "telephone": "(709) 279-2912",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/DwyerJeff.aspx"
-  },
-  {
-   "name": "Lela Evans",
-   "email": "LelaEvans@gov.nl.ca",
-   "telephone": "(877) 923-2471",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/EvansLela.aspx"
-  },
-  {
-   "name": "Bettina Ford",
-   "email": "MHABettinaFord@assembly.nl.ca",
-   "telephone": "(709) 256-3729",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/FordBettina.aspx"
-  },
-  {
-   "name": "Pleaman Forsey",
-   "email": "MHAPleamanForsey@assembly.nl.ca",
-   "telephone": "(709) 258-2519",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/ForseyPleaman.aspx"
-  },
-  {
-   "name": "Sherry Gambin-Walsh",
-   "email": "MHASherryGambinWalsh@assembly.nl.ca",
-   "telephone": "(709) 227-1304",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/GambinWalshSherry.aspx"
-  },
-  {
-   "name": "Mike Goosney",
-   "email": "MHAMikeGoosney@assembly.nl.ca",
-   "telephone": "(709) 635-0134",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/GoosneyMike.aspx"
-  },
-  {
-   "name": "John Hogan",
-   "email": "MHAJohnHogan@assembly.nl.ca",
-   "telephone": "(709) 729-3529",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/HoganJohn.aspx"
-  },
-  {
-   "name": "Fred Hutton",
-   "email": "MHAFredHutton@assembly.nl.ca",
-   "telephone": "(709) 729-0334",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/HuttonFred.aspx"
-  },
-  {
-   "name": "Eddie Joyce",
-   "email": "MHAEddieJoyce@assembly.nl.ca",
-   "telephone": "(709) 634-7883",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/JoyceEddie.aspx"
-  },
-  {
-   "name": "Michael King",
-   "email": "MHAMichaelKing@assembly.nl.ca",
-   "telephone": "(709) 695-3585",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/KingMichael.aspx"
-  },
-  {
-   "name": "Jamie Korab",
-   "email": "MHAJamieKorab@assembly.nl.ca",
-   "telephone": "(709) 729-4882",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/KorabJamie.aspx"
-  },
-  {
-   "name": "Paul Lane",
-   "email": "MHAPaulLane@assembly.nl.ca",
-   "telephone": "(709) 729-2231",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/LanePaul.aspx"
-  },
-  {
-   "name": "Elvis Loveless",
-   "email": "MHAElvisLoveless@assembly.nl.ca",
-   "telephone": "(709) 885-3067",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/LovelessElvis.aspx"
-  },
-  {
-   "name": "Jim McKenna",
-   "email": "MHAJimMcKenna@assembly.nl.ca",
-   "telephone": "(709) 522-2678",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/McKennaJim.aspx"
-  },
-  {
-   "name": "Loyola O'Driscoll",
-   "email": "MHALoyolaODriscoll@assembly.nl.ca",
-   "telephone": "(709) 729-1390",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/ODriscollLoyola.aspx"
-  },
-  {
-   "name": "Sheilagh O'Leary",
-   "email": "MHASOLeary@assembly.nl.ca",
-   "telephone": "(709) 729-3709",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/OLearySheilagh.aspx"
-  },
-  {
-   "name": "Lin Paddock",
-   "email": "MHALinPaddock@assembly.nl.ca",
-   "telephone": "(709) 673-3253",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/PaddockLin.aspx"
-  },
-  {
-   "name": "Craig Pardy",
-   "email": "MHACraigPardy@assembly.nl.ca",
-   "telephone": "(709) 468-2132",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/PardyCraig.aspx"
-  },
-  {
-   "name": "Lloyd Parrott",
-   "email": "MHALloydParrott@assembly.nl.ca",
-   "telephone": "(709) 466-4165",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/ParrottLloyd.aspx"
-  },
-  {
-   "name": "Jim Parsons",
-   "email": "MHAJimParsons@assembly.nl.ca",
-   "telephone": "(709) 637-4057",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/ParsonsJim.aspx"
-  },
-  {
-   "name": "Pam Parsons",
-   "email": "MHAPamParsons@assembly.nl.ca",
-   "telephone": "(709) 786-1372",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/ParsonsPam.aspx"
-  },
-  {
-   "name": "Barry Petten",
-   "email": "MHABarryPetten@assembly.nl.ca",
-   "telephone": "(709) 834-6180",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/PettenBarry.aspx"
-  },
-  {
-   "name": "Paul Pike",
-   "email": "MHAPaulPike@assembly.nl.ca",
-   "telephone": "(709) 832-2530",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/PikePaul.aspx"
-  },
-  {
-   "name": "Joseph Power",
-   "email": "MHAJosephPower@assembly.nl.ca",
-   "telephone": "(709) 944-4882",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/PowerJoseph.aspx"
-  },
-  {
-   "name": "Keith Russell",
-   "email": "MHAKeithRussell@assembly.nl.ca",
-   "telephone": "(709) 896-7975",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/RussellKeith.aspx"
-  },
-  {
-   "name": "Sarah Stoodley",
-   "email": "SarahStoodley@assembly.nl.ca",
-   "telephone": "(709) 729-3083",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/StoodleySarah.aspx"
-  },
-  {
-   "name": "Lucy Stoyles",
-   "email": "MHALucyStoyles@assembly.nl.ca",
-   "telephone": "(709) 729-1526",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/StoylesLucy.aspx"
-  },
-  {
-   "name": "Chris Tibbs",
-   "email": "MHAChrisTibbs@assembly.nl.ca",
-   "telephone": "(709) 489-3409",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/TibbsChris.aspx"
-  },
-  {
-   "name": "Tony Wakeham",
-   "email": "MHATonyWakeham@assembly.nl.ca",
-   "telephone": "(709) 643-0813",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/WakehamTony.aspx"
-  },
-  {
-   "name": "Joedy Wall",
-   "email": "MHAJoedyWall@assembly.nl.ca",
-   "telephone": "(709) 729-6979",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/WallJoedy.aspx"
-  },
-  {
-   "name": "Keith White",
-   "email": "MHAKeithWhite@assembly.nl.ca",
-   "telephone": "(709) 729-2449",
-   "fiche": "https://www.assembly.nl.ca/Members/YourMember/WhiteKeith.aspx"
-  }
- ]
+  "source": "https://www.assembly.nl.ca/js/members-index.js",
+  "scrapedAt": "2026-12-17T16:20:15.290Z",
+  "note": "Courriels de circonscription publiés sur la fiche officielle de chaque député·e (assembly.nl.ca, via /js/members-index.js).",
+  "count": 40,
+  "contacts": [
+    {
+      "name": "Riley Balsom",
+      "email": "MHARileyBalsom@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/BalsomRiley.aspx"
+    },
+    {
+      "name": "Andrea Barbour",
+      "email": "MHAAndreaBarbour@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/BarbourAndrea.aspx"
+    },
+    {
+      "name": "Mark Butt",
+      "email": "MHAMarkButt@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/ButtMark.aspx"
+    },
+    {
+      "name": "Helen Conway Ottenheimer",
+      "email": "MHAHelenOttenheimer@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/ConwayOttenheimerHelen.aspx"
+    },
+    {
+      "name": "Hal Cormier",
+      "email": "MHAHalCormier@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/CormierHal.aspx"
+    },
+    {
+      "name": "Bernard Davis",
+      "email": "MHABernardDavis@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/DavisBernard.aspx"
+    },
+    {
+      "name": "Lisa Dempster",
+      "email": "MHALisaDempster@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/DempsterLisa.aspx"
+    },
+    {
+      "name": "James Dinn",
+      "email": "MHAJamesDinn@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/DinnJames.aspx"
+    },
+    {
+      "name": "Paul Dinn",
+      "email": "MHAPaulDinn@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/DinnPaul.aspx"
+    },
+    {
+      "name": "Jeff Dwyer",
+      "email": "MHAJeffDwyer@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/DwyerJeff.aspx"
+    },
+    {
+      "name": "Lela Evans",
+      "email": "LelaEvans@gov.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/EvansLela.aspx"
+    },
+    {
+      "name": "Bettina Ford",
+      "email": "MHABettinaFord@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/FordBettina.aspx"
+    },
+    {
+      "name": "Pleaman Forsey",
+      "email": "MHAPleamanForsey@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/ForseyPleaman.aspx"
+    },
+    {
+      "name": "Sherry Gambin-Walsh",
+      "email": "MHASherryGambinWalsh@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/GambinWalshSherry.aspx"
+    },
+    {
+      "name": "Mike Goosney",
+      "email": "MHAMikeGoosney@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/GoosneyMike.aspx"
+    },
+    {
+      "name": "John Hogan",
+      "email": "MHAJohnHogan@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/HoganJohn.aspx"
+    },
+    {
+      "name": "Fred Hutton",
+      "email": "MHAFredHutton@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/HuttonFred.aspx"
+    },
+    {
+      "name": "Eddie Joyce",
+      "email": "MHAEddieJoyce@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/JoyceEddie.aspx"
+    },
+    {
+      "name": "Michael King",
+      "email": "MHAMichaelKing@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/KingMichael.aspx"
+    },
+    {
+      "name": "Jamie Korab",
+      "email": "MHAJamieKorab@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/KorabJamie.aspx"
+    },
+    {
+      "name": "Paul Lane",
+      "email": "MHAPaulLane@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/LanePaul.aspx"
+    },
+    {
+      "name": "Elvis Loveless",
+      "email": "MHAElvisLoveless@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/LovelessElvis.aspx"
+    },
+    {
+      "name": "Jim McKenna",
+      "email": "MHAJimMcKenna@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/McKennaJim.aspx"
+    },
+    {
+      "name": "Loyola O'Driscoll",
+      "email": "MHALoyolaODriscoll@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/ODriscollLoyola.aspx"
+    },
+    {
+      "name": "Sheilagh O'Leary",
+      "email": "MHASOLeary@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/OLearySheilagh.aspx"
+    },
+    {
+      "name": "Lin Paddock",
+      "email": "MHALinPaddock@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/PaddockLin.aspx"
+    },
+    {
+      "name": "Craig Pardy",
+      "email": "MHACraigPardy@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/PardyCraig.aspx"
+    },
+    {
+      "name": "Lloyd Parrott",
+      "email": "MHALloydParrott@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/ParrottLloyd.aspx"
+    },
+    {
+      "name": "Jim Parsons",
+      "email": "MHAJimParsons@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/ParsonsJim.aspx"
+    },
+    {
+      "name": "Pam Parsons",
+      "email": "MHAPamParsons@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/ParsonsPam.aspx"
+    },
+    {
+      "name": "Barry Petten",
+      "email": "MHABarryPetten@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/PettenBarry.aspx"
+    },
+    {
+      "name": "Paul Pike",
+      "email": "MHAPaulPike@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/PikePaul.aspx"
+    },
+    {
+      "name": "Joseph Power",
+      "email": "MHAJosephPower@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/PowerJoseph.aspx"
+    },
+    {
+      "name": "Keith Russell",
+      "email": "MHAKeithRussell@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/RussellKeith.aspx"
+    },
+    {
+      "name": "Sarah Stoodley",
+      "email": "SarahStoodley@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/StoodleySarah.aspx"
+    },
+    {
+      "name": "Lucy Stoyles",
+      "email": "MHALucyStoyles@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/StoylesLucy.aspx"
+    },
+    {
+      "name": "Chris Tibbs",
+      "email": "MHAChrisTibbs@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/TibbsChris.aspx"
+    },
+    {
+      "name": "Tony Wakeham",
+      "email": "MHATonyWakeham@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/WakehamTony.aspx"
+    },
+    {
+      "name": "Joedy Wall",
+      "email": "MHAJoedyWall@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/WallJoedy.aspx"
+    },
+    {
+      "name": "Keith White",
+      "email": "MHAKeithWhite@assembly.nl.ca",
+      "fiche": "https://www.assembly.nl.ca/Members/YourMember/WhiteKeith.aspx"
+    }
+  ]
 }
