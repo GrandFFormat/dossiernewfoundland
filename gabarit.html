@@ -339,7 +339,13 @@ function goToFederal(evt){
     </div>
 
     <!-- Bande blanche : Quoi de neuf + Pétitions côte à côte (maquette) -->
-    <div class="band band-white bleed" id="band-actu">
+    <!-- MASQUÉE (Martin, 17 déc. 2026) : la bande listait les motions des 2 dernières semaines.
+         scrapers/motions.js est resté du code albertain et data/motions.json contient 0 motion :
+         la section s'affichait donc avec sa promesse et une liste vide dessous. Le flux RSS
+         (/feed.xml, réservé aux abonné·e·s) reprend les mêmes événements et reste vide aussi.
+         Le balisage reste en place : build-section-pages exige le repère PRERENDU:newsList.
+         Pour la remettre, retirer le seul mot hidden ci-dessous, une fois la source arrêtée. -->
+    <div class="band band-white bleed" id="band-actu" hidden>
     <div class="actu-grid">
     <div>
     <!-- Le flux RSS (api/feed-data.xml) reprend exactement ces événements ; il est réservé aux
