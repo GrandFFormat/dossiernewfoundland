@@ -119,7 +119,7 @@ ${liste.map((b) => {
           <summary>
             <span class="nl-etude-num">${deux(`Projet de loi ${h(b.num)}`, `Bill ${h(b.num)}`)}${
               su ? `<span class="nl-etude-sujet">${deux(h(su.fr), h(su.en))}</span>` : ''}</span>
-            <span class="nl-etude-nom">${deux(h(b.title), h(b.titleEn || b.title))}</span>
+            <span class="nl-etude-nom">${deux(h(b.title || b.titleEn), h(b.titleEn || b.title))}</span>
           </summary>
           <div class="nl-etude-corps">
             ${puces(b.id)}

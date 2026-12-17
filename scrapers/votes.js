@@ -157,10 +157,12 @@ function questionDe(avant) {
    procédure parlementaire courants, pas des traductions libres. Une tournure absente de
    cette table reste en anglais, entre guillemets : on ne traduit pas au jugé. */
 const OBJETS = [
+  // null : le Hansard ne dit rien de plus que l'étape. Mieux vaut une carte qui l'avoue
+  // qu'un titre comme « Amendement — Amendement », qui répète le mot sans rien apprendre.
   [/^the (?:main )?budget motion$/i,                     'Motion du budget',        'Budget motion'],
   [/^the closure motion$/i,                              'Motion de clôture',       'Closure motion'],
-  [/^the sub-?amendment$/i,                              'Sous-amendement',         'Subamendment'],
-  [/^the amendment$/i,                                   'Amendement',              'Amendment'],
+  [/^the sub-?amendment$/i,                              null,                      null],
+  [/^the amendment$/i,                                   null,                      null],
   [/^the (?:amended motion|motion as amended)$/i,        'Motion amendée',          'Motion as amended'],
   [/^the main motion$/i,                                 'Motion principale',       'Main motion'],
   [/^the private Member.s (?:motion|resolution)$/i,      'Motion d\u2019un·e député·e', "Private Member's motion"],
@@ -404,8 +406,10 @@ async function main() {
         num: numVote,
         url: s.url,
         date: s.date,
-        title: `${stage} – ${subject}`,
-        titleEn: `${stageEn} – ${subjectEn}`,
+        // subject vaut null quand le Hansard ne nomme que l'étape : le titre s'arrête là,
+        // sinon il sortait « Motion – null » dans les alertes, le RSS et l'export.
+        title: subject ? `${stage} – ${subject}` : stage,
+        titleEn: subjectEn ? `${stageEn} – ${subjectEn}` : stageEn,
         stage,
         stageEn,
         subject,

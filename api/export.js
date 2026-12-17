@@ -65,7 +65,7 @@ export async function fabriquer(jeu, mois = null) {
     const votes = duMois((await lire('/data/votes.json')).votes);
     return csv(
       ['vote', 'date', 'etape', 'projet_de_loi', 'sujet', 'pour', 'contre', 'abstentions', 'adresse_assemblee'],
-      votes.map((v) => [`${v.legislature}-${v.session}-${v.num}`, v.date, v.stage, v.billNum, v.subject, (v.pour || []).length, (v.contre || []).length, (v.abstentions || []).length, v.url]),
+      votes.map((v) => [`${v.legislature}-${v.session}-${v.num}`, v.date, v.stage, v.billNum, v.subject ?? '', (v.pour || []).length, (v.contre || []).length, (v.abstentions || []).length, v.url]),
     );
   }
   if (jeu === 'votes-deputes') {

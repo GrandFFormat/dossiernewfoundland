@@ -131,17 +131,20 @@ export function construirePagesProjets() {
     const resume = texte(vraiResume(resumeHtml));
     const resumeEn = texte(vraiResume(resumeHtmlEn));
     const titreEn = b.titleEn || b.title;
+    // Le titre français d'un projet de loi n'existe pas : T.-N.-L. ne publie qu'en anglais.
+    // Sans ce repli, les pages affichaient « Projet de loi 1 : null ».
+    const titreFr = b.title || b.titleEn;
     const doublon = (parNumero.get(`${b.legislature}-${b.num}`) ?? 0) > 1;
     // N.-B. (8 nov. 2026) : « Projet de loi 12 », pas « PL 12 » : c'est ce qu'on tape dans Google.
     // Un numéro repris d'une session à l'autre porte sa session, sinon deux pages auraient le même titre.
     const nomFr = `Projet de loi ${b.num}`;
     const nomEn = `Bill ${b.num}`;
-    const titre = `${nomFr} (T.-N.-L.${doublon ? `, ${ordFr(b.introSession)} session` : ''}) : ${couper(b.title ?? b.titleEn, 60)} — DossierNewfoundland`;
+    const titre = `${nomFr} (T.-N.-L.${doublon ? `, ${ordFr(b.introSession)} session` : ''}) : ${couper(titreFr, 60)} — DossierNewfoundland`;
     const titreEnPage = `${nomEn} (N.L.${doublon ? `, ${ordEn(b.introSession)} session` : ''}): ${couper(titreEn, 60)} — DossierNewfoundland`;
     const parrain = nomDuParrain(b.sponsor);
     const etapeFr = (b.note || '').replace(/ le (\d{4}-\d{2}-\d{2})/g, (_, d) => ` le ${dateFr(d)}`);
     const etapeEn = (b.noteEn || '').replace(/ on (\d{4}-\d{2}-\d{2})/g, (_, d) => ` on ${dateEn(d)}`);
-    const baseFr = resume || [`${b.title}.`, etapeFr ? `${etapeFr}.` : '', parrain ? `Parrain : ${parrain}.` : '', 'Chambre d\'assemblée de Terre-Neuve-et-Labrador.'].filter(Boolean).join(' ');
+    const baseFr = resume || [`${titreFr}.`, etapeFr ? `${etapeFr}.` : '', parrain ? `Parrain : ${parrain}.` : '', 'Chambre d\'assemblée de Terre-Neuve-et-Labrador.'].filter(Boolean).join(' ');
     const baseEn = resumeEn || [`${titreEn}.`, etapeEn ? `${etapeEn}.` : '', parrain ? `Sponsor: ${parrain}.` : '', 'House of Assembly of Newfoundland and Labrador.'].filter(Boolean).join(' ');
     const desc = couper(`${nomFr} : ${baseFr}`, 160);
     const descEn = couper(`${nomEn}: ${baseEn}`, 160);
@@ -149,7 +152,7 @@ export function construirePagesProjets() {
 
     const legislation = (en) => ({
       '@type': 'Legislation',
-      name: en ? titreEn : b.title,
+      name: en ? titreEn : titreFr,
       alternateName: en ? nomEn : nomFr,
       legislationIdentifier: `${b.legislature}-${b.introSession}-${b.num}`,
       legislationJurisdiction: en ? 'Newfoundland and Labrador' : 'Newfoundland and Labrador',
@@ -187,7 +190,7 @@ export function construirePagesProjets() {
     // N.-B. (8 nov. 2026) : le titre de la page est le projet. L'affiche garde son allure : le
     // bandeau jaune du sujet devient le <h1> (nom du projet), le slogan reste à côté, hors du titre.
     const affiche = (en) => `<div class="hero-h1 hero-h1-md">
-        <h1 class="hero-sujet">${echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${b.title}`)}</h1>
+        <h1 class="hero-sujet">${echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${titreFr}`)}</h1>
         <span data-i18n="projhero.l1">${en ? 'Bills,' : 'Projets de loi,'}</span>
         <span class="hero-outline" data-i18n="projhero.l2">${en ? 'translated plainly.' : 'traduits en clair.'}</span>
       </div>`;
@@ -201,7 +204,7 @@ export function construirePagesProjets() {
       const etape = echapper(en ? etapeEn : etapeFr);
       const ligneParrain = parrain ? `${etape ? ' · ' : ''}${en ? 'Sponsor: ' : 'Parrain : '}${p}` : '';
       return `<div id="billsList"><article class="bill-prerendu">
-<h2>${echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${b.title}`)}</h2>
+<h2>${echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${titreFr}`)}</h2>
 <p>${etape}${ligneParrain}</p>
 ${en ? resumePageEn : resumePage}
 ${lobbyEcrit(b.id, en)}<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the House of Assembly website (assembly.nl.ca)' : 'Le projet de loi sur le site de l’Chambre d\'assemblée (assembly.nl.ca)'}</a></p>

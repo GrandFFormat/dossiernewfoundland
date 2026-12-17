@@ -392,8 +392,14 @@ function prerendus(valeurs, en = false) {
   const sujetVote = (v) => {
     const b = v.billId ? parId.get(v.billId) : null;
     const s = b ? slugDe(b) : null;
-    if (en) return b ? `<a href="/en/projets-de-loi/${s}">Bill ${ht(b.num)}</a> — ${ht(b.titleEn || b.title)}` : ht(v.subject);
-    const sujet = `${v.stage ? `${ht(v.stage)} — ` : ''}${v.billNum && !/^projet de loi n[°o]\s*\d/i.test(String(v.subject || '')) ? `projet de loi n° ${ht(v.billNum)} — ` : ''}${ht(v.subject)}`;
+    // v.subject vaut null quand le Hansard ne nomme que l'étape : sans ce garde-fou, la page
+    // prérendue écrivait « null », et c'est elle que lisent Google et les IA.
+    const sujetFr = v.subject || `${v.stage || ''} — ${v.date}`.trim();
+    const sujetEn = v.subjectEn || `${v.stageEn || v.stage || ''} — ${v.date}`.trim();
+    if (en) return b ? `<a href="/en/projets-de-loi/${s}">Bill ${ht(b.num)}</a> — ${ht(b.titleEn || b.title)}` : ht(sujetEn);
+    const sujet = v.subject
+      ? `${v.stage ? `${ht(v.stage)} — ` : ''}${v.billNum && !/^projet de loi n[°o]\s*\d/i.test(String(v.subject)) ? `projet de loi n° ${ht(v.billNum)} — ` : ''}${ht(v.subject)}`
+      : ht(sujetFr);
     return s ? `<a href="/projets-de-loi/${s}">${sujet}</a>` : sujet;
   };
   return {
