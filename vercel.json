@@ -15,6 +15,16 @@
       "includeFiles": "api/consultations-data.json"
     }
   },
+  "crons": [
+    {
+      "path": "/api/infolettre-envoi",
+      "schedule": "0 14 * * *"
+    },
+    {
+      "path": "/api/weekly-digest",
+      "schedule": "0 16 * * 1"
+    }
+  ],
   "rewrites": [
     {
       "source": "/feed.xml",
