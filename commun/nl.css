@@ -783,8 +783,8 @@ html[lang="en"][data-theme="dark"] .band-blue{--gold:#f78e43;}
 /* Le lien LinkedIn, sous le mot de Martin. */
 .createur-lien{margin:18px 0 0;}
 .createur-lien a{
-  font-family:var(--nb-titre); font-weight:600; font-size:14px; letter-spacing:.04em;
-  color:var(--nb-rouge-encre); text-decoration:underline; text-underline-offset:3px;
+  font-weight:600; font-size:14px; letter-spacing:.04em; opacity:.9;
+  color:inherit; text-decoration:underline; text-underline-offset:3px; text-decoration-color:currentColor;
 }
 .createur-lien a:hover{text-decoration-thickness:2px;}
 
