@@ -136,14 +136,15 @@ function main() {
 }
 
 // Le strict nécessaire de RSS 2.0, sans dépendance. Dates au format RFC 822
-// exigé par le standard, à midi heure d’Edmonton pour ne pas glisser d'un jour
-// en UTC. Tout texte passe par xml() : un « & » dans un titre de loi (fréquent)
-// suffirait sinon à rendre le flux illisible.
+// exigé par le standard, à midi heure de Terre-Neuve pour ne pas glisser d'un jour
+// en UTC. Le décalage était resté celui de l'Alberta (−07:00, 17 déc. 2026) : chaque
+// date du flux annonçait un midi des Rocheuses. Tout texte passe par xml() : un « & »
+// dans un titre de loi (fréquent) suffirait sinon à rendre le flux illisible.
 function xml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 function rfc822(iso) {
-  return new Date(`${iso}T12:00:00-07:00`).toUTCString();
+  return new Date(`${iso}T12:00:00-03:30`).toUTCString();
 }
 function rss(items) {
   const entries = items.map((it) => `    <item>
