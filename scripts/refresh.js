@@ -50,14 +50,14 @@ const SCRAPERS = [
   ['Résumés IA des projets qui n’en ont pas', ['scrapers/nl-resumes.js'], { soft: true }],
   ['Scrape : votes nominatifs (Hansard, assembly.nl.ca)', ['scrapers/votes.js']],
   ['Scrape : motions (source NON arretee, assembly.nl.ca) — CODE ALBERTAIN', ['scrapers/motions.js'], { soft: true }],
-  // Le lobbying déclaré sur les projets de loi : le LUNDI seulement (Martin, 7 déc. 2026), dans l'envoi
-  // du matin, donc sans construction Vercel de plus. LOBBY=1 force la lecture un autre jour. Après
-  // bills.js : il rattache les numéros aux projets. Doux : une panne du registre ne bloque rien.
-  // Le jour se lit à l'heure d'Edmonton : GitHub lance le robot du « matin » en soirée, souvent après
-  // minuit UTC (lundi 20 h 26 à Edmonton = mardi 03:26 UTC, le 8 déc. 2026 : le lundi était raté).
-  ...(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Edmonton', weekday: 'short' }).format(new Date()) === 'Mon' || process.env.LOBBY === '1'
-    ? [['Scrape : lobbying sur les projets de loi (registre des lobbyistes, le lundi)', ['scrapers/lobby.js'], { soft: true }]]
-    : []),
+  // PAS DE LOBBYING ICI (17 déc. 2026). L'Alberta lit son registre des lobbyistes le lundi et affiche
+  // les inscriptions sur ses pages de projets de loi. Le scraper était arrivé tel quel avec le reste du
+  // cadre albertain et pointait encore sur albertalobbyistregistry.ca : un passage du robot aurait
+  // publié des déclarations ALBERTAINES sous dossiernewfoundland.ca. Le fichier est supprimé.
+  // Le registre de Terre-Neuve-et-Labrador existe, mais sa recherche n'offre aucun champ de projet de
+  // loi : la méthode albertaine ne s'y transpose pas. Le lexique dit déjà qu'aucune inscription n'est
+  // affichée sur les pages de projets de loi, et c'est l'état voulu. remplirLobby (commun/dq.js) reste
+  // en place et ne montre rien tant que data/site/lobby-projets.json est absent.
 ];
 
 const failed = [];      // sources critiques → déclenchent l'alerte (run rouge)

@@ -54,20 +54,19 @@ function archiverLegislature(bills) {
   return { leg, anciennes: toutes.filter((l) => l !== leg) };
 }
 
-// Le lobbying déclaré sur le projet (scrapers/lobby.js, le lundi), écrit dans la page pour les moteurs ;
-// commun/dq.js le redessine dans la carte (remplirLobby). Rien si le registre n'en nomme aucun.
-function lobbyEcrit(id, en) {
-  const donnees = lire('data/site/lobby-projets.json', { projets: {} });
-  const liste = donnees.projets?.[id] ?? [];
-  if (!liste.length) return '';
-  const qui = liste.map((d) => `<li><b>${echapper(d.org)}</b>${d.client ? `${en ? ', for ' : ', pour '}${echapper(d.client)}` : ''} (${echapper(d.reg)}, ${d.date})${d.texte ? `${en ? ':' : ' :'} <span lang="en">${echapper(d.texte)}</span>` : ''}</li>`).join('\n');
-  return `<h3>${en ? 'Lobbying declared on this bill' : 'Lobbying déclaré sur ce projet'}</h3>
-<p><em>${en ? 'Work in progress: each registration is matched to a bill from the number and title the lobbyist entered. Some matches may still be off. We’re working on it.' : 'Section en rodage : chaque inscription est reliée à un projet de loi d’après le numéro et le titre inscrits par le lobbyiste. Il peut rester des erreurs de rattachement. On y travaille.'}</em></p>
-<ul>
-${qui}
-</ul>
-<p>${en ? 'Source: Alberta Lobbyist Registry.' : 'Source : registre des lobbyistes de l’Alberta.'}</p>
-`;
+// AUCUN LOBBYING ÉCRIT DANS LES PAGES (17 déc. 2026). L'Alberta écrivait ici les inscriptions de son
+// registre, lues le lundi par scrapers/lobby.js. Ce scraper lisait albertalobbyistregistry.ca et a été
+// supprimé : il aurait publié des déclarations albertaines sous dossiernewfoundland.ca, et le rendu
+// portait « Source : registre des lobbyistes de l'Alberta » en toutes lettres.
+//
+// Le registre de Terre-Neuve-et-Labrador existe, mais sa recherche n'offre aucun champ de projet de
+// loi : on ne peut pas rattacher une inscription à un projet par la même méthode. Le lexique dit déjà
+// qu'aucune inscription n'est affichée sur les pages de projets de loi, et c'est l'état voulu.
+//
+// La fonction reste en place, et rend une chaîne vide : ses appelants plus bas n'ont pas à changer,
+// et le jour où une source terre-neuvienne sera arrêtée, c'est ici que ça se remplit.
+function lobbyEcrit(id, en) {   // eslint-disable-line no-unused-vars
+  return '';
 }
 
 export function construirePagesProjets() {
