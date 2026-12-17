@@ -416,6 +416,7 @@ const translations = {
     'bd.mot2':"When I first tried to take an interest in it, on top of not knowing the jargon, bills came as two lines… and fifty PDFs. Most people would simply walk away.",
     'bd.mot3':"So I had an idea: use artificial intelligence first to read through all of it, then to put it in plain words. That's how DossierQuébec was born — and now DossierNewfoundland.",
     'bd.mot4':"Alongside the AI recap, I've given people a lexicon that explains the basics of political jargon.",
+    'bd.linkedin':"Find me on LinkedIn ↗",
     'h.petitionsrecent':"Petitions open right now",
     'apercu.petitions.sub':"Click the \u201cPetitions\u201d tab for the full list",
     'quicknav.label':"Jump to:",

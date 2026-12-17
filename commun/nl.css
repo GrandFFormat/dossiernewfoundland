@@ -780,6 +780,14 @@ html[lang="en"][data-theme="dark"]{
 html[lang="en"][data-theme="dark"] .band-yellow{--gold:#a85512; --gold-soft:#f9e6d6;}
 html[lang="en"][data-theme="dark"] .band-blue{--gold:#f78e43;}
 
+/* Le lien LinkedIn, sous le mot de Martin. */
+.createur-lien{margin:18px 0 0;}
+.createur-lien a{
+  font-family:var(--nb-titre); font-weight:600; font-size:14px; letter-spacing:.04em;
+  color:var(--nb-rouge-encre); text-decoration:underline; text-underline-offset:3px;
+}
+.createur-lien a:hover{text-decoration-thickness:2px;}
+
 /* L'en-tête : pas de fleur de lys devant le nom. */
 html[lang="en"] .brand-text .brand-title::before{content:none;}
 
