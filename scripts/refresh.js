@@ -44,6 +44,15 @@ const SCRAPERS = [
   ['Scrape : député·e·s et Conseil exécutif (assembly.nl.ca)', ['scrapers/deputes.js']],
   ['Courriels des député·e·s (fiches lues par deputes.js)', ['scrapers/depute-emails.js']],
   ['Scrape : projets de loi (assembly.nl.ca)', ['scrapers/bills.js']],
+  // LE PARRAIN DE CHAQUE PROJET (17 déc. 2026). bills.js écrit toujours sponsor:null — le parrain
+  // n'est pas au tableau des projets, il est imprimé en tête du PDF officiel. textes.js lit ces PDF
+  // (d'où pdftotext dans le workflow) et rapproche le nom de la liste des membres, donc il lui faut
+  // deputes.json ET bills.json, et il doit passer AVANT les builds qui s'en servent.
+  // Il manquait à cette liste : le premier passage du robot a remis les 44 projets à sponsor:null et
+  // fait disparaître le parrain des descriptions et du JSON-LD de 122 fichiers. Doux : si le format
+  // du PDF change, le reste du rafraîchissement continue — c'est le garde-fou ci-dessous qui
+  // empêche alors de publier des données appauvries.
+  ['Textes officiels : parrain, titre long, note explicative', ['scrapers/textes.js'], { soft: true }],
   // Résumés en langage clair : seulement ceux qui manquent. Après bills.js (il lui faut le PDF du
   // projet) ; bills.js les verse dans les projets au passage suivant. Doux : une panne de l'API ne
   // bloque pas le reste.
@@ -89,12 +98,18 @@ function sanityCheck() {
   // Une législature qui recule, ou absente, reste suspecte.
   const bills = arr('data/bills.json', 'bills');
   let plancherBills = 50;
+  let plancherParrains = 0;
   try {
     const veille = JSON.parse(execFileSync('git', ['show', 'HEAD:data/bills.json'], { encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 })).bills || [];
     const leg = bills[0]?.legislature, legVeille = veille[0]?.legislature;
     if (!leg || (legVeille && leg < legVeille)) plancherBills = Infinity;
     else if (legVeille && leg > legVeille) plancherBills = 1;
     else plancherBills = Math.max(1, Math.min(50, veille.length));
+    // Les parrains suivent la veille, avec 3 de jeu : un projet tout neuf dont le PDF n'est pas
+    // encore publié n'a pas de parrain, et c'est normal. Une chute plus franche veut dire que
+    // textes.js n'a pas tourné ou ne sait plus lire le PDF. Législature neuve : on repart à 0.
+    const veilleParrains = veille.filter((x) => x.sponsor).length;
+    if (!(legVeille && leg > legVeille)) plancherParrains = Math.max(0, Math.min(veilleParrains, bills.length) - 3);
   } catch { /* pas de veille lisible : on garde 50 */ }
   const checks = [
     ['projets de loi', bills.length, plancherBills],
@@ -105,6 +120,7 @@ function sanityCheck() {
     ['député·e·s', deputes.length, 32],
     ['député·e·s avec parti', deputes.filter((d) => d.party).length, 32],
     ['ministres', arr('data/ministers.json', 'ministers').length, 10],
+    ['projets avec parrain', bills.filter((b) => b.sponsor).length, plancherParrains],
   ];
   const failures = checks.filter(([, n, min]) => n < min);
   if (failures.length) {
