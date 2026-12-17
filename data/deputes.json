@@ -1,7 +1,7 @@
 {
  "source": "https://www.assembly.nl.ca/js/members-index.js",
  "sourceFr": null,
- "scrapedAt": "2026-12-16T21:15:07.258Z",
+ "scrapedAt": "2026-12-17T00:13:44.517Z",
  "sieges": 40,
  "siegesVerifie": false,
  "avis": "Nombre de sièges DÉRIVÉ du nombre de districts distincts de la même source : la Chambre d’assemblée ne publie pas de total sur son site. Ce n’est donc pas un contrôle indépendant. Les noms de parti en français sont des traductions non officielles.",
@@ -28,7 +28,9 @@
    "photo": null,
    "courriel": "MHARileyBalsom@assembly.nl.ca",
    "telephone": "(709) 596-8195",
-   "postes": []
+   "postes": [],
+   "assnatId": 1,
+   "slug": "BalsomRiley"
   },
   {
    "name": "Andrea Barbour",
@@ -45,7 +47,9 @@
    "photo": null,
    "courriel": "MHAAndreaBarbour@assembly.nl.ca",
    "telephone": "(709) 454-2633",
-   "postes": []
+   "postes": [],
+   "assnatId": 2,
+   "slug": "BarbourAndrea"
   },
   {
    "name": "Mark Butt",
@@ -62,7 +66,9 @@
    "photo": null,
    "courriel": "MHAMarkButt@assembly.nl.ca",
    "telephone": "(709) 535-2131",
-   "postes": []
+   "postes": [],
+   "assnatId": 3,
+   "slug": "ButtMark"
   },
   {
    "name": "Helen Conway Ottenheimer",
@@ -79,7 +85,9 @@
    "photo": null,
    "courriel": "MHAHelenOttenheimer@assembly.nl.ca",
    "telephone": "(709) 229-0160",
-   "postes": []
+   "postes": [],
+   "assnatId": 4,
+   "slug": "ConwayOttenheimerHelen"
   },
   {
    "name": "Hal Cormier",
@@ -96,7 +104,9 @@
    "photo": null,
    "courriel": "MHAHalCormier@assembly.nl.ca",
    "telephone": "(709) 646-3108",
-   "postes": []
+   "postes": [],
+   "assnatId": 5,
+   "slug": "CormierHal"
   },
   {
    "name": "Bernard Davis",
@@ -113,7 +123,9 @@
    "photo": null,
    "courriel": "MHABernardDavis@assembly.nl.ca",
    "telephone": "(709) 729-5980",
-   "postes": []
+   "postes": [],
+   "assnatId": 6,
+   "slug": "DavisBernard"
   },
   {
    "name": "Lisa Dempster",
@@ -130,7 +142,9 @@
    "photo": null,
    "courriel": "MHALisaDempster@assembly.nl.ca",
    "telephone": "(709) 931-2118",
-   "postes": []
+   "postes": [],
+   "assnatId": 7,
+   "slug": "DempsterLisa"
   },
   {
    "name": "James Dinn",
@@ -147,7 +161,9 @@
    "photo": null,
    "courriel": "MHAJamesDinn@assembly.nl.ca",
    "telephone": "(709) 729-2638",
-   "postes": []
+   "postes": [],
+   "assnatId": 8,
+   "slug": "DinnJames"
   },
   {
    "name": "Paul Dinn",
@@ -164,7 +180,9 @@
    "photo": null,
    "courriel": "MHAPaulDinn@assembly.nl.ca",
    "telephone": "(709) 729-6670",
-   "postes": []
+   "postes": [],
+   "assnatId": 9,
+   "slug": "DinnPaul"
   },
   {
    "name": "Jeff Dwyer",
@@ -181,7 +199,9 @@
    "photo": null,
    "courriel": "MHAJeffDwyer@assembly.nl.ca",
    "telephone": "(709) 279-2912",
-   "postes": []
+   "postes": [],
+   "assnatId": 10,
+   "slug": "DwyerJeff"
   },
   {
    "name": "Lela Evans",
@@ -198,7 +218,9 @@
    "photo": null,
    "courriel": "LelaEvans@gov.nl.ca",
    "telephone": "(877) 923-2471",
-   "postes": []
+   "postes": [],
+   "assnatId": 11,
+   "slug": "EvansLela"
   },
   {
    "name": "Bettina Ford",
@@ -215,7 +237,9 @@
    "photo": null,
    "courriel": "MHABettinaFord@assembly.nl.ca",
    "telephone": "(709) 256-3729",
-   "postes": []
+   "postes": [],
+   "assnatId": 12,
+   "slug": "FordBettina"
   },
   {
    "name": "Pleaman Forsey",
@@ -232,7 +256,9 @@
    "photo": null,
    "courriel": "MHAPleamanForsey@assembly.nl.ca",
    "telephone": "(709) 258-2519",
-   "postes": []
+   "postes": [],
+   "assnatId": 13,
+   "slug": "ForseyPleaman"
   },
   {
    "name": "Sherry Gambin-Walsh",
@@ -249,7 +275,9 @@
    "photo": null,
    "courriel": "MHASherryGambinWalsh@assembly.nl.ca",
    "telephone": "(709) 227-1304",
-   "postes": []
+   "postes": [],
+   "assnatId": 14,
+   "slug": "GambinWalshSherry"
   },
   {
    "name": "Mike Goosney",
@@ -266,7 +294,9 @@
    "photo": null,
    "courriel": "MHAMikeGoosney@assembly.nl.ca",
    "telephone": "(709) 635-0134",
-   "postes": []
+   "postes": [],
+   "assnatId": 15,
+   "slug": "GoosneyMike"
   },
   {
    "name": "John Hogan",
@@ -283,7 +313,9 @@
    "photo": null,
    "courriel": "MHAJohnHogan@assembly.nl.ca",
    "telephone": "(709) 729-3529",
-   "postes": []
+   "postes": [],
+   "assnatId": 16,
+   "slug": "HoganJohn"
   },
   {
    "name": "Fred Hutton",
@@ -300,7 +332,9 @@
    "photo": null,
    "courriel": "MHAFredHutton@assembly.nl.ca",
    "telephone": "(709) 729-0334",
-   "postes": []
+   "postes": [],
+   "assnatId": 17,
+   "slug": "HuttonFred"
   },
   {
    "name": "Eddie Joyce",
@@ -317,7 +351,9 @@
    "photo": null,
    "courriel": "MHAEddieJoyce@assembly.nl.ca",
    "telephone": "(709) 634-7883",
-   "postes": []
+   "postes": [],
+   "assnatId": 18,
+   "slug": "JoyceEddie"
   },
   {
    "name": "Michael King",
@@ -334,7 +370,9 @@
    "photo": null,
    "courriel": "MHAMichaelKing@assembly.nl.ca",
    "telephone": "(709) 695-3585",
-   "postes": []
+   "postes": [],
+   "assnatId": 19,
+   "slug": "KingMichael"
   },
   {
    "name": "Jamie Korab",
@@ -351,7 +389,9 @@
    "photo": null,
    "courriel": "MHAJamieKorab@assembly.nl.ca",
    "telephone": "(709) 729-4882",
-   "postes": []
+   "postes": [],
+   "assnatId": 20,
+   "slug": "KorabJamie"
   },
   {
    "name": "Paul Lane",
@@ -368,7 +408,10 @@
    "photo": null,
    "courriel": "MHAPaulLane@assembly.nl.ca",
    "telephone": "(709) 729-2231",
-   "postes": []
+   "postes": [],
+   "assnatId": 21,
+   "slug": "LanePaul",
+   "role": "speaker"
   },
   {
    "name": "Elvis Loveless",
@@ -385,7 +428,9 @@
    "photo": null,
    "courriel": "MHAElvisLoveless@assembly.nl.ca",
    "telephone": "(709) 885-3067",
-   "postes": []
+   "postes": [],
+   "assnatId": 22,
+   "slug": "LovelessElvis"
   },
   {
    "name": "Jim McKenna",
@@ -402,7 +447,9 @@
    "photo": null,
    "courriel": "MHAJimMcKenna@assembly.nl.ca",
    "telephone": "(709) 522-2678",
-   "postes": []
+   "postes": [],
+   "assnatId": 23,
+   "slug": "McKennaJim"
   },
   {
    "name": "Loyola O'Driscoll",
@@ -419,7 +466,9 @@
    "photo": null,
    "courriel": "MHALoyolaODriscoll@assembly.nl.ca",
    "telephone": "(709) 729-1390",
-   "postes": []
+   "postes": [],
+   "assnatId": 24,
+   "slug": "ODriscollLoyola"
   },
   {
    "name": "Sheilagh O'Leary",
@@ -436,7 +485,9 @@
    "photo": null,
    "courriel": "MHASOLeary@assembly.nl.ca",
    "telephone": "(709) 729-3709",
-   "postes": []
+   "postes": [],
+   "assnatId": 25,
+   "slug": "OLearySheilagh"
   },
   {
    "name": "Lin Paddock",
@@ -453,7 +504,9 @@
    "photo": null,
    "courriel": "MHALinPaddock@assembly.nl.ca",
    "telephone": "(709) 673-3253",
-   "postes": []
+   "postes": [],
+   "assnatId": 26,
+   "slug": "PaddockLin"
   },
   {
    "name": "Craig Pardy",
@@ -470,7 +523,9 @@
    "photo": null,
    "courriel": "MHACraigPardy@assembly.nl.ca",
    "telephone": "(709) 468-2132",
-   "postes": []
+   "postes": [],
+   "assnatId": 27,
+   "slug": "PardyCraig"
   },
   {
    "name": "Lloyd Parrott",
@@ -487,7 +542,9 @@
    "photo": null,
    "courriel": "MHALloydParrott@assembly.nl.ca",
    "telephone": "(709) 466-4165",
-   "postes": []
+   "postes": [],
+   "assnatId": 28,
+   "slug": "ParrottLloyd"
   },
   {
    "name": "Jim Parsons",
@@ -504,7 +561,9 @@
    "photo": null,
    "courriel": "MHAJimParsons@assembly.nl.ca",
    "telephone": "(709) 637-4057",
-   "postes": []
+   "postes": [],
+   "assnatId": 29,
+   "slug": "ParsonsJim"
   },
   {
    "name": "Pam Parsons",
@@ -521,7 +580,9 @@
    "photo": null,
    "courriel": "MHAPamParsons@assembly.nl.ca",
    "telephone": "(709) 786-1372",
-   "postes": []
+   "postes": [],
+   "assnatId": 30,
+   "slug": "ParsonsPam"
   },
   {
    "name": "Barry Petten",
@@ -538,7 +599,9 @@
    "photo": null,
    "courriel": "MHABarryPetten@assembly.nl.ca",
    "telephone": "(709) 834-6180",
-   "postes": []
+   "postes": [],
+   "assnatId": 31,
+   "slug": "PettenBarry"
   },
   {
    "name": "Paul Pike",
@@ -555,7 +618,9 @@
    "photo": null,
    "courriel": "MHAPaulPike@assembly.nl.ca",
    "telephone": "(709) 832-2530",
-   "postes": []
+   "postes": [],
+   "assnatId": 32,
+   "slug": "PikePaul"
   },
   {
    "name": "Joseph Power",
@@ -572,7 +637,9 @@
    "photo": null,
    "courriel": "MHAJosephPower@assembly.nl.ca",
    "telephone": "(709) 944-4882",
-   "postes": []
+   "postes": [],
+   "assnatId": 33,
+   "slug": "PowerJoseph"
   },
   {
    "name": "Keith Russell",
@@ -589,7 +656,9 @@
    "photo": null,
    "courriel": "MHAKeithRussell@assembly.nl.ca",
    "telephone": "(709) 896-7975",
-   "postes": []
+   "postes": [],
+   "assnatId": 34,
+   "slug": "RussellKeith"
   },
   {
    "name": "Sarah Stoodley",
@@ -606,7 +675,9 @@
    "photo": null,
    "courriel": "SarahStoodley@assembly.nl.ca",
    "telephone": "(709) 729-3083",
-   "postes": []
+   "postes": [],
+   "assnatId": 35,
+   "slug": "StoodleySarah"
   },
   {
    "name": "Lucy Stoyles",
@@ -623,7 +694,9 @@
    "photo": null,
    "courriel": "MHALucyStoyles@assembly.nl.ca",
    "telephone": "(709) 729-1526",
-   "postes": []
+   "postes": [],
+   "assnatId": 36,
+   "slug": "StoylesLucy"
   },
   {
    "name": "Chris Tibbs",
@@ -640,7 +713,9 @@
    "photo": null,
    "courriel": "MHAChrisTibbs@assembly.nl.ca",
    "telephone": "(709) 489-3409",
-   "postes": []
+   "postes": [],
+   "assnatId": 37,
+   "slug": "TibbsChris"
   },
   {
    "name": "Tony Wakeham",
@@ -657,7 +732,9 @@
    "photo": null,
    "courriel": "MHATonyWakeham@assembly.nl.ca",
    "telephone": "(709) 643-0813",
-   "postes": []
+   "postes": [],
+   "assnatId": 38,
+   "slug": "WakehamTony"
   },
   {
    "name": "Joedy Wall",
@@ -674,7 +751,9 @@
    "photo": null,
    "courriel": "MHAJoedyWall@assembly.nl.ca",
    "telephone": "(709) 729-6979",
-   "postes": []
+   "postes": [],
+   "assnatId": 39,
+   "slug": "WallJoedy"
   },
   {
    "name": "Keith White",
@@ -691,7 +770,9 @@
    "photo": null,
    "courriel": "MHAKeithWhite@assembly.nl.ca",
    "telephone": "(709) 729-2449",
-   "postes": []
+   "postes": [],
+   "assnatId": 40,
+   "slug": "WhiteKeith"
   }
  ],
  "anciens": []

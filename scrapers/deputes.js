@@ -41,6 +41,61 @@ function lireMembres(js) {
   });
 }
 
+/* LES IDENTIFIANTS STABLES (16 déc. 2026).
+   /js/members-index.js ne donne AUCUN numéro de membre : la seule chose stable qu'il porte
+   est l'adresse de la fiche (…/YourMember/BalsomRiley.aspx). Mais tout le site attend un
+   NOMBRE : l'émetteur l'écrit sans guillemets, et api/_alertes-assemblee.js et
+   api/_rss-abonnes.js font Number(x.assnatId) / Number.isFinite() — une chaîne y ferait
+   taire silencieusement les alertes et le flux des abonné·e·s.
+   On tient donc une table slug -> numéro, APPEND-ONLY : un slug vu une fois garde son
+   numéro pour toujours, même si la personne quitte l'Assemblée. C'est ce qui permet au
+   taux de présence par législature et aux fichiers nominatifs de rester rattachables.
+   Ne JAMAIS réordonner ni renuméroter ce fichier : les données de votes y sont liées. */
+const IDS_PATH = 'data/deputes-ids.json';
+
+function attribuerIds(deputes) {
+  const table = existsSync(IDS_PATH) ? JSON.parse(readFileSync(IDS_PATH, 'utf-8')) : {};
+  let max = Math.max(0, ...Object.values(table).filter((n) => Number.isFinite(n)));
+  let ajoutes = 0;
+  for (const d of deputes) {
+    const slug = String(d.fiche ?? '').split('/').pop().replace(/\.aspx$/i, '');
+    if (!slug) throw new Error(`${d.officiel} : aucune fiche, impossible de lui donner un identifiant stable`);
+    if (table[slug] == null) { table[slug] = ++max; ajoutes++; }
+    d.assnatId = table[slug];
+    d.slug = slug;
+  }
+  const ids = deputes.map((d) => d.assnatId);
+  if (new Set(ids).size !== ids.length) throw new Error('deux député·e·s partagent un identifiant — la table est corrompue');
+  writeFileSync(IDS_PATH, JSON.stringify(table, null, 1) + '\n');
+  if (ajoutes) console.log(`  ${ajoutes} nouvel(s) identifiant(s) dans ${IDS_PATH} (total ${Object.keys(table).length})`);
+  return deputes;
+}
+
+/* LA PRÉSIDENCE (16 déc. 2026).
+   La présidence ne vote pas : elle préside. Sans ce rôle, son taux de présence tombe à 0 %
+   alors qu'elle est en Chambre tous les jours — dq.js affiche « — » quand role vaut 'speaker'.
+   On le lit sur /About/Speaker.aspx, la page ANGLAISE. ⚠ NE JAMAIS prendre la page française :
+   le 16 déc. 2026 elle nommait encore Derek Bennett, élu en 2021, sous un pied de page « 2026 ».
+   Règle : exactement un des noms de nos député·e·s doit apparaître sur la page. Zéro ou
+   plusieurs, on n'écrit rien — mieux vaut un taux manquant qu'une présidence inventée. */
+const PAGE_PRESIDENCE = '/About/Speaker.aspx';
+
+async function marquerPresidence(deputes) {
+  let page;
+  try { page = texte(await lire(PAGE_PRESIDENCE)); }
+  catch (e) { console.log(`  ⚠ présidence non lue (${e.message.slice(0, 60)}) : aucun rôle inscrit`); return; }
+  const plat = page.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019']/g, "'").replace(/\s+/g, ' ');
+  const vus = deputes.filter((d) => plat.includes(
+    d.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019']/g, "'")
+  ));
+  if (vus.length !== 1) {
+    console.log(`  ⚠ ${vus.length} nom(s) de député·e sur ${PAGE_PRESIDENCE} : aucun rôle inscrit`);
+    return;
+  }
+  vus[0].role = 'speaker';
+  console.log(`  présidence : ${vus[0].name} (lu sur ${PAGE_PRESIDENCE})`);
+}
+
 async function main() {
   const js = await lire(SOURCE);
   if (/Error Page/i.test(js) || !/var\s+members\s*=\s*\[/.test(js)) {
@@ -90,6 +145,8 @@ async function main() {
   }
 
   if (!existsSync('data')) mkdirSync('data');
+  attribuerIds(deputes);
+  await marquerPresidence(deputes);
   writeFileSync(SORTIE, JSON.stringify({
     source: 'https://www.assembly.nl.ca' + SOURCE,
     sourceFr: null,
