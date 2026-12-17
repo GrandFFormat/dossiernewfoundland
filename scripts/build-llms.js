@@ -36,8 +36,8 @@ export function construireLlms() {
     '',
     "- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (assembly.nl.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierNewfoundland, pas DossierNewfoundland seul.",
     "- Aucune donnée n'est inventée : une information manquante reste vide, ou le site dit qu'elle manque.",
-    "- Source primaire seulement : la Chambre d'assemblée de Terre-Neuve-et-Labrador. Rien n'est tiré des médias.",
-    "- Pour la législature en cours, les votes nominatifs ne sont publiés que dans le Hansard, en prose ; c'est là qu'ils sont relevés, séance par séance. Bien des projets de loi sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire « unanime ».",
+    "- Sources primaires seulement, et rien n'est tiré des médias : la Chambre d'assemblée de Terre-Neuve-et-Labrador (assembly.nl.ca) pour les projets de loi, les votes et les député·e·s, et le gouvernement (gov.nl.ca) pour le Conseil exécutif. Les résumés de projets de loi sont écrits par une intelligence artificielle à partir du texte officiel, et la page le dit.",
+    "- Pour la législature en cours, la Chambre d'assemblée ne publie pas de registre des votes. Les noms ne paraissent que dans le Hansard, en prose, et c'est là qu'ils sont relevés, séance par séance. La plupart des projets de loi sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire l'absence de vote.",
     `- Les règles complètes : ${SITE}/regles`,
     '',
     "## Chambre d'assemblée de Terre-Neuve-et-Labrador",
@@ -53,7 +53,11 @@ export function construireLlms() {
     '',
     "Chaque projet de loi a sa propre adresse : `/projets-de-loi/NUMÉRO-LÉGISLATURE-SESSION`. Le numéro seul ne suffit pas : il recommence à 1 à chaque session.",
     '',
-    ...(adresseExemple ? [`- [Exemple : projet de loi n° ${exemple.num}](${adresseExemple}): ${exemple.title}`] : []),
+    // Le titre français vaut null — Terre-Neuve-et-Labrador ne publie ses projets de loi qu'en
+    // anglais. Sans ce repli, le fichier que les IA lisent en premier imprimait « : null ».
+    ...(adresseExemple && (exemple.titleEn || exemple.title)
+      ? [`- [Exemple : projet de loi n° ${exemple.num}](${adresseExemple}): ${exemple.titleEn || exemple.title}`]
+      : []),
     `- [Plan du site](${SITE}/sitemap.xml): la liste de toutes les pages, dont celle de chaque projet de loi.`,
     '',
     '## Optional',

@@ -244,9 +244,9 @@ function goToFederal(evt){
       <h1 class="hero-h1 hero-h1-md">
         <span class="hero-sujet" data-i18n="sujet.votes">Recorded divisions at the House of Assembly</span>
         <span data-i18n="votehero.l1">Who voted</span>
-        <span class="hero-outline" data-i18n="votehero.l2">for, against, absent.</span>
+        <span class="hero-outline" data-i18n="votehero.l2">for or against.</span>
       </h1>
-      <p class="view-hero-sub" data-i18n="votehero.sub">The recorded-division registry, as is. We don't interpret — we show. An absence can be an official mission, an illness, a scheduling conflict.</p>
+      <p class="view-hero-sub" data-i18n="votehero.sub">The recorded divisions as read in the Hansard, as is. We don't interpret — we show. The Hansard names only those who rise: anyone in neither column may be on official business, ill, held up elsewhere, or may have chosen not to rise. Nothing tells them apart.</p>
     </div>
 
     <div class="section-head">
@@ -264,26 +264,26 @@ function goToFederal(evt){
     <div id="votesList"></div>
     <div class="prerendu" data-prerendu="votes">
       <ul aria-label="Recent recorded divisions">
-        <li><span class="pr-meta">November 18, 2026 —</span> Motion mise aux voix <span class="pr-meta">· yeas 19, nays 20, abstentions </span></li>
-        <li><span class="pr-meta">November 4, 2026 —</span> Motion mise aux voix <span class="pr-meta">· yeas 21, nays 15, abstentions </span></li>
-        <li><span class="pr-meta">October 28, 2026 —</span> Motion mise aux voix <span class="pr-meta">· yeas 16, nays 21, abstentions </span></li>
-        <li><span class="pr-meta">September 17, 2026 —</span> Motion mise aux voix <span class="pr-meta">· yeas 21, nays 18, abstentions </span></li>
-        <li><span class="pr-meta">September 14, 2026 —</span> Motion mise aux voix <span class="pr-meta">· yeas 21, nays 17, abstentions </span></li>
+        <li><span class="pr-meta">November 18, 2026 —</span>  <span class="pr-meta">· yeas 19, nays 20, abstentions </span></li>
+        <li><span class="pr-meta">November 4, 2026 —</span>  <span class="pr-meta">· yeas 21, nays 15, abstentions </span></li>
+        <li><span class="pr-meta">October 28, 2026 —</span>  <span class="pr-meta">· yeas 16, nays 21, abstentions </span></li>
+        <li><span class="pr-meta">September 17, 2026 —</span>  <span class="pr-meta">· yeas 21, nays 18, abstentions </span></li>
+        <li><span class="pr-meta">September 14, 2026 —</span>  <span class="pr-meta">· yeas 21, nays 17, abstentions </span></li>
         <li><span class="pr-meta">May 27, 2026 —</span> Motion du budget <span class="pr-meta">· yeas 22, nays 16, abstentions </span></li>
         <li><span class="pr-meta">May 5, 2026 —</span> <a href="/en/projets-de-loi/9-51-1">Bill 9</a> — Future Fund Act (Amdt.) <span class="pr-meta">· yeas 22, nays 16, abstentions </span></li>
         <li><span class="pr-meta">April 22, 2026 —</span> Motion amendée <span class="pr-meta">· yeas 20, nays 17, abstentions </span></li>
         <li><span class="pr-meta">April 22, 2026 —</span> Amendement <span class="pr-meta">· yeas 20, nays 17, abstentions </span></li>
-        <li><span class="pr-meta">April 1, 2026 —</span> Motion mise aux voix <span class="pr-meta">· yeas 24, nays 12, abstentions </span></li>
+        <li><span class="pr-meta">April 1, 2026 —</span>  <span class="pr-meta">· yeas 24, nays 12, abstentions </span></li>
         <li><span class="pr-meta">March 30, 2026 —</span> Amendement <span class="pr-meta">· yeas 17, nays 21, abstentions </span></li>
         <li><span class="pr-meta">March 30, 2026 —</span> <a href="/en/projets-de-loi/5-51-1">Bill 5</a> — Revenue Administration Act No. 2 (Amdt.) <span class="pr-meta">· yeas 21, nays 17, abstentions </span></li>
-        <li><span class="pr-meta">March 18, 2026 —</span> Motion mise aux voix <span class="pr-meta">· yeas 17, nays 22, abstentions </span></li>
+        <li><span class="pr-meta">March 18, 2026 —</span>  <span class="pr-meta">· yeas 17, nays 22, abstentions </span></li>
         <li><span class="pr-meta">March 11, 2026 —</span> Amendement <span class="pr-meta">· yeas 16, nays 21, abstentions </span></li>
-        <li><span class="pr-meta">March 4, 2026 —</span> Motion mise aux voix <span class="pr-meta">· yeas 14, nays 23, abstentions </span></li>
+        <li><span class="pr-meta">March 4, 2026 —</span>  <span class="pr-meta">· yeas 14, nays 23, abstentions </span></li>
       </ul>
       <p class="pr-note">The 15 most recent divisions, out of 15. Official source: the Assembly's Hansard, <a href="https://www.assembly.nl.ca/" rel="noopener">assembly.nl.ca</a>.</p>
     </div>
     <div class="info-box">
-      <b data-i18n="votes.info.b">On the “who voted what” detail</b> <span data-i18n="votes.info.text">— the House of Assembly keeps no register of votes: for the current General Assembly, each MHA's name is published only in the Hansard, the word-for-word record of the debates, during a recorded division. That is where we read them, sitting by sitting. Many bills are adopted on a voice vote, with no division: the absence of a recorded division does not mean the absence of a vote. Where the Clerk announces the totals, we check them against what we read, and the vote is not published if they differ. A vote where even one name can't be matched to the list of MHAs is not published. The party shown is each MHA's current party.</span>
+      <b data-i18n="votes.info.b">On the “who voted what” detail</b> <span data-i18n="votes.info.text">— the House of Assembly does not publish a register of votes for the current General Assembly. Its <i>Journals</i> do name both sides, but the series stops at the 50th General Assembly. Each MHA's name is therefore published only in the Hansard, the word-for-word record of the debates, during a recorded division. That is where we read them, sitting by sitting.<br><br>Most bills are adopted on a voice vote, with no division: the absence of a recorded division does not mean the absence of a vote. When the totals are announced in the House we check them against what we read, and the vote is not published if they differ. Nor is a vote where even one name can't be matched to the list of MHAs. The party shown is each MHA's current party.</span>
     </div>
 
     <!-- « Comment lire un vote » : bande bleue pédagogique (maquette) -->

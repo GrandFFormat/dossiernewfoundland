@@ -165,14 +165,15 @@ const OBJETS = [
   [/^the main motion$/i,                                 'Motion principale',       'Main motion'],
   [/^the private Member.s (?:motion|resolution)$/i,      'Motion d\u2019un·e député·e', "Private Member's motion"],
   [/^the resolution$/i,                                  'Résolution',              'Resolution'],
-  [/^the motion$/i,                                      'Motion mise aux voix',    'Motion put to a vote'],
+  [/^the motion$/i,                                      null,                      null],
 ];
 
 /** Le nom de l'objet du vote, en français et en anglais. */
 function nommerObjet(objet) {
   const o = String(objet || '').replace(/\s+/g, ' ').trim();
   if (!o) return null;
-  for (const [re, fr, en] of OBJETS) if (re.test(o)) return { fr, en };
+  // fr vaut null quand le Hansard ne dit rien de plus que l'étape : la carte l'écrira.
+  for (const [re, fr, en] of OBJETS) if (re.test(o)) return fr === null ? null : { fr, en };
   return { fr: `\u00ab\u00a0${o}\u00a0\u00bb`, en: `\u201c${o}\u201d` };   // mot à mot, jamais traduit au jugé
 }
 
@@ -181,7 +182,7 @@ const ETAPES = {
   troisieme: ['Troisième lecture', 'Third Reading'],
   amendement: ['Amendement', 'Amendment'],
   'sous-amendement': ['Sous-amendement', 'Subamendment'],
-  cloture: ['Clôture', 'Closure'],
+  cloture: ['Clôture du débat', 'Closure of debate'],
   motion: ['Motion', 'Motion'],
 };
 
@@ -393,10 +394,10 @@ async function main() {
       const [stage, stageEn] = ETAPES[v.etape];
       const bill = v.billNum ? billSession(s.session, v.billNum) : null;
       const nom = nommerObjet(v.objet);
-      const subject = bill ? `Projet de loi ${bill.num}, ${bill.title || bill.titleEn}`
-        : (nom ? nom.fr : 'Objet non lisible dans le Hansard (voir le document officiel)');
-      const subjectEn = bill ? `Bill ${bill.num}, ${bill.titleEn}`
-        : (nom ? nom.en : 'Subject not readable in the Hansard (see the official document)');
+      // null quand le Hansard ne nomme rien de plus que l'étape : la carte l'écrit en toutes
+      // lettres au lieu d'afficher un titre qui répète le mot « Motion » sans rien apprendre.
+      const subject = bill ? `Projet de loi ${bill.num}, ${bill.title || bill.titleEn}` : (nom ? nom.fr : null);
+      const subjectEn = bill ? `Bill ${bill.num}, ${bill.titleEn}` : (nom ? nom.en : null);
       votes.push({
         legislature: leg,
         session: s.session,

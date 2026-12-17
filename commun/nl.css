@@ -454,6 +454,9 @@ html[data-theme="dark"] #view-apercu .hero-cta:hover{color:#fff;}
   #view-apercu .hero-h1::after{width:88px; height:53px; right:20px; bottom:20px;}
 }
 
+/* Quand le Hansard ne nomme pas l'objet du vote, la carte le dit à la place du titre vide. */
+.vc-sans-objet{font-style:italic; opacity:.85;}
+
 /* Les bandes : plus de trait noir entre elles. */
 .band{border-bottom:0;}
 .band-yellow, .band-blue{border-top:0;}

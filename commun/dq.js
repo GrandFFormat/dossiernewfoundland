@@ -243,8 +243,8 @@ const translations = {
     'projhero.l2':"translated plainly.",
     'projhero.sub':"Every bill with its real stage and the date of each reading. The full text is always one click away on assembly.nl.ca.",
     'votehero.l1':"Who voted",
-    'votehero.l2':"for, against, absent.",
-    'votehero.sub':"The recorded-division registry, as is. We don't interpret — we show. An absence can be an official mission, an illness, a scheduling conflict.",
+    'votehero.l2':"for or against.",
+    'votehero.sub':"The recorded divisions as read in the Hansard, as is. We don't interpret — we show. The Hansard names only those who rise: anyone in neither column may be on official business, ill, held up elsewhere, or may have chosen not to rise. Nothing tells them apart.",
     'minhero.l1':"Executive Council",
     'minhero.l2':"& the whole Assembly.",
     'minhero.sub':"The members of the Executive Council, then the MHAs from every party (<b>the MHAs are further down</b>) — <b>one search for both.</b>",
@@ -295,7 +295,7 @@ const translations = {
     // Votes
     'votes.sub':"The current General Assembly — names are published only in the Hansard, the word-for-word record of the debates",
     'votes.info.b':"On the \u201cwho voted what\u201d detail",
-    'votes.info.text':"— the House of Assembly keeps no register of votes: for the current General Assembly, each MHA's name is published only in the Hansard, the word-for-word record of the debates, during a recorded division. That is where we read them, sitting by sitting. Many bills are adopted on a voice vote, with no division: the absence of a recorded division does not mean the absence of a vote. Where the Clerk announces the totals, we check them against what we read, and the vote is not published if they differ. A vote where even one name can't be matched to the list of MHAs is not published. The party shown is each MHA's current party.",
+    'votes.info.text':"— the House of Assembly does not publish a register of votes for the current General Assembly. Its <i>Journals</i> do name both sides, but the series stops at the 50th General Assembly. Each MHA's name is therefore published only in the Hansard, the word-for-word record of the debates, during a recorded division. That is where we read them, sitting by sitting.<br><br>Most bills are adopted on a voice vote, with no division: the absence of a recorded division does not mean the absence of a vote. When the totals are announced in the House we check them against what we read, and the vote is not published if they differ. Nor is a vote where even one name can't be matched to the list of MHAs. The party shown is each MHA's current party.",
     // Find your MNA
     'trouve.sub':"125 ridings — full list, real National Assembly data",
     'trouve.info':"These entries come directly from the official list of sitting MHAs at Newfoundland and Labrador's House of Assembly. Some seats may change between updates (resignation, by-election) — this list is a snapshot taken at the last update, not an automatically updated feed.",
@@ -391,11 +391,12 @@ const translations = {
     'mdhero.sub':"What you follow at the National Assembly and in the cities, with one account. <b><a class=\"md-lien\" href=\"#villes\">Your city projects</a> are further down.</b>",
     'lp.titre':"How to read vote attendance",
     'lp.lien':"Full definition → Glossary",
-    'lp.formule':"<b>88%</b>: out of 100 recorded divisions held since their first vote of the legislature, the person voted in 88 — yea or nay, whichever way.",
+    'lp.formule':"<b>93%</b>: out of the 15 recorded divisions read since their first vote of the legislature, the person rose in 14 — yea or nay, whichever way.",
     'lp.debut':"The count starts at each person's first vote: someone elected mid-term is not counted absent from votes held before they arrived.",
-    'lp.pres':"<b>—</b>: the Speaker of the Assembly*. To stay neutral, the Speaker only votes to break a tie: a low rate would not mean an absence.",
+    'lp.pres':"<b>—</b>: the Speaker of the Assembly*, who rises in none of the 15 divisions read. A rate would mean nothing for the Speaker.",
     'lp.aster2':"** For the current General Assembly, recorded divisions are published only in the Hansard, in prose. We read them there sitting by sitting, but most bills are adopted on a voice vote: <b>the rates above cover recorded divisions only</b>, not attendance in the House.",
-    'lp.aster':"* The Speaker of the Assembly is not the same as the Premier: the Speaker runs the debates and stays neutral, while the Premier heads the government and votes like the other members. <a href=\"/lexique#role-presidence\">See the Assembly's presidency in the Glossary →</a>",
+    'lp.aster':"* The Speaker of the Assembly is not the same as the Premier: the Speaker runs the debates and stays neutral, while the Premier heads the government and votes like every other member. <a href=\"/lexique#role-presidence\">See the Assembly's presidency in the Glossary →</a>",
+    'lp.comite':"A division a member <b>presided over</b> does not count in their total — neither the Assembly nor the Committee of the Whole, which another member chairs. That is why a denominator can be lower than 15.",
     'lp.nd':"<b>n/a</b>: no recorded vote for this person.",
     'lp.officiel':"This is not an official measure: the Assembly does not publish attendance, and a missed vote does not tell why.",
     'promo.sur':"Free account",
@@ -454,14 +455,10 @@ const translations = {
     'regles.3.p':"Nothing is taken from the media. Everything comes from documents published by the institutions themselves.",
     'regles.4.h':"We respect a website's refusal",
     'regles.4.p':"If a website asks automated tools not to read it, we do not read it, even when it would be technically possible. We also keep a slow pace: five seconds between two reads on assembly.nl.ca, even though the site asks for nothing. We never work around a CAPTCHA or an anti-bot protection. When access is blocked, we write to the organization to ask for permission.",
-    'regles.6.h':"The same rule for every party",
-    'regles.6.p':"We publish every concrete commitment each party has put on its website, with no cap and no ranking by importance. The number of cards varies from party to party: it reflects what each one has published, not a choice made by the site.",
-    'regles.7.h':"No verdict",
-    'regles.7.p':"The site never says “promise kept” or “promise broken”. It places the promise and the action side by side, each with its source. You are the judge.",
     'regles.8.h':"The official text always prevails",
     'regles.8.p':"Plain-language summaries are made from the official text, and the full text is always one click away. If anything differs, the original document is the one that counts. The site is independent and has no official status.",
     'regles.9.h':"We explain what is missing",
-    'regles.9.p':"When a source is absent or incomplete, the page says so and says why. An absence must never be read as silence from the party or the city.",
+    'regles.9.p':"When a source is absent or incomplete, the page says so and says why. An absence must never be read as silence from the person or their party.",
     // N.-B. : la page des bénévoles (23 nov. 2026).
     'fil.benevoles':"Volunteers",
     'sujet.benevoles':"DossierNewfoundland's volunteers",
@@ -932,13 +929,20 @@ function partyText(p){ return partyTextColors[p] || '#fff'; }
 // Le sigle affiché : NPD en français, NDP en anglais (audit de Clara, 5 déc. 2026).
 function sigleParti(p){ return currentLang === 'en' && p === 'NPD' ? 'NDP' : p; }
 
-// N.-B. : les groupes de l'Assemblée législative. Le nombre de sièges n'est écrit nulle part : il se
+// Les groupes de la Chambre d'assemblée. Le nombre de sièges n'est écrit nulle part : il se
 // compte sur la liste des député·e·s (deputesRaw), lue à chaque rafraîchissement sur assembly.nl.ca.
+// ⚠ 17 déc. 2026 : cette table était restée albertaine. Elle affichait « UCP 0 | NPD 2 | PTP 0 |
+// IND 3 », deux partis qui n'existent pas ici, et elle CACHAIT 35 des 40 député·e·s, dont tout le
+// caucus libéral. Elle disait aussi que le NPD, avec 2 sièges, était l'opposition officielle.
+// Les noms exacts viennent de partyFull / partyFullEn dans data/deputes.json, lu à la source.
+// « (gouvernement) » n'est accolé qu'au PC, et parce que c'est vérifiable : les 14 membres du
+// Conseil exécutif lus sur gov.nl.ca sont PC. Aucun autre rôle n'est affirmé : la source lue ne
+// désigne l'opposition officielle nulle part, et un titre de plus serait une déduction, pas un fait.
 const seats = [
-  {party:'UCP', label:'Parti conservateur uni (gouvernement)', labelEn:'United Conservative Party (government)'},
-  {party:'NPD', label:'Nouveau Parti démocratique (opposition officielle)', labelEn:'New Democratic Party (official opposition)'},
-  {party:'PTP', label:'Parti tory progressiste', labelEn:'Progressive Tory Party'},
-  {party:'IND', label:'Indépendant·e·s', labelEn:'Independents'},
+  {party:'PC',  label:'Parti progressiste-conservateur (gouvernement)', labelEn:'Progressive Conservative (government)'},
+  {party:'LIB', label:'Parti libéral', labelEn:'Liberal'},
+  {party:'NPD', label:'Nouveau Parti démocratique', labelEn:'New Democrat'},
+  {party:'IND', label:'Indépendant·e·s / non inscrit·e·s', labelEn:'Independent / Non-Affiliated'},
 ].map((s) => Object.defineProperty(s, 'n', {
   get(){ return (typeof deputesRaw !== 'undefined' ? deputesRaw : []).filter((d) => d[3] === s.party).length; },
   enumerable: true,
@@ -3690,8 +3694,8 @@ function personCard(p){
   const attTitle = presidingNote
     ? (isEn ? 'The Assembly\'s President and Vice-Presidents referee the debates (nothing to do with the Premier). To stay neutral, they vote little or not at all — so a low or absent vote count does not mean they were absent.' : 'La présidence et les vice-présidences de l\'Assemblée arbitrent les débats (rien à voir avec la ou le premier ministre). Par neutralité, elles votent peu ou pas du tout — un faible taux ou une absence de vote ne veut donc pas dire qu\'elles étaient absentes.')
     : isEn
-    ? 'Share of the recorded divisions of the 31st Legislature in which this MHA appears (for or against), counted from the start of the legislature, or from their by-election — an indicator of presence; the Assembly publishes no attendance.'
-    : "Part des votes par appel nominal de la 31e législature où cette personne apparaît (pour ou contre), comptée depuis le début de la législature, ou depuis son élection partielle — un indicateur de présence ; l'Assemblée ne publie pas d'assiduité.";
+    ? 'Share of the recorded divisions of the 51st General Assembly in which this MHA appears (for or against), counted from the start of the legislature, or from their by-election — an indicator of presence; the Assembly publishes no attendance.'
+    : "Part des votes par appel nominal de la 51e Assemblée générale où cette personne apparaît (pour ou contre), comptée depuis le début de la législature, ou depuis son élection partielle — un indicateur de présence ; l'Assemblée ne publie pas d'assiduité.";
   // Carte au format de la maquette (Ministres.dc.html) : badge parti + Suivre
   // en tête, nom 800 uppercase, portefeuille bleu, puis les faits en rangées
   // étiquette/valeur (circonscription, présence, PL parrainés) et le courriel.
@@ -5260,6 +5264,16 @@ function pastillePresence(rate, isEn){
   return `<span class="presence-pastille presence-${groupe}" title="${titre}">${texte}</span>`;
 }
 
+// Sur combien de votes l'échelle de présence repose. À 15, une couleur se déclenche sur un rhume :
+// le dire évite qu'on lise la pastille comme un jugement.
+function nbVotesPresence(){
+  // Le plus grand dénominateur de `presences` : celui d'une personne présente depuis le premier
+  // vote et qui n'en a présidé aucun. C'est le nombre de votes de la législature. La page des
+  // ministres ne charge pas les votes eux-mêmes, seulement ces taux-là.
+  if(typeof presences === 'undefined' || !presences) return 0;
+  return Object.values(presences).reduce((m, o) => Math.max(m, (o && o.total) || 0), 0);
+}
+
 function renderLegendePresence(){
   const boite = document.getElementById('lpEchelle');
   if(!boite) return;
@@ -5275,6 +5289,14 @@ function renderLegendePresence(){
   // L'étiquette de la médiane, au-dessus de la barre, ancrée du côté où il y a de la place
   // (à 86 %, centrée, elle débordait à droite sur téléphone).
   const ancre = mediane > 60 ? 'droite' : mediane < 40 ? 'gauche' : 'centre';
+  // « 100 % et plus » : personne ne dépasse 100 %. Quand la médiane est au plafond, on écrit
+  // le chiffre tout seul.
+  const moitie = mediane >= 100
+    ? (isEn ? `all but ${taux.filter(r => r < 100).length} at ${pct(100)}` : `${taux.filter(r => r >= 100).length} à ${pct(100)}`)
+    : (isEn ? `half at ${pct(mediane)} or more` : `la moitié à ${pct(mediane)} ou plus`);
+  const hautLabel = mediane >= 100
+    ? (isEn ? `${pct(100)} — the Assembly's median` : `${pct(100)} — la médiane de l'Assemblée`)
+    : (isEn ? `${pct(mediane)} or more — the Assembly's median` : `${pct(mediane)} et plus — la médiane de l'Assemblée`);
   boite.innerHTML = `
     <div class="lp-repere-ligne" aria-hidden="true"><span class="lp-repere lp-ancre-${ancre}" style="left:${mediane}%">${isEn ? 'median' : 'médiane'} ${pct(mediane)}</span></div>
     <div class="lp-barre" aria-hidden="true" style="--mediane:${mediane}%; --mediane-jaune:${medianeJaune}%">
@@ -5283,13 +5305,13 @@ function renderLegendePresence(){
     </div>
     <div class="lp-bornes" aria-hidden="true"><span>${pct(0)}</span><span>${pct(100)}</span></div>
     <ul class="lp-groupes">
-      <li><span class="presence-pastille presence-haute">${isEn ? 'Green' : 'Vert'} (${nbVert})</span> ${isEn ? `${pct(mediane)} or more — the Assembly's median` : `${pct(mediane)} et plus — la médiane de l'Assemblée`}</li>
+      <li><span class="presence-pastille presence-haute">${isEn ? 'Green' : 'Vert'} (${nbVert})</span> ${hautLabel}</li>
       <li><span class="presence-pastille presence-moyenne">${isEn ? 'Yellow' : 'Jaune'} (${nbJaune})</span> ${isEn ? `${pct(medianeJaune)} to ${pct(mediane - 1)} — ${pct(medianeJaune)} is the median of those below ${pct(mediane)}` : `de ${pct(medianeJaune)} à ${pct(mediane - 1)} — ${pct(medianeJaune)} est la médiane des élu·e·s sous ${pct(mediane)}`}</li>
       <li><span class="presence-pastille presence-neutre">${isEn ? 'No colour' : 'Sans couleur'} (${nbNeutre})</span> ${isEn ? `below ${pct(medianeJaune)}` : `moins de ${pct(medianeJaune)}`}</li>
     </ul>
     <p class="lp-legende-chiffres">${isEn
-      ? `Across the ${taux.length} members counted: from ${pct(min)} to ${pct(max)}; half are at ${pct(mediane)} or more.**`
-      : `Chez les ${taux.length} élu·e·s comptés : de ${pct(min)} à ${pct(max)} ; la moitié est à ${pct(mediane)} ou plus.**`}</p>`;
+      ? `Across the ${taux.length} members counted: from ${pct(min)} to ${pct(max)}, ${moitie}. The scale rests on ${nbVotesPresence()} recorded divisions, so one missed vote moves a member several points.**`
+      : `Chez les ${taux.length} élu·e·s compté·e·s : de ${pct(min)} à ${pct(max)}, ${moitie}. L'échelle repose sur ${nbVotesPresence()} votes nominatifs : un seul vote manqué déplace donc une personne de plusieurs points.**`}</p>`;
 }
 
 // Taux des législatures terminées (« 43e : 87 % »), gardés dans data/presences-par-legislature.json.
@@ -5431,18 +5453,28 @@ function renderVotes(keyword){
   el.innerHTML = list.length ? list.map(v=>{
     const total = v.totals.pour + v.totals.contre + (v.totals.abstentions ?? 0);
     const bill = v.billId ? bills.find(b=>b.id===v.billId) : null;
-    const title = bill ? (isEn ? (bill.titleEn||bill.title) : bill.title) : (isEn ? (v.subjectEn || v.subject) : v.subject);
+    // Le Hansard ne nomme pas toujours l'objet du vote. Dans ce cas la carte le dit, au lieu
+    // d'afficher « Motion — Motion mise aux voix », qui répète le mot sans rien apprendre.
+    const title = bill ? (isEn ? (bill.titleEn||bill.title) : bill.title) : ((isEn ? v.subjectEn : v.subject) || '');
+    const sansObjet = !bill && !title;
     // L'étape aussi se dit dans la langue de la page.
     const etape = isEn ? (v.stageEn || v.stage) : v.stage;
     const domId = 'nominal-' + v.id;
     const wrapId = `votecard-${v.id}`;
     const whoLabel = isEn ? 'who voted what' : 'qui a voté quoi';
     const numLine = (v.billNum ? `${billLabel} ${v.billNum} — ` : '') + (etape ? etape + ' — ' : '') + v.date;
+    const ligneSansObjet = sansObjet
+      ? `<div class="vc-meta vc-sans-objet">${isEn
+          ? "The Hansard does not state what this motion was about — the names below are what it does record."
+          : "Le Hansard ne dit pas sur quoi portait cette motion — les noms ci-dessous sont ce qu'il consigne."}</div>`
+      : '';
     const sponsorParty_ = bill && bill.sponsor ? sponsorParty(bill.sponsor) : null;
     const sponsorBadge = sponsorParty_ ? `<span class="depute-party" style="background:${partyColors[sponsorParty_]}; color:${partyText(sponsorParty_)}">${sigleParti(sponsorParty_)}</span>` : '';
     const sponsorLine = bill && bill.sponsor ? `<div class="meta">${sponsorLabel} : ${bill.sponsor} ${sponsorBadge}</div>` : '';
     const isAdopted = v.totals.pour > v.totals.contre;
-    const headTitle = (etape ? etape + ' — ' : '') + (v.billNum ? `${isEn ? 'Bill' : 'PL'} ${v.billNum}, ` : '') + title;
+    const headTitle = sansObjet
+      ? `${etape} — ${v.date}`
+      : (etape ? etape + ' — ' : '') + (v.billNum ? `${isEn ? 'Bill' : 'PL'} ${v.billNum}, ` : '') + title;
     const metaLine = `${v.date} · ${isEn ? 'Recorded division' : 'Vote nominal'}${etape ? ' · ' + etape : ''}`;
     const seg = (g) => total ? (v.totals[g]/total*100).toFixed(1) : 0;
 
@@ -5452,7 +5484,7 @@ function renderVotes(keyword){
           <span class="result-badge ${isAdopted ? 'adopte' : 'rejete'}">${isAdopted ? (isEn ? 'Passed' : 'Adopté') : (isEn ? 'Rejected' : 'Rejeté')}</span>
           <div class="vc-head-main">
             <h3>${headTitle}</h3>
-            <div class="vc-meta">${metaLine}</div>
+            <div class="vc-meta">${metaLine}</div>${ligneSansObjet}
           </div>
           <div class="vc-counts">
             <span class="vcc pour"><b>${v.totals.pour}</b> ${isEn?'yea':'pour'}</span>
@@ -5470,7 +5502,7 @@ function renderVotes(keyword){
           <div class="vc-pgrid"></div>
           <div class="vc-ncols"></div>
           <div class="vc-foot">
-            <span class="vc-foot-note">${isEn ? 'An abstention is not a « no » vote — mission, illness, scheduling.' : 'Une abstention n\'est pas un vote « non » — mission, maladie, horaire.'}</span>
+            <span class="vc-foot-note">${isEn ? 'The Hansard names only those who rise. Absence and abstention cannot be told apart here.' : 'Le Hansard ne nomme que celles et ceux qui se l\u00e8vent. L\'absence et l\'abstention ne se distinguent pas ici.'}</span>
             <a class="bill-more" href="${v.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${isEn ? 'Hansard → assembly.nl.ca' : 'Le Hansard → assembly.nl.ca'}</a>
           </div>
         </div>
