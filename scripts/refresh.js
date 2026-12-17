@@ -98,9 +98,12 @@ function sanityCheck() {
   } catch { /* pas de veille lisible : on garde 50 */ }
   const checks = [
     ['projets de loi', bills.length, plancherBills],
-    // Alberta : 87 sièges (quelques-uns peuvent être vacants), pas de régions.
-    ['député·e·s', deputes.length, 70],
-    ['député·e·s avec parti', deputes.filter((d) => d.party).length, 70],
+    // Terre-Neuve-et-Labrador : 40 sièges (quelques-uns peuvent être vacants), pas de régions.
+    // Les seuils étaient restés ceux de l'Alberta et ses 87 sièges (70) : avec 40 député·e·s, le
+    // garde-fou se déclenchait à CHAQUE passage, le rafraîchissement sortait en erreur et le robot
+    // n'aurait jamais rien publié. 32, soit 8 sièges vacants tolérés.
+    ['député·e·s', deputes.length, 32],
+    ['député·e·s avec parti', deputes.filter((d) => d.party).length, 32],
     ['ministres', arr('data/ministers.json', 'ministers').length, 10],
   ];
   const failures = checks.filter(([, n, min]) => n < min);

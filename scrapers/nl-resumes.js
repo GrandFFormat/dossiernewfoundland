@@ -1,4 +1,4 @@
-// Scraper — les résumés en langage clair des projets de loi de l’Alberta, et leur titre français.
+// Scraper — les résumés en langage clair des projets de loi de Terre-Neuve-et-Labrador, et leur titre français.
 //
 // CE QUE FAIT CE SCRIPT. Pour chaque projet de loi, il lit le TEXTE OFFICIEL déposé à l'Assemblée
 // (le PDF « as introduced » du tableau de bord) et demande à Claude d'en tirer trois à sept puces en
@@ -16,7 +16,7 @@
 // fiche renvoie toujours au PDF de l'Assemblée. La consigne interdit d'ajouter quoi que ce soit
 // d'absent du texte, de juger, et de meubler un projet purement procédural (« sansContenu »).
 //
-// LES NOTES EXPLICATIVES. Les projets modificatifs de l’Alberta reproduisent, en « Explanatory
+// LES NOTES EXPLICATIVES. Les projets modificatifs de Terre-Neuve-et-Labrador reproduisent, en « Explanatory
 // Notes », le texte actuel des articles modifiés. La consigne dit au modèle de résumer ce que le
 // projet CHANGE, pas la loi actuelle.
 //
@@ -57,14 +57,14 @@ const TARIF = { entree: 3, sortie: 15 };   // $ US par million de jetons, pour l
 
 /* ─── La consigne ─────────────────────────────────────────────────────────── */
 
-const CONSIGNE = `You write plain-language summaries of bills of the Legislative Assembly of Alberta for an independent citizen website, for readers in a hurry or who struggle with long blocks of text. The site is bilingual: you return the SAME summary twice, once written in ENGLISH (puces_en) and once written in FRENCH (puces_fr), plus a French translation of the bill's title (titre_fr). The bill text is in English (Alberta publishes its bills in English only); write the French bullets directly from that text, in natural Canadian French.
+const CONSIGNE = `You write plain-language summaries of bills of the House of Assembly of Newfoundland and Labrador for an independent citizen website, for readers in a hurry or who struggle with long blocks of text. The site is bilingual: you return the SAME summary twice, once written in ENGLISH (puces_en) and once written in FRENCH (puces_fr), plus a French translation of the bill's title (titre_fr). The bill text is in English (Newfoundland and Labrador publishes its bills in English only); write the French bullets directly from that text, in natural Canadian French.
 
 Format, for each language:
 - Between 3 and ${MAX_PUCES} bullets. Never more than ${MAX_PUCES}, however complex the bill: keep the ones that matter most to the public and drop the rest.
 - One concrete idea per bullet, ordinary words, about fifteen words maximum.
 - No introduction, no conclusion, no heading — bullets only.
 - The French and English bullets say the same things, in the same order.
-- In French, translate the names of Alberta acts and bodies into plain French when the translation is obvious; otherwise keep the English name.
+- In French, translate the names of Newfoundland and Labrador acts and bodies into plain French when the translation is obvious; otherwise keep the English name.
 
 French title (titre_fr): a faithful French translation of the English title, without the bill number, in Canadian legislative style (« Loi modifiant… », « Loi de 2026 sur… »).
 
@@ -201,7 +201,7 @@ async function main() {
       resumes,
     });
     ecrireJson(TITRES, {
-      avis: 'Traductions françaises des titres, faites par un modèle de langage. L\'Assemblée législative de l’Alberta ne publie qu\'en anglais : aucun de ces titres n\'est officiel.',
+      avis: 'Traductions françaises des titres, faites par un modèle de langage. La Chambre d\'assemblée de Terre-Neuve-et-Labrador ne publie qu\'en anglais : aucun de ces titres n\'est officiel.',
       modele: MODELE,
       titres: titres.titres,
     });

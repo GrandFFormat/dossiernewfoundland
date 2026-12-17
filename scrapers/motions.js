@@ -1,4 +1,4 @@
-// Scraper — les motions de l'Assemblée législative de l’Alberta (data/motions.json), pour « Quoi de neuf ».
+// Scraper — les motions de la Chambre d'assemblée de Terre-Neuve-et-Labrador (data/motions.json), pour « Quoi de neuf ».
 //
 // ⚠ CODE ALBERTAIN, PAS ENCORE ADAPTÉ — il ne tourne sur rien (data/motions.json : 0 entrée).
 // SOURCE ALBERTAINE : les « Votes and Proceedings » (procès-verbaux quotidiens, PDF).
@@ -11,7 +11,7 @@
 //   Be it resolved that the Legislative Assembly (a) acknowledge … (c) urge the Government to …
 //   A debate followed.
 //   The question being put, the motion was defeated …
-// Le texte est celui du procès-verbal, mot pour mot (l'Alberta ne publie qu'en anglais). Le sort de
+// Le texte est celui du procès-verbal, mot pour mot (Terre-Neuve-et-Labrador ne publie qu'en anglais). Le sort de
 // la motion est lu dans la phrase officielle qui suit ; sans phrase reconnue, la motion reste « à
 // débattre ». On ne devine rien : une motion dont le bloc est illisible n'est pas publiée.
 //
