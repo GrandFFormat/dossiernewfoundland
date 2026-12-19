@@ -46,7 +46,13 @@ const TITRES = 'data/titres-fr.json';
 const CACHE_TEXTES = 'data/textes';
 
 const MODELE = 'claude-sonnet-5';
-const VERSION_CONSIGNE = 1;        // à incrémenter quand la consigne change
+const VERSION_CONSIGNE = 3;        // à incrémenter quand la consigne change
+// v2 (18 déc. 2026) : la v1 venait de l'Alberta. Elle disait que les « Explanatory Notes » sont à
+// la fin du projet puis recopient la loi en vigueur, donc de s'en méfier. Mesuré sur les 42 textes
+// de T.-N.-L. : elles sont AVANT « BE IT ENACTED » dans 40 cas, jamais après. Elles décrivent ce
+// que le projet ferait, donc la v1 écartait la meilleure source.
+// v3 (18 déc. 2026) : le premier lot d'essai a écrit « Assemblée législative », le terme du Québec.
+// Le site dit « Chambre d'assemblée » 468 fois. Le nom est maintenant fixé dans la consigne.
 const MAX_SIGNES = 60000;
 const MAX_PUCES = 7;
 const MAX_JETONS_SORTIE = 2000;    // deux listes de puces et un titre : jamais coupé au milieu
@@ -62,12 +68,13 @@ Format, for each language:
 - No introduction, no conclusion, no heading — bullets only.
 - The French and English bullets say the same things, in the same order.
 - In French, translate the names of Newfoundland and Labrador acts and bodies into plain French when the translation is obvious; otherwise keep the English name.
+- In French, the legislature is ALWAYS called « Chambre d'assemblée » (the House of Assembly). Never « Assemblée législative », never « Assemblée nationale » — those are other provinces. Someone appointed by it is « haut fonctionnaire de la Chambre d'assemblée ».
 
 French title (titre_fr): a faithful French translation of the English title, without the bill number, in Canadian legislative style (« Loi modifiant… », « Loi de 2026 sur… »).
 
 Substance:
 - Summarise ONLY what the supplied text actually says. Never invent, never infer, never add context from your own knowledge.
-- The "Explanatory Notes" at the end of an amending bill often reproduce the CURRENT law: do not summarise them as if they were the change. Say what the bill CHANGES.
+- The "Explanatory Notes" come FIRST in a Newfoundland and Labrador bill, before "BE IT ENACTED". They state what the bill would do, so they are usually the clearest statement of the change: use them. Where a note quotes the CURRENT law to set the context, do not summarise that quote as if it were the change. Say what the bill CHANGES.
 - Stay neutral: no value judgement (good/bad, welcome/controversial), no opinion, no verdict on anyone.
 - Do not describe the legislative process (readings, committee, royal assent) — the site already shows that elsewhere. Say what the bill DOES.
 - Prefer concrete changes that reach people — amounts, obligations, prohibitions, new bodies, dates — over legal machinery.
