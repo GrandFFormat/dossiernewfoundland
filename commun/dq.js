@@ -4098,7 +4098,12 @@ function billCard(b, ctx){
   const pourLabel = isEn ? 'yeas' : 'pour';
   const contreLabel = isEn ? 'nays' : 'contre';
   const abstLabel = isEn ? 'abstentions' : 'abstention';
-  const srcNote = isEn ? "Summary written from the official title and public documents — not an excerpt of the bill's text." : "Résumé rédigé à partir du titre officiel et des documents publics — pas un extrait du texte de loi.";
+  // Depuis le 18 déc. 2026, les résumés sont écrits à partir du texte du projet publié par la
+  // Chambre d'assemblée (scrapers/nl-resumes.js). L'ancienne phrase parlait du « titre officiel et
+  // des documents publics » : elle datait du temps où aucun résumé n'existait.
+  // Ne pas écrire « texte intégral » : cinq projets dépassent 60 000 signes et sont résumés sur
+  // leur début seulement. Leur dernière puce le dit, sur la même carte.
+  const srcNote = isEn ? "Summary written from the official text published by the House of Assembly. It is not an excerpt of that text." : "Résumé rédigé à partir du texte officiel publié par la Chambre d'assemblée. Ce n'est pas un extrait du texte de loi.";
   const lastActivityLabel = isEn ? 'Last activity' : 'Dernière activité';
   const lastActivityValue = b.lastActivity ? b.lastActivity : (isEn ? 'not confirmed' : 'non confirmée');
   const presentedOnLabel = isEn ? 'Tracked since' : 'Suivi depuis le';
@@ -4193,7 +4198,18 @@ function billCard(b, ctx){
       <div class="head">
         <span class="num">${billLabel}</span>
         <div class="bill-head-main">
-          <h3>${title}</h3>
+          ${(() => {
+            // « En bref » (18 déc. 2026), repris de DossierTexas : la phrase claire prend la place du
+            // titre sur la carte, le titre officiel passe dessous, en petit.
+            // Un projet sans phrase (pas de résumé : n° 33, n° 37, n° 44) garde sa carte d'avant.
+            const court = b.enBref && (isEn ? b.enBref.en : b.enBref.fr);
+            if (!court) return `<h3>${title}</h3>`;
+            // L'étiquette « Titre officiel » ne porte QUE sur l'anglais. La Chambre d'assemblée ne
+            // publie aucun titre français : celui du site est une traduction, jamais l'officiel.
+            const officiel = b.titleEn || title;
+            return `<h3 class="bill-enbref"><span class="enbref-tag">${isEn ? 'In short' : 'En bref'} · </span>${court}</h3>`
+              + `<p class="titre-officiel-court"><b>${isEn ? 'Official title:' : 'Titre officiel, en anglais :'}</b> ${officiel}</p>`;
+          })()}
           <div class="meta">${sponsorLabel} : ${b.sponsor || noSponsorLabel} · ${presentedOnLabel} ${presentedOnValue}</div>
         </div>
         <div class="bill-head-right">

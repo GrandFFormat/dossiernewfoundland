@@ -164,7 +164,7 @@ function resumeDe(leg, ses, num) {
   return {
     summary, summaryEn,
     summaryAiGenerated: true,
-    summarySource: 'texte officiel tel que déposé (anglais) ; résumé français écrit depuis le texte anglais',
+    summarySource: "texte officiel publié par la Chambre d'assemblée (anglais) ; résumé français écrit depuis le texte anglais",
     summaryGeneratedAt: entree('en')?.faitLe ?? entree('fr')?.faitLe ?? null,
   };
 }

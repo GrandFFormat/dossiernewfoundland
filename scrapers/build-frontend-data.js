@@ -90,6 +90,13 @@ function summaryToHtml(bill) {
 function main() {
   const data = JSON.parse(readFileSync(IN_PATH, 'utf-8'));
 
+  // « En bref » : une phrase par projet, écrite par scrapers/nl-enbref.js, qui prend la place du
+  // titre officiel sur la carte. Lue ici plutôt que versée dans bills.json, comme DossierTexas le
+  // fait (scripts/build-section-pages.js) : la liste de champs ci-dessous est explicite, donc un
+  // champ ajouté à bills.json n'atteindrait jamais la page. Un seul point de contact, et pas de
+  // décalage d'un passage du robot.
+  const enBref = existsSync('data/bills-enbref.json') ? JSON.parse(readFileSync('data/bills-enbref.json', 'utf-8')) : {};
+
   const bills = data.bills.map((b) => ({
     id: b.id,
     num: b.num,
@@ -115,6 +122,7 @@ function main() {
     // sur ?pl=, et /projets-de-loi/3-43-1 ouvrait le premier « PL 3 » venu.
     legislature: b.legislature ?? null,
     introSession: b.introSession ?? null,
+    enBref: enBref[b.id] ?? null,
     // Omnibus (25 sept. 2026, scrapers/bill-summaries.js) : combien de lois et règlements le
     // projet touche, d'après sa liste officielle, et s'il est un omnibus. La liste elle-même
     // suit le résumé (chargé à l'ouverture de la carte).
