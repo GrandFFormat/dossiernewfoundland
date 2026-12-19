@@ -14,7 +14,6 @@
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, DIGEST_FROM,
 //   CRON_SECRET, PUBLIC_SITE_URL
 
-import { parse } from 'csv-parse/sync';
 import crypto from 'node:crypto';
 
 const CHALLENGE_TIERS = [500, 1000, 2500, 5000, 25000];
@@ -26,41 +25,27 @@ function unsubscribeToken(userId) {
   return `${userId}.${sig}`;
 }
 
-const CSV_URL = 'https://www.donneesquebec.ca/recherche/dataset/2bde70f9-15ff-455b-b3ea-c6e229b24074/resource/93c74b8c-51d1-49e6-9ab9-1f8d96dbd735/download/projets-de-loi.csv';
+// Les projets de loi viennent du site lui-même, /data/site/bills.json, comme api/_alertes-assemblee.js.
+// Avant le 18 déc. 2026 ce fichier téléchargeait le CSV des projets de loi DU QUÉBEC sur
+// donneesquebec.ca, hérité de DossierQuébec. Les identifiants des deux provinces ne se croisent
+// jamais (22 441 à 28 041 au Québec, 5 101 001 et plus ici), alors la recherche ne trouvait rien :
+// le courriel écrivait « #5101023 » au lieu du numéro et du titre. L'avis « ce projet est devenu
+// loi » ne partait jamais non plus, faute de connaître l'étape. Aucun projet québécois n'a pu
+// s'afficher dans un courriel de Terre-Neuve.
 
-const STEP_BY_CODE = {
-  presentation: 1,
-  depot_commission_consultation: 1,
-  adoption_principe: 2,
-  depot_commission_etude_detaillee: 3,
-  sanction: 5,
-};
-
-function cleanTitle(rawTitle) {
-  const match = rawTitle.match(/^\d+-\d+\s+PL\s+\d+\s+(.*)$/);
-  return (match ? match[1] : rawTitle).trim();
-}
-
-// Étape/num/titre par projet, depuis le CSV Données Québec (clé = Id).
-function computeCurrentBills(rows) {
-  const currentLeg = Math.max(...rows.map((r) => Number(r.No_legislature)));
-  const rowsCurrent = rows.filter((r) => Number(r.No_legislature) === currentLeg);
-  const byId = new Map();
-  for (const row of rowsCurrent) {
-    if (!byId.has(row.Id)) byId.set(row.Id, []);
-    byId.get(row.Id).push(row);
-  }
+// Étape, numéro et titre par projet, depuis /data/site/bills.json (clé = id).
+// Le titre français est une traduction non officielle quand il existe. Sinon on sert l'anglais, le
+// seul titre que la Chambre d'assemblée publie. L'étape vaut 5 pour un projet sanctionné, la
+// valeur que lit le test « devenu loi » plus bas.
+function computeCurrentBills(bills) {
   const result = new Map(); // billId -> { step, num, title }
-  for (const [id, group] of byId) {
-    let bestStep = 0;
-    for (const row of group) {
-      const s = STEP_BY_CODE[row.Derniere_etape_franchie] ?? 0;
-      if (s > bestStep) bestStep = s;
-    }
-    result.set(Number(id), {
-      step: bestStep,
-      num: Number(group[0].Numero_projet_loi),
-      title: cleanTitle(group[0].Titre_projet_loi),
+  for (const b of bills ?? []) {
+    const id = Number(b.id);
+    if (!Number.isFinite(id)) continue;
+    result.set(id, {
+      step: b.status === 'sanctionne' ? 5 : (Number(b.step) || 0),
+      num: Number(b.num),
+      title: b.title || b.titleEn || ('#' + id),
     });
   }
   return result;
@@ -169,8 +154,11 @@ export default async function handler(req, res) {
     );
     if (counts.size === 0) return res.status(200).json({ ok: true, emailsSent: 0, reason: 'no flags' });
 
-    const csv = await (await fetch(CSV_URL)).text();
-    const billInfo = computeCurrentBills(parse(csv, { columns: true, skip_empty_lines: true }));
+    const siteData = (process.env.PUBLIC_SITE_URL || 'https://dossiernewfoundland.ca').replace(/\/+$/, '');
+    // Doux : si le fichier ne répond pas, le digest part quand même, avec « #id » faute de titre.
+    const lois = await fetch(siteData + '/data/site/bills.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const billInfo = computeCurrentBills(Array.isArray(lois) ? lois : lois && lois.bills);
 
     const campaignRows = await supaFetch('/rest/v1/nl_bill_campaign?select=bill_id,last_count,threshold,escalation_pending,terminal_notified');
     const campaign = new Map(campaignRows.map((r) => [Number(r.bill_id), r]));
