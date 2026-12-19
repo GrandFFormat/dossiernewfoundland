@@ -4802,12 +4802,17 @@ function ligneProjetAccueil(b, ouvert){
   const jour = (iso) => { const [a, m, j] = String(iso).split('-').map(Number); return new Date(a, m - 1, j).toLocaleDateString(isEn ? 'en-CA' : 'fr-CA', { day:'numeric', month:'short', year:'numeric' }); };
   const fiche = b.legislature && b.introSession ? `/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}${paramLangue(true)}` : `/projets-de-loi?pl=${encodeURIComponent(b.num)}${paramLangue(false)}`;
   const resume = (isEn ? b.enClairEn : null) || b.enClair;
+  // « En bref » (18 déc. 2026) : la phrase claire prend la place du titre dans la rangée repliée.
+  // Le titre officiel réapparaît dans le corps, sous le résumé : c'est le seul que la Chambre
+  // d'assemblée publie. Un projet sans phrase garde son titre dans la rangée.
+  const court = b.enBref && (isEn ? b.enBref.en : b.enBref.fr);
   const v = b.dernierVote;
   return `<details class="nb-ligne"${ouvert ? ' open' : ''}>
-    <summary><span class="nb-ligne-num">${isEn ? 'No.' : 'N°'} ${esc(String(b.num))}</span><span class="nb-ligne-titre">${esc(isEn ? (b.titleEn || b.title) : b.title)}</span><span class="nb-ligne-etape nb-ligne-${genre}">${etiquette}</span><svg class="nb-ligne-fleche" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
+    <summary><span class="nb-ligne-num">${isEn ? 'No.' : 'N°'} ${esc(String(b.num))}</span><span class="nb-ligne-titre">${court ? `<span class="enbref-tag">${isEn ? 'In short' : 'En bref'} · </span>` : ''}${esc(court || (isEn ? (b.titleEn || b.title) : b.title))}</span><span class="nb-ligne-etape nb-ligne-${genre}">${etiquette}</span><svg class="nb-ligne-fleche" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
     <div class="nb-ligne-corps">
-      <div><div class="nb-ligne-sur">${isEn ? 'Plain language' : 'En clair'}</div><p>${resume ? esc(resume) : (isEn ? 'No plain-language summary yet: the official text, on assembly.nl.ca, is the reference.' : 'Pas encore de résumé en langage clair : le texte officiel, sur assembly.nl.ca, fait foi.')}</p></div>
+      ${court ? `<div class="titre-officiel-court"><b>${isEn ? 'Official title:' : 'Titre officiel, en anglais :'}</b> ${esc(b.titleEn || b.title)}</div>` : '<div></div>'}
       <div class="nb-ligne-meta">${b.presentedOn ? `<div>${isEn ? 'Introduced' : 'Dépôt'} · ${jour(b.presentedOn)}</div>` : ''}${v ? `<div>${isEn ? 'Last vote' : 'Dernier vote'} · <b>${v.pour} ${isEn ? 'yea' : 'pour'} · ${v.contre} ${isEn ? 'nay' : 'contre'}</b></div>` : ''}<a href="${fiche}">${isEn ? 'Open the bill →' : 'Ouvrir la fiche →'}</a></div>
+      <div class="nb-ligne-clair"><div class="nb-ligne-sur">${isEn ? 'Plain language' : 'En clair'}</div><p>${resume ? esc(resume) : (isEn ? 'No plain-language summary yet: the official text, on assembly.nl.ca, is the reference.' : 'Pas encore de résumé en langage clair : le texte officiel, sur assembly.nl.ca, fait foi.')}</p></div>
     </div>
   </details>`;
 }
@@ -5169,7 +5174,16 @@ async function renderChallenged(){
           <span class="ch-num">${numLabel}</span>
           ${badge}
         </div>
-        <div class="ch-title">${title}</div>
+        ${(() => {
+          // « En bref » (18 déc. 2026) : la phrase claire prend la place du titre, comme sur la
+          // grande carte du projet. Le titre officiel passe dessous, en petit : il reste la seule
+          // chose que la Chambre d'assemblée publie, le français du site est une traduction.
+          // Un projet sans phrase (n° 33, 37, 44) garde son titre seul.
+          const court = b.enBref && (isEn ? b.enBref.en : b.enBref.fr);
+          if (!court) return `<div class="ch-title">${title}</div>`;
+          return `<div class="ch-title ch-enbref"><span class="enbref-tag">${isEn ? 'In short' : 'En bref'} · </span>${court}</div>`
+            + `<div class="titre-officiel-court"><b>${isEn ? 'Official title:' : 'Titre officiel, en anglais :'}</b> ${b.titleEn || title}</div>`;
+        })()}
         ${petition}
         <div class="ch-stage">${stageLabel}</div>
         ${demandBtn}

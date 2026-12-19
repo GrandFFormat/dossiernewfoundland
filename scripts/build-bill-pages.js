@@ -206,7 +206,7 @@ export function construirePagesProjets() {
 <h2>${echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${titreFr}`)}</h2>
 <p>${etape}${ligneParrain}</p>
 ${en ? resumePageEn : resumePage}
-${lobbyEcrit(b.id, en)}<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the House of Assembly website (assembly.nl.ca)' : 'Le projet de loi sur le site de l’Chambre d\'assemblée (assembly.nl.ca)'}</a></p>
+${lobbyEcrit(b.id, en)}<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the House of Assembly website (assembly.nl.ca)' : 'Le projet de loi sur le site de la Chambre d\'assemblée (assembly.nl.ca)'}</a></p>
 </article></div>`;
     };
     remplacer(/<div id="billsList"><\/div>/, fiche(false));

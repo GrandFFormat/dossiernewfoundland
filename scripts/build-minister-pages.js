@@ -175,7 +175,7 @@ export function construirePagesMinistres() {
         : `<p><b class="presence-pastille presence-avenir">${deux('À venir', 'Coming')}</b> ${deux('Aucun vote nominal encore pour cette personne.', 'No recorded division yet for this person.')}</p>`}
 
       ${mandats || passees ? `<h2>${deux('Historique', 'History')}</h2>` : ''}
-      <p>${mandats ? deux(mandats === 1 ? 'Premier mandat à l’Chambre d\'assemblée.' : `${mandats}e mandat à l’Chambre d\'assemblée.`, mandats === 1 ? 'First term in the House of Assembly.' : `Term no. ${mandats} in the House of Assembly.`) : ''}${passees ? ` ${deux(`Présence aux votes de la ${historique.courante - 1}e législature : ${esc(passees.rate ?? '')} %.`, `Attendance in the previous Legislature: ${esc(passees.rate ?? '')}%.`)}` : ''}</p>
+      <p>${mandats ? deux(mandats === 1 ? 'Premier mandat à la Chambre d\'assemblée.' : `${mandats}e mandat à la Chambre d\'assemblée.`, mandats === 1 ? 'First term in the House of Assembly.' : `Term no. ${mandats} in the House of Assembly.`) : ''}${passees ? ` ${deux(`Présence aux votes de la ${historique.courante - 1}e législature : ${esc(passees.rate ?? '')} %.`, `Attendance in the previous Legislature: ${esc(passees.rate ?? '')}%.`)}` : ''}</p>
 
       ${bioFr.length ? `<h2>${deux('Biographie', 'Biography')}</h2><p>${deux(esc(bioFr.join(' ')), esc(bioEn.join(' ')))}</p>` : ''}
 

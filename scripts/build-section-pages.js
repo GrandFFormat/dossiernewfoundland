@@ -158,9 +158,11 @@ function extraireDonnees() {
     // ⚠️ Volontairement ABSENT de `donnees` : commun/dq.js ne va le chercher que si l'agrégat
     // renvoie un projet dont la page n'a pas le titre. Une page où rien n'est challengé ne
     // paie rien.
+    // enBref (18 déc. 2026) : sans lui, seuls les 4 projets de l'accueil montraient leur phrase
+    // dans la bande des plus consultés. Les autres venaient d'ici et n'avaient que le titre.
     challengeBills: valeurs.bills.map((b) => ({
       id: b.id, num: b.num, title: b.title, titleEn: b.titleEn,
-      status: b.status, step: b.step, lastActivity: b.lastActivity,
+      status: b.status, step: b.step, lastActivity: b.lastActivity, enBref: b.enBref ?? null,
     })),
   };
   for (const [nom, valeur] of Object.entries(derives)) {
@@ -363,9 +365,15 @@ const slugDe = (b) => (b.legislature && b.introSession ? `${b.num}-${b.legislatu
 const projet = (b, en = false) => {
   const s = slugDe(b);
   const nom = en ? `Bill ${ht(b.num)}` : `Projet de loi n° ${ht(b.num)}`;
-  const titre = en ? (b.titleEn || b.title) : b.title;
+  // « En bref » (18 déc. 2026) : la phrase claire prend la place du titre, ici comme sur la carte
+  // du projet. Ce bloc est le HTML servi avant que le script arrive : sans ce changement, la page
+  // affichait le titre officiel une fraction de seconde, puis la phrase.
+  // Un projet sans phrase (n° 33, 37, 44) garde son titre.
+  const court = b.enBref && (en ? b.enBref.en : b.enBref.fr);
+  const titre = court || (en ? (b.titleEn || b.title) : b.title);
   const note = en ? (b.noteEn || b.note) : b.note;
-  return `<b>${s ? `<a href="${en ? '/en' : ''}/projets-de-loi/${s}">${nom}</a>` : nom}</b> — ${ht(titre)}${note ? ` <span class="pr-meta">· ${ht(note)}</span>` : ''}`;
+  const tag = court ? `<span class="enbref-tag">${en ? 'In short' : 'En bref'} · </span>` : '';
+  return `<b>${s ? `<a href="${en ? '/en' : ''}/projets-de-loi/${s}">${nom}</a>` : nom}</b> — ${tag}${ht(titre)}${note ? ` <span class="pr-meta">· ${ht(note)}</span>` : ''}`;
 };
 // Même normalisation que norm() dans commun/dq.js : c'est elle qui sépare les ministres du reste
 // de l'Assemblée.
@@ -406,7 +414,7 @@ function prerendus(valeurs, en = false) {
     nouvellesLois: nouvellesLois(valeurs.bills),
     apercuBills: bloc('apercuBills', en ? 'Recently active bills' : 'Projets de loi récemment actifs', bills.slice(0, 4).map((b) => projet(b, en)),
       `${source}${en ? ":" : " :"} ${ASSNAT}.`),
-    newsList: bloc('newsItems', en ? 'What’s new at the House of Assembly' : 'Quoi de neuf à l’Chambre d\'assemblée',
+    newsList: bloc('newsItems', en ? 'What’s new at the House of Assembly' : 'Quoi de neuf à la Chambre d\'assemblée',
       [...valeurs.newsItems].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 8)
         .map((n) => `<span class="pr-meta">${ht((en ? n.labelEn : n.label) || d(n.date))} —</span> ${ht(en ? (n.textEn || n.text) : n.text)}`),
       `${source}${en ? ":" : " :"} ${ASSNAT}.`),

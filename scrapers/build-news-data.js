@@ -67,7 +67,7 @@ function main() {
   };
   const sujet = (t, langue) => {
     const debut = langue === 'fr'
-      ? /^que (?:(?:l’Chambre d'assemblée|la Chambre)\s+exhorte le gouvernement(?: du Nouveau[- ]Brunswick)?\s+(?:à|d’|de)\s*:?\s*)?/i
+      ? /^que (?:(?:la Chambre d'assemblée|la Chambre)\s+exhorte le gouvernement(?: du Nouveau[- ]Brunswick)?\s+(?:à|d’|de)\s*:?\s*)?/i
       : /^that (?:(?:the House of Assembly|this House)\s+urges? the Government(?: of Newfoundland and Labrador)?\s+to\s*:?\s*)?/i;
     const mots = String(t || '').replace(debut, '').replace(/^[•\s:]+/, '').split(/\s+/).filter(Boolean);
     if (!mots.length) return '';
