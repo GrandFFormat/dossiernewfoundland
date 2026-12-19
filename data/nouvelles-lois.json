@@ -508,20 +508,27 @@
    "chapitre": "SNL 2026, c. 18",
    "fr": {
     "titre": "Acheter son alcool directement d’un producteur d’ailleurs",
-    "texte": "Un producteur d’un territoire réciproque pourra vendre son alcool directement aux particuliers d’ici, après autorisation de la société des alcools. Il devra payer une majoration et déclarer ses ventes, sous peine de voir son autorisation révoquée. La société des alcools devra tenir sur son site une liste à jour des territoires et des producteurs autorisés."
+    "texte": "Un producteur d’un territoire réciproque peut vendre son alcool directement aux particuliers d’ici, après autorisation de la société des alcools. Il doit payer une majoration et déclarer ses ventes, sous peine de voir son autorisation révoquée. La société des alcools doit tenir sur son site une liste à jour des territoires et des producteurs autorisés."
    },
    "en": {
     "titre": "Buying liquor straight from a producer elsewhere",
-    "texte": "A producer in a reciprocal jurisdiction will be able to sell liquor directly to people here, once the liquor corporation authorizes it. They will have to pay a markup and file sales returns, or lose the authorization. The liquor corporation will have to keep an up-to-date list of reciprocal jurisdictions and authorized producers on its website."
+    "texte": "A producer in a reciprocal jurisdiction can sell liquor directly to people here, once the liquor corporation authorizes it. They must pay a markup and file sales returns, or lose the authorization. The liquor corporation must keep an up-to-date list of reciprocal jurisdictions and authorized producers on its website."
    },
    "etapes": [
     {
-     "date": null,
-     "fr": "le gouvernement fixera la date par proclamation",
-     "en": "government will set the date by proclamation"
+     "date": "2026-07-22",
+     "fr": "la vente directe est permise, par proclamation parue dans la Gazette",
+     "en": "direct sales are allowed, by proclamation published in the Gazette"
     }
    ],
-   "source": "https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2620.htm"
+   "source": "https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2620.htm",
+   "sources": [
+    {
+     "url": "https://www.gov.nl.ca/gs/files/NLG20260722-EXTRA.pdf",
+     "fr": "La proclamation, Gazette extraordinaire du 22 juillet 2026 (NLR 35/26, décret 2026-139)",
+     "en": "The proclamation, Extraordinary Gazette of July 22, 2026 (NLR 35/26, O.C. 2026-139)"
+    }
+   ]
   },
   {
    "num": "21",
@@ -695,7 +702,8 @@
      "fr": "Texte officiel très long : le résumé porte sur son début.",
      "en": "Very long official text: the summary covers its opening part."
     }
-   ]
+   ],
+   "chapitre": "SNL 2026, c. C-17.2"
   },
   {
    "num": "28",
@@ -750,7 +758,8 @@
      "fr": "Texte officiel très long : le résumé porte sur son début.",
      "en": "Very long official text: the summary covers its opening part."
     }
-   ]
+   ],
+   "chapitre": "SNL 2026, c. C-14.01"
   },
   {
    "num": "30",
@@ -911,21 +920,28 @@
    "sanction": "2026-11-26",
    "chapitre": "SNL 2026, c. 27",
    "fr": {
-    "titre": "La loi sur les maisons à problèmes est retouchée avant son entrée en vigueur",
-    "texte": "La loi modifie la Loi sur la sécurité des collectivités et des quartiers. Elle ajoute les définitions d’organisation criminelle, de gang et de traite de personnes. Elle exige la nomination d’un directeur qui peut nommer des enquêteurs ayant le statut d’agent de la paix. Les amendes minimales disparaissent et un avis aux autorités de protection de l’enfance devient obligatoire."
+    "titre": "Une loi de 2007 jamais entrée en vigueur se fait modifier",
+    "texte": "La Loi sur la sécurité des collectivités et des quartiers a été sanctionnée en 2007 et n’a jamais été proclamée depuis. La province vient quand même de la modifier. Les définitions d’organisation criminelle, de gang et de traite de personnes s’ajoutent, un directeur devra être nommé et les amendes minimales disparaissent. Tout cela attend la même proclamation que la loi de 2007."
    },
    "en": {
-    "titre": "The problem-property law is amended before it takes effect",
-    "texte": "The Act amends the Safer Communities and Neighbourhoods Act. It adds definitions of criminal organization, gang and human trafficking. It requires a director who can appoint investigators with peace officer status. Minimum fines are removed and notice to child and adult protection authorities becomes mandatory."
+    "titre": "A 2007 Act that never came into force gets amended",
+    "texte": "The Safer Communities and Neighbourhoods Act was assented to in 2007 and has never been proclaimed since. The province has just amended it anyway. Definitions of criminal organization, gang and human trafficking are added, a director will have to be appointed and minimum fines are removed. All of it waits on the same proclamation as the 2007 Act."
    },
    "etapes": [
     {
      "date": null,
-     "fr": "la date sera celle où la Loi sur la sécurité des collectivités et des quartiers entrera en vigueur",
-     "en": "the date will be the one the Safer Communities and Neighbourhoods Act comes into force"
+     "fr": "la date sera celle où la loi de 2007 sera enfin proclamée. Rien ne l’annonce",
+     "en": "the date will be whenever the 2007 Act is finally proclaimed. Nothing announces it"
     }
    ],
-   "source": "https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2639.htm"
+   "source": "https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2639.htm",
+   "sources": [
+    {
+     "url": "https://www.assembly.nl.ca/legislation/sr/tablestatutes/tableofpublicstatutes_s05-1.htm",
+     "fr": "La loi de 2007 est inscrite « not in force » à la table des lois publiques",
+     "en": "The 2007 Act is listed “not in force” in the Table of Public Statutes"
+    }
+   ]
   },
   {
    "num": "40",
