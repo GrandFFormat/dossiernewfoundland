@@ -1,22 +1,22 @@
 :root{
-  --nb-bleu:#a85512;
-  --nb-bleu-fonce:#8a440d;
+  --nb-bleu:#0033a0;
+  --nb-bleu-fonce:#00226b;
   --nb-bleu-nuit:#243746;
-  --nb-rouge:#c2410c;   /* l'accent VIF : mot-symbole, bouton principal, bande des chiffres.
+  --nb-rouge:#e4002b;   /* l'accent VIF : mot-symbole, bouton principal, bande des chiffres.
                            Dérivé, pas officiel. Blanc dessus 5,18 ✓ · sur crème 4,63 ✓.
                            PAS le rouge officiel #ed3626 ici : c'est la couleur de DossierOntario,
                            et elle tomberait justement sur ce qu'on voit en premier. */
   /* Le rouge quand il sert d’ENCRE (un lien, un chiffre, un filet) et non de fond plein : les
      deux usages ne peuvent pas partager un jeton, puisqu’en thème sombre l’encre doit
      s’éclaircir et le fond rester profond. */
-  --nb-rouge-encre:var(--nb-rouge);
+  --nb-rouge-encre:#dc002a;   /* ENCRE : un cran sous l'aplat, 4,6 sur le gris du site */
   /* Deux jetons que dq.css appelle sans que personne ne les définisse — il tombait sur ses
      replis #5B6570 et #fff, les mêmes dans les deux thèmes. */
   --muted:var(--slate);
   --bg:var(--card);
-  --nb-rouge-fonce:#9c4a0e;   /* le survol de l'accent vif (6,18 sur blanc) */
-  --nb-jaune:#f78e43;   /* OFFICIEL, Pantone 715 C — l'aplat qui appelle à l'action, encre noire dessus (7,02) */
-  --nb-surligne:#fde3c9;   /* le surligneur et la sélection */
+  --nb-rouge-fonce:#9a001c;   /* le survol de l'accent vif (6,18 sur blanc) */
+  --nb-jaune:#ffd100;   /* OFFICIEL, Pantone 715 C — l'aplat qui appelle à l'action, encre noire dessus (7,02) */
+  --nb-surligne:#e8eefb;   /* le surligneur et la sélection */
   --nb-filet:rgba(29,31,32,.16);
   --nb-titre:'Barlow Condensed', system-ui, sans-serif;
   /* T.-N.-L. : les emblèmes albertains (fleur de lys franco-albertaine, rose sauvage, Rocheuses)
@@ -59,14 +59,14 @@
   --slate:#5d5d60;
   --sur-clair:#243746;   /* le texte sur le « jaune » (bleu pâle en français) : bleu nuit */
   --sur-fonce:#ffffff;
-  --gold:#a85512;
-  --gold-soft:#f9e6d6;
-  --gold-bg:#a85512;
-  --gold-hover:#8a440d;
-  --gold-pale:#e8bd92;
-  --gold-paler:#f9e6d6;
+  --gold:#0033a0;
+  --gold-soft:#e8eefb;
+  --gold-bg:#0033a0;
+  --gold-hover:#00226b;
+  --gold-pale:#b9c8ee;
+  --gold-paler:#e8eefb;
   --ink-bg:#243746;
-  --yellow:#fdecdc;
+  --yellow:#e8eefb;
   --green:#2f7d2e;
   --green-soft:#dcf0db;
   --red:#ed3626;
@@ -87,14 +87,14 @@ html[data-theme="dark"]{
   --line:#f1f1f3;
   --line-soft:#2e3f4d;
   --slate:#9a9ea8;
-  --gold:#f9ae5f;
+  --gold:#a9c0ff;
   --gold-soft:#3a2a18;
-  --gold-bg:#a85512;
-  --gold-hover:#8a440d;
-  --gold-pale:#e8bd92;
-  --gold-paler:#f9e6d6;
+  --gold-bg:#0033a0;
+  --gold-hover:#00226b;
+  --gold-pale:#b9c8ee;
+  --gold-paler:#e8eefb;
   --ink-bg:#243746;
-  --yellow:#fdecdc;
+  --yellow:#e8eefb;
   --green:#7dd37a;
   --green-soft:#17351a;
   --red:#ff9a8c;
@@ -108,11 +108,11 @@ html[data-theme="dark"]{
 html[data-theme="dark"] .band-yellow{
   --ink:#1d1f20; --ink-2:#424244; --line:#1d1f20; --line-soft:#e1e1e4;
   --slate:#5d5d60; --card:#ffffff; --paper:#f2f2f3; --paper-2:#f8f8f9;
-  --gold:#a85512; --gold-soft:#f9e6d6;
+  --gold:#0033a0; --gold-soft:#e8eefb;
   --green:#2f7d2e; --green-soft:#dcf0db; --red:#ed3626; --red-soft:#fde0dd;
   --nb-filet:rgba(29,31,32,.16);
 }
-html[data-theme="dark"] .band-blue{ --slate:#c3ccd4; --gold:#e8bd92; }
+html[data-theme="dark"] .band-blue{ --slate:#c3ccd4; --gold:#b9c8ee; }
 
 /* ---------- 3. LES FILETS ---------- */
 /* ==== FILETS : début (généré par scripts/nb-filets.js, ne pas modifier à la main) ==== */
@@ -439,7 +439,7 @@ nav.tabs a, .nav-villes{padding:6px 5px;}
 @media (max-width:900px){ #view-apercu .hero-manifesto p{font-size:19px;} }
 /* Ce que le site cherche à faire, surligné au marqueur jaune (Martin, 8 nov. 2026). */
 #view-apercu .hero-manifesto p b{font-weight:700; color:var(--nb-bleu-nuit); background:linear-gradient(transparent 12%, var(--nb-surligne) 12%, var(--nb-surligne) 92%, transparent 92%); padding:0 3px; -webkit-box-decoration-break:clone; box-decoration-break:clone;}
-/* Le bouton principal du héros (18 déc. 2026, Martin : l'orange brique #c2410c était « laid »).
+/* Le bouton principal du héros (18 déc. 2026, Martin : l'orange brique #e4002b était « laid »).
    Il prend maintenant #ffa400, l'orange doré du trident de commun/trident-nl.svg, le triangle
    posé juste à sa gauche dans le même héros. L'encre passe au bleu nuit : du blanc sur cet
    orange tomberait à 2,1:1, illisible, alors que le bleu nuit donne 7:1.
@@ -598,6 +598,8 @@ html[data-theme="dark"] #view-apercu .ch-stage{background:#3a2a18; color:#c3ccd4
 .nb-boite{position:relative; overflow:hidden; padding:24px; color:#fff; border:0; box-shadow:none;}
 .nb-boite.promo-accueil{background:var(--nb-bleu);}
 .nb-boite.nb-commandite{background:var(--nb-rouge);}
+/* Sur l'aplat rouge, l'etiquette passe au blanc : le jaune du drapeau n'y donnait que 3,3. */
+.nb-boite.nb-commandite .promo-sur{color:#fff;}
 /* Le symbole en or, coupé par le coin de la boîte bleue. */
 .nb-boite.promo-accueil::after{content:''; position:absolute; top:-30px; right:-30px; width:120px; height:120px; background:var(--nb-boite-couleur); -webkit-mask:var(--nb-boite-symbole) center / contain no-repeat; mask:var(--nb-boite-symbole) center / contain no-repeat;}
 .nb-boite .promo-sur{position:relative; z-index:1; margin:0 0 6px; font-family:'Barlow',system-ui,sans-serif; font-weight:600; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--nb-jaune);}
@@ -677,7 +679,7 @@ html[data-theme="dark"] #band-mission .compare-col.compare-nous{border-left-colo
 .nb-ligne > summary::-webkit-details-marker{display:none;}
 .nb-ligne-num{font-family:var(--nb-titre); font-weight:600; font-size:24px; color:var(--nb-bleu); white-space:nowrap;}
 .nb-ligne-titre{font-size:16px; font-weight:500; line-height:1.45; color:var(--ink);}
-.nb-ligne-etape{font-size:11px; padding:3px 10px; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; background:#f9e6d6; color:#8a440d;}
+.nb-ligne-etape{font-size:11px; padding:3px 10px; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; background:#e8eefb; color:#00226b;}
 .nb-ligne-etape sup{font-size:.75em; line-height:0; text-transform:none;}
 .nb-ligne-sanctionne{background:#1d1f20; color:#fff;}
 .nb-ligne-arret{background:#fbe6ee; color:#9c2049;}
@@ -750,7 +752,7 @@ html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
 .lang-drapeaux:hover .lg{color:var(--gold);}
 
 /* ---------- LE DESIGN ANGLAIS : LE DRAPEAU DU NOUVEAU-BRUNSWICK (Martin, 9 nov. 2026) ----------
-   ALBERTA : l'anglais prend le bleu (#a85512) et l'or (#f78e43) officiels du drapeau de
+   ALBERTA : l'anglais prend le bleu (#0033a0) et l'or (#ffd100) officiels du drapeau de
    l'Alberta ; les jetons --nb-rouge* portent aussi le bleu. Tout passe par html[lang="en"], que dq.js
    tient à jour. Les jetons --nb-bleu* gardent leur nom : ici, ils portent le rouge. */
 html[lang="en"]{
@@ -764,46 +766,46 @@ html[lang="en"]{
   --nb-hero-embleme:url('/commun/trident-nl.svg');
   --nb-hero-l:370px;  --nb-hero-ratio:1.237;   /* le trident : 24494 × 19800 */
   --nb-hero-x:-45px;  --nb-hero-y:-54px;
-  --nb-rouge-encre:#a85512;
-  --nb-bleu:#a85512;
-  --nb-bleu-fonce:#8a440d;
+  --nb-rouge-encre:#0033a0;
+  --nb-bleu:#0033a0;
+  --nb-bleu-fonce:#00226b;
   --nb-bleu-nuit:#243746;
-  --nb-rouge:#c2410c;
-  --nb-rouge-fonce:#9c4a0e;
-  --nb-jaune:#f78e43;
-  --yellow:#f78e43;
+  --nb-rouge:#e4002b;
+  --nb-rouge-fonce:#9a001c;
+  --nb-jaune:#ffd100;
+  --yellow:#ffd100;
   --sur-clair:#1d1f20;
-  --gold:#a85512;
-  --gold-soft:#f9e6d6;
-  --gold-bg:#a85512;
-  --gold-hover:#8a440d;
-  --gold-pale:#e8bd92;
-  --gold-paler:#f9e6d6;
+  --gold:#0033a0;
+  --gold-soft:#e8eefb;
+  --gold-bg:#0033a0;
+  --gold-hover:#00226b;
+  --gold-pale:#b9c8ee;
+  --gold-paler:#e8eefb;
   --ink-bg:#243746;
-  --nb-surligne:#f78e43;
+  --nb-surligne:#ffd100;
   --nb-hero-symbole:none;
   --nb-hero-couleur:#ffffff;
   --nb-boite-symbole:none;
   --nb-boite-couleur:#ffffff;
 }
 html[lang="en"][data-theme="dark"]{
-  --nb-rouge-encre:#f9ae5f;
+  --nb-rouge-encre:#ff8a9b;
   --paper:#232425;
   --paper-2:#2a2b2d;
   --card:#323336;
   --line-soft:#46484b;
   --slate:#a6a8ab;
   --nb-filet:rgba(255,255,255,.18);
-  --gold:#f9ae5f;
+  --gold:#a9c0ff;
   --gold-soft:#44464a;
-  --gold-bg:#a85512;
-  --gold-hover:#8a440d;
+  --gold-bg:#0033a0;
+  --gold-hover:#00226b;
   --ink-bg:#1c1d1f;
   --nb-bleu-nuit:#1c1d1f;
   --red-soft:#14295e;
 }
-html[lang="en"][data-theme="dark"] .band-yellow{--gold:#a85512; --gold-soft:#f9e6d6;}
-html[lang="en"][data-theme="dark"] .band-blue{--gold:#f78e43;}
+html[lang="en"][data-theme="dark"] .band-yellow{--gold:#0033a0; --gold-soft:#e8eefb;}
+html[lang="en"][data-theme="dark"] .band-blue{--gold:#ffd100;}
 
 /* Le lien LinkedIn, sous le mot de Martin. */
 .createur-lien{margin:18px 0 0;}
@@ -827,19 +829,19 @@ html[lang="en"] #view-apercu .stat-cell span{color:#fff;}
 
 /* Le bandeau d'état : jaune pâle, texte rouge foncé. */
 html[lang="en"] #view-apercu .calendar-box.nb-etat,
-html[lang="en"] #view-apercu .calendar-box.nb-etat .status{color:#8a440d;}
+html[lang="en"] #view-apercu .calendar-box.nb-etat .status{color:#00226b;}
 html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat{background:#44464a;}
 html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat,
 html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat .status{color:#f0f0f1;}
 
 /* Les étapes des projets récents : pastille jaune pâle. */
-html[lang="en"] .nb-ligne-etape{background:#f9e6d6; color:#8a440d;}
+html[lang="en"] .nb-ligne-etape{background:#e8eefb; color:#00226b;}
 html[lang="en"] .nb-ligne-sanctionne{background:#1d1f20; color:#fff;}
 
 /* Les deux boîtes : la commandite en or. */
 html[lang="en"] .nb-boite.promo-accueil .promo-compte .account-btn{background:transparent;}
 html[lang="en"] .nb-boite.nb-commandite{background:var(--nb-jaune); color:#1d1f20;}
-html[lang="en"] .nb-boite.nb-commandite .promo-sur{color:#8a440d;}
+html[lang="en"] .nb-boite.nb-commandite .promo-sur{color:#00226b;}
 html[lang="en"] .nb-boite.nb-commandite h2,
 html[lang="en"] .nb-boite.nb-commandite .promo-texte,
 html[lang="en"] .nb-commandite-villes{color:#1d1f20;}
