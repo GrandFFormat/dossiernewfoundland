@@ -49,6 +49,47 @@ async function sessions() {
   return liste;
 }
 
+/**
+ * Le chapitre de la loi, colonne « Act », remis d'aplomb.
+ *
+ * Le greffe ecrit cette colonne a la main et elle arrive de trois facons : « c.D-24.1 » (la
+ * bonne), « r-10.001 » (sans prefixe, en minuscules) et « c.17.2 » (la LETTRE MANQUE). Le
+ * dernier cas est le piege : un chapitre annuel est un entier simple (c.1, c.18), alors un
+ * numero a decimale sans lettre est forcement un chapitre alphanumerique ampute.
+ *
+ * La lettre se retrouve : c'est l'initiale du titre anglais de la loi. Verifie le 18 dec. 2026
+ * sur les 7 chapitres alphanumeriques de la 51e ou la source donne la lettre, 7 fois juste. Les
+ * 2 lettres ainsi deduites (C-17.2 pour Civil Forfeiture Act, C-14.01 pour Cities Act) sont
+ * celles que le tableau officiel Progress of Bills porte par ailleurs.
+ *
+ * Rend { loi, loiBrut } : loiBrut n'est rempli que si la valeur a ete touchee, pour qu'on voie
+ * toujours ce que la source disait vraiment.
+ */
+function chapitreDe(brut, titreEn) {
+  const v = String(brut ?? '').trim();
+  if (!v) return { loi: null, loiBrut: null };
+  // Le « c » de chapitre ne se retire que s'il est suivi d'un point ou d'une espace, sinon
+  // « C-17.2 » perdrait sa propre lettre, prise pour le prefixe.
+  const corps = v.replace(/^c[.\s]\s*/i, '');
+  let net = null;
+  if (/^[A-Za-z]-[0-9.]+$/.test(corps)) {
+    net = `c.${corps[0].toUpperCase()}${corps.slice(1)}`;      // casse seulement
+  } else if (/^\d+$/.test(corps)) {
+    net = `c.${corps}`;                                        // chapitre annuel, entier simple
+  } else if (/^\d+\.\d+$/.test(corps)) {
+    const nom = String(titreEn ?? '').trim();
+    const lettre = nom[0];
+    // Sans titre lisible, ou si la colonne donne une formule du genre « An Act To Amend... »,
+    // on ne devine rien : mieux vaut aucun chapitre qu'un faux. La colonne « Bill » donne bien
+    // le nom court aujourd'hui (« Cities Act »), mais le jour ou elle changerait de forme on
+    // s'arrete plutot que d'inventer une lettre.
+    if (!lettre || !/[A-Za-z]/.test(lettre) || /^an act\b/i.test(nom)) return { loi: null, loiBrut: v };
+    net = `c.${lettre.toUpperCase()}-${corps}`;
+  }
+  if (!net) return { loi: null, loiBrut: v };                  // forme inconnue : on ne garde rien
+  return { loi: net, loiBrut: net === v ? null : v };
+}
+
 /** Les cellules d'une ligne, en HTML, ou null si le bloc n'est pas une ligne de projet. */
 function cellulesDe(bloc) {
   const cells = [...bloc.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((c) => c[1]);
@@ -120,7 +161,7 @@ async function recolte(ses, sessionCourante) {
       lastActivity: datees[datees.length - 1] ?? null,
       dates,
       datesBrutes: Object.keys(datesBrutes).length ? datesBrutes : null,
-      loi: texte(cells[8]) || null,
+      ...chapitreDe(texte(cells[8]), titleEn),
       amende,
       amendeBrut: amende === null && amendeBrut ? amendeBrut : null,
       projetArgent: null,
