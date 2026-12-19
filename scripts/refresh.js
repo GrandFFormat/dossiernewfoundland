@@ -64,6 +64,15 @@ const SCRAPERS = [
   // produit (data/bills-enbref.json) et pose enBref sur chaque projet de la page.
   // Doux, comme les résumés : une panne de l'API laisse les cartes afficher le titre officiel.
   ['« En bref » des projets qui n’en ont pas', ['scrapers/nl-enbref.js'], { soft: true }],
+  // LA VEILLE DES PROCLAMATIONS (19 déc. 2026). Onze lois sanctionnées attendent un décret qui
+  // peut tomber n'importe quand : sans surveillance, la page « Loi + » annonce « Date à venir »
+  // pour une loi appliquée depuis des mois. C'est arrivé au projet de loi 20, proclamé le
+  // 22 juillet et encore donné « à venir » chez nous cinq mois plus tard.
+  // Il ne lit que data/nouvelles-lois.json et le registre des règlements. Il n'écrit QUE son
+  // propre fichier : jamais les cartes, qui sont à la main et qu'une proclamation par morceaux
+  // ne suffit pas à faire passer au vert. Aucun appel à l'IA, donc aucun coût.
+  // Doux : une panne du registre ne doit pas bloquer la publication du reste.
+  ['Veille : proclamations (registre des règlements, assembly.nl.ca)', ['scrapers/proclamations.js'], { soft: true }],
   ['Scrape : votes nominatifs (Hansard, assembly.nl.ca)', ['scrapers/votes.js']],
   ['Scrape : motions (source NON arretee, assembly.nl.ca) — CODE ALBERTAIN', ['scrapers/motions.js'], { soft: true }],
   // PAS DE LOBBYING ICI (17 déc. 2026). L'Alberta lit son registre des lobbyistes le lundi et affiche
