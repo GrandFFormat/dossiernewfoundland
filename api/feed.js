@@ -2,7 +2,7 @@
 // compte chaque lecture : un flux est du XML lu par des machines, Vercel Analytics ne le voit jamais.
 //
 // Le flux est PUBLIC : DossierNewfoundland n'a pas d'abonnement. (La version copiée de DossierQuébec
-// servait l'avis « flux réservé aux abonné·e·s » de DossierQuébec : retirée le 11 nov. 2026.)
+// servait l'avis « flux réservé aux abonné·e·s » de DossierNewfoundland : retirée le 11 nov. 2026.)
 //
 // Le XML est généré par scrapers/build-news-data.js dans api/feed-data.xml, un chemin que Vercel ne
 // sert pas, et embarqué ici par « includeFiles » (vercel.json).

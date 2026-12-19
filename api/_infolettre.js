@@ -14,8 +14,8 @@ import { estActive } from './_stripe.js';
 import { aUneSection, choisirVersion } from './_section-abonnes.js';
 
 // Les villes qui ont des courriels. Une ville s'ajoute ici le jour où son volet en produit.
-// « assemblee » (21 oct. 2026) n'est pas une ville : c'est l'infolettre mensuelle de DossierQuébec sur
-// l'Assemblée nationale (scripts/infolettre-assemblee.js), une seule sorte (mensuel), en français.
+// « assemblee » (21 oct. 2026) n'est pas une ville : c'est l'infolettre mensuelle de DossierNewfoundland sur
+// la Chambre d’assemblée (scripts/infolettre-assemblee.js), une seule sorte (mensuel), en français.
 // Même table, mêmes liens signés, même cron que les villes.
 export const ASSEMBLEE = 'assemblee';
 // Le code du site dans les deux tables d'infolettre, partagées par les 8 sites Dossier sur un seul
@@ -26,7 +26,7 @@ export const CODE_SITE = 'nl';
 // « Québec » et « Montréal », et api/infolettre.js la sert telle quelle au formulaire
 // d'inscription. Deux villes du Québec s'offraient donc en courriel sur un site de
 // Terre-Neuve. Vidées le 17 déc. 2026, comme au Manitoba le 4 déc.
-export const VILLES_INFOLETTRE = { [ASSEMBLEE]: "Chambre d'assemblée de Terre-Neuve-et-Labrador" };
+export const VILLES_INFOLETTRE = { [ASSEMBLEE]: "Chambre d’assemblée de Terre-Neuve-et-Labrador" };
 // Une ligne propre à une ville, affichée sous son nom partout où on s'inscrit. Vide ici : la
 // légende qui s'y trouvait parlait des procès-verbaux de Montréal.
 export const NOTES_INFOLETTRE = {};
@@ -41,7 +41,7 @@ const TYPES_PAR_VILLE = { [ASSEMBLEE]: ['mensuel'] };
 const sorteOfferte = (ville, type) => !TYPES_PAR_VILLE[ville] || TYPES_PAR_VILLE[ville].includes(type);
 // Le texte de la sorte « mensuel » de l'Assemblée (celui de TYPES_INFOLETTRE parle de la Ville).
 const TEXTES_ASSEMBLEE = {
-  nom: "L'infolettre de la Chambre d'assemblée de Terre-Neuve-et-Labrador",
+  nom: "L'infolettre de la Chambre d’assemblée de Terre-Neuve-et-Labrador",
   nomEn: 'The House of Assembly of Newfoundland and Labrador newsletter',
   quoi: 'Un courriel au début de chaque mois : les projets de loi, les votes, ce qui a bougé.',
   quoiEn: 'One email at the start of each month: the bills, the votes, what moved.',
@@ -229,7 +229,7 @@ export async function envoyerBienvenue(inscriptions) {
       messages.push({
         a: i.email,
         sujet: `Inscription confirmée — ${quoi}`,
-        html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#16191D;line-height:1.55"><h1 style="font-size:20px;color:#0B8A4B">📬 C'est confirmé</h1><p>Vous recevrez « ${echapper(quoi)} ». <strong>Le premier arrive ${echapper(quand)}.</strong></p><p style="font-size:13px;color:#5B6470">En attendant : <a href="${pageDe(i.ville)}" style="color:#0B8A4B">${i.ville === ASSEMBLEE ? "ce qui se passe à l'Assemblée nationale" : 'les décisions de la Ville'}</a>. <a href="${lienSigne('desinscrire', [i.id])}" style="color:#5B6470">Me désinscrire</a></p></div>`,
+        html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#16191D;line-height:1.55"><h1 style="font-size:20px;color:#0B8A4B">📬 C'est confirmé</h1><p>Vous recevrez « ${echapper(quoi)} ». <strong>Le premier arrive ${echapper(quand)}.</strong></p><p style="font-size:13px;color:#5B6470">En attendant : <a href="${pageDe(i.ville)}" style="color:#0B8A4B">${i.ville === ASSEMBLEE ? "ce qui se passe à la Chambre d’assemblée" : 'les décisions de la Ville'}</a>. <a href="${lienSigne('desinscrire', [i.id])}" style="color:#5B6470">Me désinscrire</a></p></div>`,
         desinscription: lienSigne('desinscrire', [i.id]),
       });
     }

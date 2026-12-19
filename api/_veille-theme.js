@@ -9,7 +9,7 @@
 //   - les votes nominaux sur ces projets de loi (/data/votes.json, champ billNum) ;
 //   - les consultations en commission sur ces projets (annoncées, ou séances tenues) et les mémoires
 //     déposés (api/consultations-data.json).
-// Seulement l'Assemblée nationale : rien de municipal derrière le paiement (conditions des Villes).
+// Seulement la Chambre d’assemblée : rien de municipal derrière le paiement (conditions des Villes).
 // Aucune IA : un projet de loi entre dans un thème par le ministère de son parrain, sinon par les
 // mots de son titre (THEMES, plus bas). Un projet sans thème trouvé n'apparaît nulle part.
 //
@@ -265,12 +265,12 @@ export function courrielVeille(sections, userId, { depuis, jusqua, essai = false
     ${s.note ? `<p style="margin:8px 0 0;font-size:14px">${echapper(s.note)}</p>` : ''}
   </div>`;
   const html = `<div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;color:#16191D;line-height:1.5">
-    <p style="margin:0;font-size:13px;color:#5B6570">DossierQuébec · Veille par thème</p>
-    <h1 style="margin:4px 0 0;font-size:22px">La semaine à l'Assemblée nationale</h1>
+    <p style="margin:0;font-size:13px;color:#5B6570">DossierNewfoundland · Veille par thème</p>
+    <h1 style="margin:4px 0 0;font-size:22px">La semaine à la Chambre d’assemblée</h1>
     <p style="margin:6px 0 0;font-size:14px;color:#5B6570">${essai ? 'Courriel d\'essai : les éléments les plus récents de chaque thème, pas seulement ceux de la semaine.' : `Du ${echapper(dateFr(depuis))} au ${echapper(dateFr(jusqua))}.`}</p>
     ${sections.map(cadre).join('')}
     <p style="margin:22px 0 0"><a href="${site()}/mon-dossier" style="display:inline-block;padding:9px 16px;background:#0B8A4B;color:#fff;border-radius:6px;text-decoration:none;font-weight:bold">Choisir mes thèmes</a></p>
-    <p style="margin:22px 0 0;font-size:12px;color:#5B6570">Un projet de loi entre dans un thème par le ministère qui le présente ou, pour les autres, par les mots de son titre ; un projet sans thème clair n'est classé nulle part. Les votes, les consultations et les mémoires suivent leur projet de loi. Les données viennent de l'Assemblée nationale (ses données ouvertes et son site). DossierQuébec est un site citoyen indépendant, sans lien avec l'Assemblée nationale.<br>
+    <p style="margin:22px 0 0;font-size:12px;color:#5B6570">Un projet de loi entre dans un thème par le ministère qui le présente ou, pour les autres, par les mots de son titre ; un projet sans thème clair n'est classé nulle part. Les votes, les consultations et les mémoires suivent leur projet de loi. Les données viennent de la Chambre d’assemblée (ses données ouvertes et son site). DossierNewfoundland est un site citoyen indépendant, sans lien avec la Chambre d’assemblée.<br>
     Vous recevez ce courriel parce que vous avez choisi ces thèmes avec votre abonnement. <a href="${echapper(desabonnement)}" style="color:#5B6570">Ne plus recevoir la veille par thème</a></p>
   </div>`;
   return { sujet, html, desabonnement, total };

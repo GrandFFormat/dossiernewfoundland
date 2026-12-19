@@ -3,7 +3,7 @@
 // partir les alertes PUIS l'infolettre (Vercel Hobby : 2 tâches planifiées et 12 fonctions au plus).
 //
 // Reprise de l'ancien api/alertes-projets.js (retiré le 27 sept. 2026, commit 2be7f8c), réduite à
-// l'Assemblée nationale : AUCUNE donnée municipale derrière le paiement (conditions des Villes).
+// la Chambre d’assemblée : AUCUNE donnée municipale derrière le paiement (conditions des Villes).
 // Pour chaque abonné·e actif (abonnements) qui n'a pas coupé ses alertes (alertes_preferences) :
 //   - un projet de loi suivi (dossiers_suivis, ville « assemblee », dossier_id « pl:<id> ») qui passe
 //     à une étape plus avancée ;
@@ -295,11 +295,11 @@ export function courriel(sections, userId, essai = false) {
   const desabonnement = `${site()}/api/unsubscribe?u=${userId}&s=${signature(userId)}`;
   const monDossier = `${site()}/mon-dossier`;
   const debut = `<div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;color:#16191D;line-height:1.5">
-    <p style="margin:0;font-size:13px;color:#5B6570">DossierQuébec · Alertes sur mesure</p>
-    <h1 style="margin:4px 0 0;font-size:22px">Du nouveau à l'Assemblée nationale</h1>
+    <p style="margin:0;font-size:13px;color:#5B6570">DossierNewfoundland · Alertes sur mesure</p>
+    <h1 style="margin:4px 0 0;font-size:22px">Du nouveau à la Chambre d’assemblée</h1>
     ${essai ? '<p style="margin:8px 0 0;padding:8px 10px;background:#FFF6D6;border-radius:6px;font-size:13px">Courriel d\'essai : il reprend les éléments les plus récents de chaque suivi, pas seulement les nouveautés.</p>' : ''}`;
   const fin = `<p style="margin:22px 0 0"><a href="${monDossier}" style="display:inline-block;padding:9px 16px;background:#0B8A4B;color:#fff;border-radius:6px;text-decoration:none;font-weight:bold">Voir Mon dossier</a></p>
-    <p style="margin:22px 0 0;font-size:12px;color:#5B6570">Les titres, les étapes et les votes viennent des données de l'Assemblée nationale (ses données ouvertes et son site), relues chaque matin. DossierQuébec est un site citoyen indépendant, sans lien avec l'Assemblée nationale.<br>
+    <p style="margin:22px 0 0;font-size:12px;color:#5B6570">Les titres, les étapes et les votes viennent des données de la Chambre d’assemblée (ses données ouvertes et son site), relues chaque matin. DossierNewfoundland est un site citoyen indépendant, sans lien avec la Chambre d’assemblée.<br>
     Vous recevez ce courriel parce que vous suivez ces projets de loi, mots-clés, élus ou organismes avec votre abonnement. <a href="${echapper(desabonnement)}" style="color:#5B6570">Ne plus recevoir ces alertes</a></p>
   </div>`;
   const cadre = (s) => `<div style="margin:26px 0 0;padding:14px 16px;border:1px solid #DDE2E7;border-left:4px solid #0B8A4B;border-radius:8px">

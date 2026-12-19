@@ -18,8 +18,8 @@
 //   → du JSON pour Mon dossier (septième outil, 21 oct. 2026, api/_organismes.js) : chercher parmi les
 //     auteurs de mémoires (au plus 20 résultats), ou les mémoires des organismes suivis (au plus 10).
 //
-// Seulement des données de l'Assemblée nationale (aucune donnée municipale : conditions des Villes).
-// Les fichiers viennent des données publiques du site lui-même (dossierquebec.ca/data/…), la source
+// Seulement des données de la Chambre d’assemblée (aucune donnée municipale : conditions des Villes).
+// Les fichiers viennent des données publiques du site lui-même (dossiernewfoundland.ca/data/…), la source
 // est rappelée dans le nom du fichier et dans la première colonne d'adresse.
 
 import { utilisateurDe, ligneAbonnement, estActive } from './_stripe.js';
