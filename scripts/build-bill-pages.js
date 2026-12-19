@@ -72,6 +72,12 @@ function lobbyEcrit(id, en) {   // eslint-disable-line no-unused-vars
 export function construirePagesProjets() {
   const modele = readFileSync(`${DOSSIER}.html`, 'utf8');
   const enDirect = JSON.parse(readFileSync('data/bills.json', 'utf8')).bills;
+  // « En bref » dans le HTML SERVI (19 déc. 2026). commun/dq.js dessinait déjà la phrase claire
+  // sur ces pages, mais seulement après le chargement : le HTML que Google lit portait le titre
+  // officiel seul. La fiche pré-rendue montre donc maintenant la même chose que l'écran, dans le
+  // même ordre, ce qui supprime aussi le saut du premier affichage.
+  // Indexé par b.id (5101020 = 51e législature, 1re session, projet 20), comme scrapers/nl-enbref.js.
+  const enbref = lire('data/bills-enbref.json', {});
   const archive = archiverLegislature(enDirect);
   // Les projets en direct d'abord, puis ceux des législatures archivées, chacun avec ses résumés.
   const lots = [{ bills: enDirect, resumes: lire('data/bills-resumes-fr.json', {}) }];
@@ -202,8 +208,18 @@ export function construirePagesProjets() {
       const p = lienParrain ? `<a href="${en ? '/en' : ''}${lienParrain}">${echapper(parrain)}</a>` : echapper(parrain);
       const etape = echapper(en ? etapeEn : etapeFr);
       const ligneParrain = parrain ? `${etape ? ' · ' : ''}${en ? 'Sponsor: ' : 'Parrain : '}${p}` : '';
+      // Le titre de la fiche : la phrase claire d'abord, le titre officiel dessous en petit, comme
+      // billCard() et openBillFromQuery() dans commun/dq.js. L'étiquette « Titre officiel » ne porte
+      // QUE sur l'anglais : la Chambre d'assemblée ne publie aucun titre français, celui du site est
+      // une traduction. Les projets sans phrase (n° 37, n° 44) gardent leur titre seul.
+      const court = enbref[b.id] && (en ? enbref[b.id].en : enbref[b.id].fr);
+      const nomComplet = echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${titreFr}`);
+      const tete = court
+        ? `<h2><span class="enbref-tag">${en ? 'In short' : 'En bref'} · </span>${echapper(court)}</h2>\n`
+          + `<p class="titre-officiel-court"><b>${en ? 'Official title:' : 'Titre officiel, en anglais :'}</b> ${echapper(b.titleEn || (en ? titreEn : titreFr))}</p>`
+        : `<h2>${nomComplet}</h2>`;
       return `<div id="billsList"><article class="bill-prerendu">
-<h2>${echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${titreFr}`)}</h2>
+${tete}
 <p>${etape}${ligneParrain}</p>
 ${en ? resumePageEn : resumePage}
 ${lobbyEcrit(b.id, en)}<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the House of Assembly website (assembly.nl.ca)' : 'Le projet de loi sur le site de la Chambre d\'assemblée (assembly.nl.ca)'}</a></p>
