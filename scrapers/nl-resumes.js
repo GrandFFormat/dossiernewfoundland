@@ -180,11 +180,16 @@ async function main() {
   console.log(`modèle ${MODELE}, consigne v${VERSION_CONSIGNE}${essai ? ' — ESSAI, rien ne sera dépensé' : ''}`);
 
   const aFaire = [];
+  // Un projet déposé dont le texte n'est pas encore publié n'a pas de résumé (on n'invente rien),
+  // mais il paraît quand même sur le site : sans titre français, la version française l'affichait
+  // en anglais (n° 37 et 44, 19 déc. 2026). Son titre se traduit seul, depuis le titre officiel.
+  const titresSeuls = [];
   for (const projet of projets) {
     projet.numero = `${projet.legislature}-${projet.introSession}-${projet.num}`;
     const texte = await texteOfficiel(projet);
     if (!texte) {
       console.log(`  projet ${projet.numero} — aucun texte lisible`);
+      if (!titres.titres[projet.numero] && (projet.titleEn || projet.title)) titresSeuls.push(projet);
       continue;
     }
     const tronque = texte.length > MAX_SIGNES;
@@ -195,20 +200,23 @@ async function main() {
     aFaire.push({ projet, texte: envoye, tronque, signature, signes: texte.length });
   }
 
-  if (!aFaire.length) {
+  if (!aFaire.length && !titresSeuls.length) {
     console.log('\nTout est à jour : aucun résumé à refaire.');
     return;
   }
+  if (titresSeuls.length) console.log(`\n${titresSeuls.length} titre(s) à traduire seul(s), sans texte : n° ${titresSeuls.map((p) => p.num).join(', ')}`);
 
   const lot = aFaire.slice(0, limite);
-  const jetonsEntree = lot.reduce((n, x) => n + Math.ceil(x.texte.length / 4) + 700, 0);
-  const jetonsSortie = lot.length * 900;   // deux listes de puces et un titre
-  const cout = (jetonsEntree / 1e6) * TARIF.entree + (jetonsSortie / 1e6) * TARIF.sortie;
-  console.log(`\n${aFaire.length} projets à résumer (FR + EN)${lot.length < aFaire.length ? `, ${lot.length} dans ce lot` : ''}`);
-  console.log(`  textes : médiane ${mediane(lot.map((x) => x.signes))} signes, `
-    + `le plus long ${Math.max(...lot.map((x) => x.signes))}, `
-    + `${lot.filter((x) => x.tronque).length} tronqué(s) au-delà de ${MAX_SIGNES}`);
-  console.log(`  estimation : ${cout.toFixed(2)} $ US au plein tarif`);
+  if (lot.length) {
+    const jetonsEntree = lot.reduce((n, x) => n + Math.ceil(x.texte.length / 4) + 700, 0);
+    const jetonsSortie = lot.length * 900;   // deux listes de puces et un titre
+    const cout = (jetonsEntree / 1e6) * TARIF.entree + (jetonsSortie / 1e6) * TARIF.sortie;
+    console.log(`\n${aFaire.length} projets à résumer (FR + EN)${lot.length < aFaire.length ? `, ${lot.length} dans ce lot` : ''}`);
+    console.log(`  textes : médiane ${mediane(lot.map((x) => x.signes))} signes, `
+      + `le plus long ${Math.max(...lot.map((x) => x.signes))}, `
+      + `${lot.filter((x) => x.tronque).length} tronqué(s) au-delà de ${MAX_SIGNES}`);
+    console.log(`  estimation : ${cout.toFixed(2)} $ US au plein tarif`);
+  }
 
   if (essai) {
     console.log('\nEssai : aucun appel au modèle, rien n\'a été écrit (les textes lus restent en cache).');
@@ -235,6 +243,23 @@ async function main() {
       titres: titres.titres,
     });
   };
+  // Les titres seuls : un court appel par projet, le titre officiel anglais et rien d'autre.
+  for (const projet of titresSeuls) {
+    const reponse = await anthropic.messages.create({
+      model: MODELE,
+      max_tokens: 200,
+      system: 'Translate the title of a bill of the House of Assembly of Newfoundland and Labrador into French, in Canadian legislative style (« Loi modifiant la Loi sur… » for « … Act (Amdt.) », « Loi sur… » for « … Act »). Translate the names of acts into plain French when the translation is obvious. Reply with the French title only, without the bill number, quotes or comment.',
+      messages: [{ role: 'user', content: projet.titleEn || projet.title }],
+    });
+    const u = reponse.usage;
+    coutReel += (u.input_tokens / 1e6) * TARIF.entree + (u.output_tokens / 1e6) * TARIF.sortie;
+    const fr = reponse.content.find((c) => c.type === 'text')?.text?.trim().replace(/^["«\s]+|["»\s]+$/g, '');
+    if (fr && fr.length < 300 && !/\n/.test(fr)) {
+      titres.titres[projet.numero] = apostropheFr(fr.replace(/^Projet de loi\s+\S+\s*,\s*/i, ''));
+      console.log(`  ${projet.numero} — titre seul : ${titres.titres[projet.numero]}`);
+    } else console.log(`  ${projet.numero} — titre seul ÉCARTÉ (réponse mal formée)`);
+    enregistrer();
+  }
   for (const x of lot) {
     const entete = x.tronque
       ? `\n\nWARNING: the text below was TRUNCATED at ${MAX_SIGNES} characters. Summarise what you read, without pretending to cover the rest.`

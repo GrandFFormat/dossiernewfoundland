@@ -1,5 +1,5 @@
 {
- "luLe": "2026-12-19T01:15:28.640Z",
+ "luLe": "2026-12-19T12:03:00.071Z",
  "modele": "claude-sonnet-5",
  "versionConsigne": 3,
  "avis": "Résumés écrits par un modèle de langage à partir du texte officiel anglais de l'Assemblée. Ils ne sont pas officiels.",
@@ -1407,6 +1407,42 @@
    "signature": "claude-sonnet-5|v3|7e0217a21d1e80a1",
    "modele": "claude-sonnet-5",
    "faitLe": "2026-12-19T01:15:02.192Z"
+  },
+  "51-1-33-en": {
+   "numero": "51-1-33",
+   "langue": "en",
+   "puces": [
+    "Adds definitions for production agreements and related producers/retailers in the cannabis supply chain",
+    "Lets the Liquor Corporation authorize suppliers to sell cannabis to it and to related retailers",
+    "Allows licence applicants to submit a criminal records check from any board-approved organization",
+    "Extends cannabis store licences to a maximum of 10 years, or 20 years under a production agreement",
+    "Lets inspectors and police seize cell phones, computers and other devices during suspected offence investigations",
+    "Bars producers and retailers from selling to or buying from anyone except the Corporation or their related partner",
+    "Sets minimum fines of $300 and $100 for general offences, in addition to existing maximums"
+   ],
+   "sansContenu": false,
+   "tronque": false,
+   "signature": "claude-sonnet-5|v3|a18293576e53c22b",
+   "modele": "claude-sonnet-5",
+   "faitLe": "2026-12-19T12:03:00.070Z"
+  },
+  "51-1-33-fr": {
+   "numero": "51-1-33",
+   "langue": "fr",
+   "puces": [
+    "Ajoute des définitions pour les ententes de production et les producteurs/détaillants liés",
+    "Permet à la Société des alcools d’autoriser des fournisseurs à lui vendre du cannabis et à le vendre à des détaillants liés",
+    "Permet aux demandeurs de permis de fournir une vérification des antécédents judiciaires d’un organisme approuvé par la commission",
+    "Prolonge la durée maximale des permis de magasin de cannabis à 10 ans, ou 20 ans en cas d’entente de production",
+    "Autorise les inspecteurs et policiers à saisir cellulaires, ordinateurs et autres appareils lors d’enquêtes pour infraction présumée",
+    "Interdit aux producteurs et détaillants de vendre à ou d’acheter d’une autre partie que la Société ou leur partenaire lié",
+    "Fixe des amendes minimales de 300$ et 100$ pour les infractions générales, en plus des maximums existants"
+   ],
+   "sansContenu": false,
+   "tronque": false,
+   "signature": "claude-sonnet-5|v3|a18293576e53c22b",
+   "modele": "claude-sonnet-5",
+   "faitLe": "2026-12-19T12:03:00.070Z"
   }
  }
 }
