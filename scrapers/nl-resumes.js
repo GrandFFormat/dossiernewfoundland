@@ -36,7 +36,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk';
-import { lire } from './nl-commun.js';
+import { lire, apostropheFr } from './nl-commun.js';
 
 const ecrireJson = (chemin, donnees) => writeFileSync(chemin, `${JSON.stringify(donnees, null, 1)}\n`, 'utf8');
 
@@ -52,7 +52,7 @@ const VERSION_CONSIGNE = 3;        // à incrémenter quand la consigne change
 // de T.-N.-L. : elles sont AVANT « BE IT ENACTED » dans 40 cas, jamais après. Elles décrivent ce
 // que le projet ferait, donc la v1 écartait la meilleure source.
 // v3 (18 déc. 2026) : le premier lot d'essai a écrit « Assemblée législative », le terme du Québec.
-// Le site dit « Chambre d'assemblée » 468 fois. Le nom est maintenant fixé dans la consigne.
+// Le site dit « Chambre d’assemblée » 468 fois. Le nom est maintenant fixé dans la consigne.
 const MAX_SIGNES = 60000;
 const MAX_PUCES = 7;
 const MAX_JETONS_SORTIE = 2000;    // deux listes de puces et un titre : jamais coupé au milieu
@@ -68,7 +68,7 @@ Format, for each language:
 - No introduction, no conclusion, no heading — bullets only.
 - The French and English bullets say the same things, in the same order.
 - In French, translate the names of Newfoundland and Labrador acts and bodies into plain French when the translation is obvious; otherwise keep the English name.
-- In French, the legislature is ALWAYS called « Chambre d'assemblée » (the House of Assembly). Never « Assemblée législative », never « Assemblée nationale » — those are other provinces. Someone appointed by it is « haut fonctionnaire de la Chambre d'assemblée ».
+- In French, the legislature is ALWAYS called « Chambre d’assemblée » (the House of Assembly). Never « Assemblée législative », never « Assemblée nationale » — those are other provinces. Someone appointed by it is « haut fonctionnaire de la Chambre d’assemblée ».
 
 French title (titre_fr): a faithful French translation of the English title, without the bill number, in Canadian legislative style (« Loi modifiant… », « Loi de 2026 sur… »).
 
@@ -230,7 +230,7 @@ async function main() {
       resumes,
     });
     ecrireJson(TITRES, {
-      avis: 'Traductions françaises des titres, faites par un modèle de langage. La Chambre d\'assemblée de Terre-Neuve-et-Labrador ne publie qu\'en anglais : aucun de ces titres n\'est officiel.',
+      avis: 'Traductions françaises des titres, faites par un modèle de langage. La Chambre d’assemblée de Terre-Neuve-et-Labrador ne publie qu’en anglais : aucun de ces titres n’est officiel.',
       modele: MODELE,
       titres: titres.titres,
     });
@@ -261,7 +261,7 @@ async function main() {
       } catch (e) { console.log(`  ${x.projet.numero} — ÉCARTÉ : ${e.message}`); continue; }
     }
     if (typeof sortie.titre_fr === 'string' && sortie.titre_fr.trim() && sortie.titre_fr.length < 300) {
-      titres.titres[x.projet.numero] = sortie.titre_fr.trim().replace(/^Projet de loi\s+\S+\s*,\s*/i, '');
+      titres.titres[x.projet.numero] = apostropheFr(sortie.titre_fr.trim().replace(/^Projet de loi\s+\S+\s*,\s*/i, ''));
     }
     for (const langue of ['en', 'fr']) {
       resumes[`${x.projet.numero}-${langue}`] = {
@@ -292,7 +292,9 @@ function normaliserPuces(brut, x, langue) {
     catch { puces = [...puces.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1].replace(/\\"/g, '"')); }
   }
   if (!Array.isArray(puces) || !puces.length) throw new Error(`(${langue}) pas de tableau de puces lisible`);
-  puces = puces.map((p) => String(p).trim()).filter(Boolean);
+  // L’apostrophe française sur les puces françaises : le modèle écrit la droite, le reste du site
+  // porte la courbe. L’anglais garde la sienne, celle des titres officiels de la Chambre.
+  puces = puces.map((p) => (langue === 'fr' ? apostropheFr(String(p).trim()) : String(p).trim())).filter(Boolean);
   if (puces.length > MAX_PUCES) throw new Error(`(${langue}) ${puces.length} puces rendues, le maximum est ${MAX_PUCES}`);
   const trop = puces.find((p) => p.length > 300);
   if (trop) throw new Error(`(${langue}) une puce fait ${trop.length} signes — réponse mal formée`);

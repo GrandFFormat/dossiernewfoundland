@@ -11,7 +11,7 @@
 //     rien à démêler, rien à nettoyer.
 //  2. Les langues sont l'anglais et le français, pas l'espagnol.
 //  3. Le nom de l'assemblée est fixé dans la consigne. Le lot de résumés du 18 déc. a écrit
-//     « Assemblée législative », le terme du Québec. Ici c'est la Chambre d'assemblée.
+//     « Assemblée législative », le terme du Québec. Ici c’est la Chambre d’assemblée.
 //
 // Écrit data/bills-enbref.json : { id: { en, fr } }. Un projet qui a déjà sa phrase n'est pas refait.
 // Nécessite ANTHROPIC_API_KEY (api.env ou l'environnement, jamais écrite dans le code).
@@ -22,6 +22,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
+import { apostropheFr } from './nl-commun.js';
 
 // Sonnet 5 : le réglage sans réflexion y fonctionne. Sonnet 5.5 l'a refusé (16 déc. 2026).
 const MODEL = 'claude-sonnet-5';
@@ -42,7 +43,7 @@ Rules:
 - Use "would" (it is a proposal, not a law). Start with who is affected or what changes, never with "This bill" or "The bill".
 - Only facts from the official title and the summary. Never invent, never judge, no loaded verbs ("attack", "protect", "crack down") unless the official text itself says so.
 - Then the same sentence in Quebec French, ${MAX_FR} characters at most, same meaning. Use "permettrait", "obligerait", "créerait".
-- In French the legislature is ALWAYS « Chambre d'assemblée ». Never « Assemblée législative », never « Assemblée nationale »: those are other provinces.
+- In French the legislature is ALWAYS « Chambre d’assemblée ». Never « Assemblée législative », never « Assemblée nationale »: those are other provinces.
 - French punctuation: never a semicolon. Never an em dash. Never a comma before « et ». Same in English: never a comma before "and", never an em dash.
 
 Answer with JSON only: {"en": "...", "fr": "..."}.`;
@@ -96,7 +97,9 @@ async function main() {
         const brut = r.content.find((x) => x.type === 'text')?.text || '{}';
         try { j = JSON.parse(brut); } catch { j = {}; }
         if (!j.en || !j.fr) { j = null; continue; }
-        j = { en: j.en.trim(), fr: j.fr.trim() };
+        // Le modele ecrit « l'alcool » avec la droite : on remet l’apostrophe francaise, comme
+        // partout ailleurs sur le site. L’anglais garde la sienne, celle de la source officielle.
+        j = { en: j.en.trim(), fr: apostropheFr(j.fr.trim()) };
         if (j.en.length <= MAX_EN && j.fr.length <= MAX_FR) break;
         messages.push({ role: 'assistant', content: brut },
           { role: 'user', content: `Too long (English ${j.en.length}/${MAX_EN}, French ${j.fr.length}/${MAX_FR} characters). Rewrite both shorter, one complete sentence each, same meaning.` });

@@ -1,4 +1,4 @@
-// Les projets de loi de la Chambre d'assemblée de Terre-Neuve-et-Labrador.
+// Les projets de loi de la Chambre d’assemblée de Terre-Neuve-et-Labrador.
 //
 // Source : le tableau « Progress of Bills » d'une session, à /HouseBusiness/Bills/ga{LEG}session{SES}/.
 // La liste des sessions est LUE sur /HouseBusiness/Bills/ — jamais construite à partir d'un numéro.
@@ -16,7 +16,7 @@
 // données d'hier qu'un tableau amputé.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { lire, lirePage, texte, absolue, dateNL } from './nl-commun.js';
+import { lire, lirePage, texte, absolue, dateNL, apostropheFr } from './nl-commun.js';
 
 const INDEX = '/HouseBusiness/Bills/';
 const SORTIE = 'data/bills.json';
@@ -197,7 +197,10 @@ function resumeDe(leg, ses, num) {
     const tronque = r.tronque ? [langue === 'en'
       ? '(Summary based on the start of the official text only: the bill is too long to be read in full.)'
       : '(Résumé tiré du début du texte officiel seulement : le projet est trop long pour être lu en entier.)'] : [];
-    return [...r.puces, ...tronque].map((p) => `- ${p}`).join('\n');
+    // Filet : l’apostrophe française, même si data/resumes.json venait d’un passage antérieur
+    // du robot, écrit avant que scrapers/nl-resumes.js la normalise lui-même.
+    const net = (p) => (langue === 'fr' ? apostropheFr(p) : p);
+    return [...r.puces, ...tronque].map((p) => `- ${net(p)}`).join('\n');
   };
   const summary = lire('fr');
   const summaryEn = lire('en');
@@ -205,7 +208,7 @@ function resumeDe(leg, ses, num) {
   return {
     summary, summaryEn,
     summaryAiGenerated: true,
-    summarySource: "texte officiel publié par la Chambre d'assemblée (anglais) ; résumé français écrit depuis le texte anglais",
+    summarySource: 'texte officiel publié par la Chambre d’assemblée (anglais) ; résumé français écrit depuis le texte anglais',
     summaryGeneratedAt: entree('en')?.faitLe ?? entree('fr')?.faitLe ?? null,
   };
 }

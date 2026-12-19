@@ -183,7 +183,7 @@ export function cleNom(nom) {
 }
 
 /**
- * Les partis siégeant à la Chambre d'assemblée, tels que members-index.js les écrit, relevés le
+ * Les partis siégeant à la Chambre d’assemblée, tels que members-index.js les écrit, relevés le
  * 16 déc. 2026 : Progressive Conservative 20, Liberal 15, Independent/Non-Affiliated 3,
  * New Democrat 2 = 40. Le nom français est une TRADUCTION — T.-N.-L. ne publie aucun nom de parti
  * en français. Un parti absent de cette table arrête deputes.js : on n'étiquette personne au hasard.
@@ -194,3 +194,18 @@ export const PARTIS = {
   'New Democrat':               { code: 'NPD', en: 'New Democrat',                 fr: 'Nouveau Parti démocratique' },
   'Independent/Non-Affiliated': { code: 'IND', en: 'Independent/Non-Affiliated',   fr: 'Indépendant·e / non inscrit·e' },
 };
+
+/**
+ * L’apostrophe française (19 déc. 2026). Les modèles de langage écrivent la droite, « l'alcool »,
+ * alors que tout le reste du site porte la courbe, « l’alcool » : à l’écran, la droite signe le
+ * texte comme venant d’une machine. On ne le demande pas au modèle, qui l’oublierait : on le
+ * corrige dans le code, à l’écriture.
+ *
+ * Uniquement le FRANÇAIS. Les titres officiels anglais de la Chambre d’assemblée portent la
+ * droite. On ne retouche pas une source.
+ *
+ * Touche l’apostrophe qui suit une lettre ET qui précède une lettre, un chiffre ou un guillemet
+ * ouvrant : « l'alcool », « jusqu'à », « la définition d'« organisme » ». Une droite isolée, ou
+ * qui ouvre une citation, n’est pas une élision et reste telle quelle.
+ */
+export const apostropheFr = (s) => String(s ?? '').replace(/(\p{L})'(?=[\p{L}\p{N}«“"])/gu, '$1\u2019');
