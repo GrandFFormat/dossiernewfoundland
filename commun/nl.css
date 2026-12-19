@@ -88,7 +88,7 @@ html[data-theme="dark"]{
   --line-soft:#2e3f4d;
   --slate:#9a9ea8;
   --gold:#a9c0ff;
-  --gold-soft:#3a2a18;
+  --gold-soft:#132a6b;
   --gold-bg:#0033a0;
   --gold-hover:#00226b;
   --gold-pale:#b9c8ee;
@@ -98,7 +98,7 @@ html[data-theme="dark"]{
   --green:#7dd37a;
   --green-soft:#17351a;
   --red:#ff9a8c;
-  --red-soft:#4a1a14;
+  --red-soft:#4a1420;
   --shadow:0 1px 2px rgba(0,0,0,.5);
   --shadow-sm:0 1px 2px rgba(0,0,0,.5);
   --shadow-lg:0 3px 10px rgba(0,0,0,.6);
@@ -788,21 +788,22 @@ html[lang="en"]{
   --nb-boite-symbole:none;
   --nb-boite-couleur:#ffffff;
 }
+/* Theme sombre, version anglaise (18 dec. 2026, Martin : « garde celle de fr »). L'anglais avait
+   ses propres fonds, dans un gris neutre, alors que le francais est en bleu nuit. Les deux
+   versions d'une meme page changeaient de teinte avec la langue. Tout ce qui doublait le bloc
+   francais est retire : l'anglais en herite maintenant. Ne restent ici que les jetons propres a
+   sa palette, le rouge etant sa couleur d'accent la ou le francais a le bleu. */
 html[lang="en"][data-theme="dark"]{
-  --nb-rouge-encre:#ff8a9b;
-  --paper:#232425;
-  --paper-2:#2a2b2d;
-  --card:#323336;
-  --line-soft:#46484b;
-  --slate:#a6a8ab;
-  --nb-filet:rgba(255,255,255,.18);
   --gold:#a9c0ff;
-  --gold-soft:#44464a;
   --gold-bg:#0033a0;
   --gold-hover:#00226b;
-  --ink-bg:#1c1d1f;
-  --nb-bleu-nuit:#1c1d1f;
-  --red-soft:#14295e;
+  /* Ces trois-la doivent etre redits ici. Le bloc html[lang="en"] du theme CLAIR a la meme
+     specificite que html[data-theme="dark"] et vient apres lui dans le fichier, alors il
+     gagnait : en anglais sombre, --gold-soft restait un bleu pale et --yellow le jaune du
+     drapeau, tous deux poses sur des fonds sombres. Valeurs du francais. */
+  --gold-soft:#132a6b;
+  --nb-rouge-encre:#ff8f7a;
+  --yellow:#e8eefb;
 }
 html[lang="en"][data-theme="dark"] .band-yellow{--gold:#0033a0; --gold-soft:#e8eefb;}
 html[lang="en"][data-theme="dark"] .band-blue{--gold:#ffd100;}
