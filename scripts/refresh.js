@@ -53,10 +53,17 @@ const SCRAPERS = [
   // du PDF change, le reste du rafraîchissement continue — c'est le garde-fou ci-dessous qui
   // empêche alors de publier des données appauvries.
   ['Textes officiels : parrain, titre long, note explicative', ['scrapers/textes.js'], { soft: true }],
-  // Résumés en langage clair : seulement ceux qui manquent. Après bills.js (il lui faut le PDF du
-  // projet) ; bills.js les verse dans les projets au passage suivant. Doux : une panne de l'API ne
+  // Résumés en langage clair : seulement ceux qui manquent. Après textes.js, dont il lit le cache
+  // HTML. bills.js les verse dans les projets au passage suivant. Doux : une panne de l'API ne
   // bloque pas le reste.
   ['Résumés IA des projets qui n’en ont pas', ['scrapers/nl-resumes.js'], { soft: true }],
+  // « En bref » : la phrase claire qui remplace le titre sur la carte. Juste après les résumés, dont
+  // elle est le récap : un projet sans résumé est sauté, on n'invente pas depuis le seul titre.
+  // Seuls les projets qui n'ont pas encore leur phrase sont envoyés au modèle, alors un passage
+  // sans nouveau projet de loi ne coûte rien. Avant build-frontend-data.js, qui lit le fichier
+  // produit (data/bills-enbref.json) et pose enBref sur chaque projet de la page.
+  // Doux, comme les résumés : une panne de l'API laisse les cartes afficher le titre officiel.
+  ['« En bref » des projets qui n’en ont pas', ['scrapers/nl-enbref.js'], { soft: true }],
   ['Scrape : votes nominatifs (Hansard, assembly.nl.ca)', ['scrapers/votes.js']],
   ['Scrape : motions (source NON arretee, assembly.nl.ca) — CODE ALBERTAIN', ['scrapers/motions.js'], { soft: true }],
   // PAS DE LOBBYING ICI (17 déc. 2026). L'Alberta lit son registre des lobbyistes le lundi et affiche
