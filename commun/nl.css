@@ -39,6 +39,8 @@
      Crédits et licences : /lexique, bloc « Sources publiques utilisées ici » (clé
      apropos.sources.p), et l'en-tête de DRAPEAUX_LANGUE dans dq.js. */
   --nb-hero-fond:#001689;
+  /* L'orange du trident (trident-nl.svg), repris par le bouton du héros. */
+  --nb-or:#ffa400; --nb-or-fonce:#e08c00;
   --nb-hero-embleme:url('/commun/voile-franco.svg');
   --nb-hero-l:380px;  --nb-hero-ratio:0.924;   /* la voile : 1856 × 2009 */
   --nb-hero-x:-30px;  --nb-hero-y:-64px;
@@ -437,12 +439,18 @@ nav.tabs a, .nav-villes{padding:6px 5px;}
 @media (max-width:900px){ #view-apercu .hero-manifesto p{font-size:19px;} }
 /* Ce que le site cherche à faire, surligné au marqueur jaune (Martin, 8 nov. 2026). */
 #view-apercu .hero-manifesto p b{font-weight:700; color:var(--nb-bleu-nuit); background:linear-gradient(transparent 12%, var(--nb-surligne) 12%, var(--nb-surligne) 92%, transparent 92%); padding:0 3px; -webkit-box-decoration-break:clone; box-decoration-break:clone;}
+/* Le bouton principal du héros (18 déc. 2026, Martin : l'orange brique #c2410c était « laid »).
+   Il prend maintenant #ffa400, l'orange doré du trident de commun/trident-nl.svg, le triangle
+   posé juste à sa gauche dans le même héros. L'encre passe au bleu nuit : du blanc sur cet
+   orange tomberait à 2,1:1, illisible, alors que le bleu nuit donne 7:1.
+   --nb-rouge n'est PAS touché : il peint aussi la bande des chiffres, en texte blanc sur fond
+   plein, qui deviendrait illisible du même coup. */
 #view-apercu .hero-cta{
-  background:var(--nb-rouge); color:#fff; border:0; box-shadow:none; padding:12px 22px;
+  background:var(--nb-or); color:var(--nb-bleu-nuit); border:0; box-shadow:none; padding:12px 22px;
   font-family:var(--nb-titre); font-weight:600; font-size:16px; letter-spacing:.04em;
 }
-#view-apercu .hero-cta:hover{background:var(--nb-rouge-fonce); color:#fff;}
-html[data-theme="dark"] #view-apercu .hero-cta:hover{color:#fff;}
+#view-apercu .hero-cta:hover{background:var(--nb-or-fonce); color:var(--nb-bleu-nuit);}
+html[data-theme="dark"] #view-apercu .hero-cta:hover{color:var(--nb-bleu-nuit);}
 /* Le second bouton : en ligne bleue, plein au survol. */
 #view-apercu .hero-cta-ligne{background:transparent; color:var(--gold); border:1px solid var(--gold); padding:11px 21px;}
 #view-apercu .hero-cta-ligne:hover{background:var(--nb-bleu); border-color:var(--nb-bleu); color:#fff;}
@@ -751,6 +759,8 @@ html[lang="en"]{
      invisible sur une affiche cramoisie, et en blanc il disparaîtrait sur la colonne blanche
      qu'il traverse. L'or tient sur les deux fonds. */
   --nb-hero-fond:#ba0c2f;
+  /* L'orange du trident (trident-nl.svg), repris par le bouton du héros. */
+  --nb-or:#ffa400; --nb-or-fonce:#e08c00;
   --nb-hero-embleme:url('/commun/trident-nl.svg');
   --nb-hero-l:370px;  --nb-hero-ratio:1.237;   /* le trident : 24494 × 19800 */
   --nb-hero-x:-45px;  --nb-hero-y:-54px;
