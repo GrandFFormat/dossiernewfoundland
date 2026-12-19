@@ -98,6 +98,7 @@ async function recolte(ses, sessionCourante) {
     const [status, note, noteEn, statusDeduit] = statutEtNote(dates, sessionCourante, ses.libelle);
     const step = Math.max(0, ...ETAPES.filter((e) => dates[e.cle]).map((e) => e.step)) || null;
     const datees = Object.values(dates).filter(Boolean).sort();
+    const titreFr = TITRES_FR?.titres?.[`${ses.legislature}-${ses.session}-${num}`] ?? null;
 
     bills.push({
       id: ses.legislature * 100000 + ses.session * 1000 + num,
@@ -106,10 +107,10 @@ async function recolte(ses, sessionCourante) {
       introSession: ses.session,
       type: null,                 // gouvernement / député·e : seulement dans le texte, pas au tableau
       typeEn: null,
-      title: null,                // aucun titre français officiel à T.-N.-L. ; la traduction vient après
+      title: titreFr,             // aucun titre français officiel à T.-N.-L. : traduction non officielle
       titleEn,
       titleFrOfficiel: false,
-      titleFrTraduit: false,
+      titleFrTraduit: Boolean(titreFr),
       status,
       statusDeduit,               // vrai = déduit de la dernière étape datée, pas d'un libellé de la source
       step,
@@ -129,9 +130,43 @@ async function recolte(ses, sessionCourante) {
       sponsor: null,              // dans le texte du projet, pas au tableau
       texteHtmlFr: null,
       texteHtmlEn: null,
+      ...resumeDe(ses.legislature, ses.session, num),
     });
   }
   return bills;
+}
+
+/* ─── Les résumés et les titres français ──────────────────────────────────
+   Écrits à part par scrapers/nl-resumes.js, qui tourne APRÈS ce fichier : un résumé fabriqué
+   aujourd'hui entre donc dans les fiches au passage suivant du robot. C'est le fonctionnement de
+   DossierAlberta, d'où vient ce code. Ce pont manquait ici (18 déc. 2026) : nl-resumes.js écrivait
+   dans data/resumes.json, personne ne le lisait. Les 44 fiches affichaient « No plain-language
+   summary for this bill yet ». */
+const lireJson = (p) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf-8')) : null);
+const TITRES_FR = lireJson('data/titres-fr.json');
+const RESUMES = lireJson('data/resumes.json');
+
+function resumeDe(leg, ses, num) {
+  const vide = { summary: null, summaryEn: null };
+  if (!RESUMES?.resumes) return vide;
+  const entree = (langue) => RESUMES.resumes[`${leg}-${ses}-${num}-${langue}`] ?? null;
+  const lire = (langue) => {
+    const r = entree(langue);
+    if (!r || r.sansContenu || !r.puces?.length) return null;
+    const tronque = r.tronque ? [langue === 'en'
+      ? '(Summary based on the start of the official text only: the bill is too long to be read in full.)'
+      : '(Résumé tiré du début du texte officiel seulement : le projet est trop long pour être lu en entier.)'] : [];
+    return [...r.puces, ...tronque].map((p) => `- ${p}`).join('\n');
+  };
+  const summary = lire('fr');
+  const summaryEn = lire('en');
+  if (!summary && !summaryEn) return vide;
+  return {
+    summary, summaryEn,
+    summaryAiGenerated: true,
+    summarySource: 'texte officiel tel que déposé (anglais) ; résumé français écrit depuis le texte anglais',
+    summaryGeneratedAt: entree('en')?.faitLe ?? entree('fr')?.faitLe ?? null,
+  };
 }
 
 /** Le contrôle de l'étape 4 : les numéros vont de 1 à N sans trou ni doublon. */

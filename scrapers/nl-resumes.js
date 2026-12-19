@@ -33,11 +33,8 @@
 //   node scrapers/nl-resumes.js                 tout ce qui manque
 //   node scrapers/nl-resumes.js --session 2     une seule session
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
 import { lire } from './nl-commun.js';
 
@@ -96,31 +93,56 @@ const OUTIL = {
 
 const empreinte = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
 
-function pdfEnTexte(octets) {
-  let dossier;
-  try {
-    dossier = mkdtempSync(join(tmpdir(), 'ab-bill-'));
-    writeFileSync(join(dossier, 'bill.pdf'), octets);
-    return execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', join(dossier, 'bill.pdf'), '-'], { encoding: 'utf8', maxBuffer: 32 << 20 });
-  } finally {
-    if (dossier) rmSync(dossier, { recursive: true, force: true });
-  }
-}
+// Terre-Neuve publie ses projets de loi en HTML, pas en PDF (18 déc. 2026). Ce lecteur venait de
+// l'Alberta, qui publie des PDF : il cherchait `projet.presentationPdfUrl`, un champ qui n'existe
+// pas ici. Le journal du robot écrivait « aucun PDF publié » 44 fois sur 44 : aucun résumé n'a
+// jamais été écrit. Les textes, eux, étaient déjà là : scrapers/textes.js les met en cache sous
+// data/textes/{id}.html. On lit ce cache.
+//
+// Les sauts de ligne sont gardés aux balises de bloc : un projet de loi aplati en une seule ligne
+// perd ses articles. Le modèle résume mal ce qu'il ne peut pas découper.
+const ENTITES = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", rsquo: '\u2019', lsquo: '\u2018',
+  ldquo: '\u201c', rdquo: '\u201d', ndash: '\u2013', mdash: '\u2014', sect: '\u00a7', deg: '\u00b0', hellip: '\u2026' };
 
-/** Le texte anglais d'un projet (PDF « as introduced »), gardé en cache : jamais lu deux fois. */
-async function texteOfficiel(projet) {
-  if (!projet.presentationPdfUrl) return null;
-  mkdirSync(CACHE_TEXTES, { recursive: true });
-  const chemin = `${CACHE_TEXTES}/${projet.numero}.txt`;
-  if (existsSync(chemin)) return readFileSync(chemin, 'utf8');
-  const brut = pdfEnTexte(await lire(projet.presentationPdfUrl, { binaire: true }))
-    .replace(/\f/g, '\n')
+// Pas exporté : ce fichier lance main() au chargement, alors l'importer ferait travailler le
+// robot. Pour la réutiliser ailleurs un jour, la déplacer dans scrapers/nl-commun.js.
+function htmlEnTexte(html) {
+  return String(html ?? '')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    // Les retours du FICHIER d'abord : ces pages sont des exports Word où un même paragraphe est
+    // coupé sur dix lignes. Sans ça, « First\nSession » passerait pour deux paragraphes.
+    .replace(/\s+/g, ' ')
+    .replace(/<\/(p|div|tr|li|h[1-6]|blockquote|table)>/gi, '\n')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&([a-z]+);/gi, (m, n) => ENTITES[n.toLowerCase()] ?? m)
+    .replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d))
+    .replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/\u00a0/g, ' ')
     .replace(/[ \t]+/g, ' ')
+    .replace(/ *\n */g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
-  if (brut.length < 200) throw new Error(`projet ${projet.numero} : PDF illisible (${brut.length} signes) — rien n'est résumé`);
-  writeFileSync(chemin, brut, 'utf8');
-  return brut;
+}
+
+/** Le texte anglais d'un projet, depuis le cache HTML de scrapers/textes.js. */
+async function texteOfficiel(projet) {
+  mkdirSync(CACHE_TEXTES, { recursive: true });
+  const chemin = `${CACHE_TEXTES}/${projet.id}.html`;
+  let html = existsSync(chemin) ? readFileSync(chemin, 'utf8') : null;
+  if (!html) {
+    // Le robot repart d'un disque vide : data/textes/ est hors de git. Si textes.js n'a pas
+    // tourné, on va chercher la page nous-mêmes et on garnit le cache, comme lui.
+    if (!projet.url) return null;
+    html = await lire(projet.url);
+    writeFileSync(chemin, html, 'utf8');
+  }
+  const brut = htmlEnTexte(html);
+  // Trop court pour être un projet de loi : page d'erreur, texte pas encore publié, redirection.
+  // On rend null plutôt que de lever : le projet est sauté. Un résumé déjà écrit reste en place.
+  return brut.length < 200 ? null : brut;
 }
 
 /* ─── Le travail ──────────────────────────────────────────────────────────── */
@@ -155,7 +177,7 @@ async function main() {
     projet.numero = `${projet.legislature}-${projet.introSession}-${projet.num}`;
     const texte = await texteOfficiel(projet);
     if (!texte) {
-      console.log(`  projet ${projet.numero} — aucun PDF publié`);
+      console.log(`  projet ${projet.numero} — aucun texte lisible`);
       continue;
     }
     const tronque = texte.length > MAX_SIGNES;
@@ -182,7 +204,7 @@ async function main() {
   console.log(`  estimation : ${cout.toFixed(2)} $ US au plein tarif`);
 
   if (essai) {
-    console.log('\nEssai : aucun appel au modèle, rien n\'a été écrit (les PDF lus restent en cache).');
+    console.log('\nEssai : aucun appel au modèle, rien n\'a été écrit (les textes lus restent en cache).');
     return;
   }
 
