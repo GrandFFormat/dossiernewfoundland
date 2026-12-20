@@ -816,8 +816,9 @@ html[lang="en"][data-theme="dark"] .band-blue{--gold:#ffd100;}
 }
 .createur-lien a:hover{text-decoration-thickness:2px;}
 
-/* L'en-tête : pas de fleur de lys devant le nom. */
-html[lang="en"] .brand-text .brand-title::before{content:none;}
+/* L'en-tête : rien devant le nom, dans les deux langues. La fleur de lys est retirée (--nb-lys:none) :
+   en français, il en restait un carré bleu plein (Martin, 20 déc. 2026). */
+.brand-text .brand-title::before{content:none;}
 
 /* L'affiche : chiffres sur l'or, chapô sans surligneur. Le champ et l'emblème changent avec la
    langue (--nb-hero-fond, --nb-hero-embleme et les quatre mesures). */
