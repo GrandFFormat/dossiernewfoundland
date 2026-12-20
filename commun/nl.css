@@ -1154,3 +1154,15 @@ html[data-theme="dark"] .th-commerce{--th:#aeadf5;}
 .nb-boite.promo-accueil::after,
 html:not([lang="en"]) #view-apercu .stat-band::after{ content:none; }
 
+
+/* L'en-tête sur une seule rangée en français aussi (Martin, 20 déc. 2026) : la main ✌ (S'impliquer)
+   est retirée de l'en-tête et « Villes » se rapproche du nom (14 → 8 px). */
+#dq-topbar .lien-benevoles{display:none;}
+#dq-topbar .brand .villes-menu{margin-left:-6px;}
+/* Les 14 px qui manquaient encore : onglets resserrés d'un pixel de chaque côté, sans espace entre eux, et numéro collé
+   de 2 px plus près du mot. */
+@media (min-width:641px){
+  #dq-topbar nav.tabs a{padding-left:5px; padding-right:5px;}
+  #dq-topbar nav.tabs a .n{margin-right:2px;}
+  #dq-topbar nav.tabs{column-gap:0;}
+}
