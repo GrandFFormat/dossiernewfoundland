@@ -341,7 +341,8 @@ nav.tabs .villes-menu{margin-left:0;}
 .nav-villes:hover, .villes-menu[open] .nav-villes{color:var(--nb-rouge-encre);}
 .villes-menu ul{border:1px solid var(--nb-filet); box-shadow:var(--shadow-lg);}
 nav.tabs .villes-menu ul{left:auto; right:0;}
-nav.tabs a .n{display:inline; color:var(--nb-rouge-encre); font-size:11px; margin-right:4px;}
+nav.tabs a .n{display:none;}   /* plus de numéros 01-05 devant les onglets (Martin, 20 déc. 2026) : le menu tient sur une ligne en français */
+nav.tabs a.nav-mondossier .n{display:inline; margin-right:4px;}   /* l’étoile de « Mon dossier » reste */
 nav.tabs a.active{background:transparent; color:var(--gold); border-color:transparent;}
 nav.tabs a:hover:not(.active){background:transparent; color:var(--nb-rouge-encre); border-color:transparent;}
 /* En sombre, DQ passe l'onglet survolé au texte foncé (fait pour son fond jaune) : illisible ici. */
@@ -1159,10 +1160,9 @@ html:not([lang="en"]) #view-apercu .stat-band::after{ content:none; }
    est retirée de l'en-tête et « Villes » se rapproche du nom (14 → 8 px). */
 #dq-topbar .lien-benevoles{display:none;}
 #dq-topbar .brand .villes-menu{margin-left:-6px;}
-/* Les 14 px qui manquaient encore : onglets resserrés d'un pixel de chaque côté, sans espace entre eux, et numéro collé
-   de 2 px plus près du mot. */
+/* Les onglets resserrés : un pixel de moins de chaque côté et sans espace entre eux.
+*/
 @media (min-width:641px){
   #dq-topbar nav.tabs a{padding-left:5px; padding-right:5px;}
-  #dq-topbar nav.tabs a .n{margin-right:2px;}
   #dq-topbar nav.tabs{column-gap:0;}
 }
