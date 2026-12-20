@@ -1166,3 +1166,31 @@ html:not([lang="en"]) #view-apercu .stat-band::after{ content:none; }
   #dq-topbar nav.tabs a{padding-left:5px; padding-right:5px;}
   #dq-topbar nav.tabs{column-gap:0;}
 }
+
+/* Représentez votre ville : la grille de prix et le tableau des quinze villes, remis le 20 déc. 2026
+   (Martin). Repris de DossierManitoba (commun/dq.css et commun/nb.css). */
+.rtv-grille{border-collapse:collapse; margin:0 0 12px; font-size:15px;}
+.rtv-grille td{padding:5px 18px 5px 0; border-bottom:1px solid var(--line, #ddd);}
+.rtv-grille td:last-child{font-weight:800; text-align:right; padding-right:0;}
+.rtv-villes{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:10px;}
+.rtv-villes th{
+  text-align:left; padding:6px 8px; font-size:11px; font-weight:700;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--slate);
+  border-bottom:1px solid var(--line-soft);
+}
+.rtv-villes td{padding:7px 8px; border-bottom:1px solid var(--line-soft);}
+.rtv-villes th:first-child, .rtv-villes td:first-child{width:34px; color:var(--slate);}
+.rtv-villes th:last-child, .rtv-villes td:last-child{text-align:right; white-space:nowrap;}
+.rtv-villes-titre{margin:16px 0 0; font-size:14px;}
+.rtv-archaique-legende{display:block; margin-top:4px; font-weight:400; font-size:12px; color:var(--slate);}
+.rtv-etat{
+  display:inline-block; padding:1px 6px; border:1px solid currentColor;
+  font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  white-space:nowrap; text-decoration:none;
+}
+.rtv-permission .rtv-etat{background:var(--nb-jaune); color:var(--sur-clair); border-color:var(--sur-clair);}
+.rtv-bloquee .rtv-etat{color:var(--nb-rouge-encre); border-color:var(--nb-rouge-encre);}
+.rtv-bloquee td{color:var(--slate);}
+.rtv-legende{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:7px; font-size:12.5px; color:var(--slate);}
+.rtv-legende .rtv-etat{margin-right:7px;}
+.rtv-legende li{text-decoration:none;}
