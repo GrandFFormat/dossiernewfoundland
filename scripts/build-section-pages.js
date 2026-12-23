@@ -422,7 +422,7 @@ function prerendus(valeurs, en = false) {
       valeurs.ministers.map((m) => `<b><a href="${prefixe}/ministres/${slugMinistre(m.name)}">${ht(m.name)}</a></b> — ${ht(en ? (m.roleEn || m.role) : m.role)} <span class="pr-meta">(${ht(m.party)})</span>`),
       en
         ? `Newfoundland and Labrador’s Executive Council has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(new Date().toISOString().slice(0, 10))}). Official source: ${GOUV_NL}.`
-        : `Le Conseil exécutif de Terre-Neuve-et-Labrador compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].toLowerCase())} (au ${dateFr(new Date().toISOString().slice(0, 10))}). Source officielle : ${GOUV_NL}.`, !en),
+        : `Le Conseil exécutif de Terre-Neuve-et-Labrador compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].replace(/^Premier$/, 'premier ministre'))} (au ${dateFr(new Date().toISOString().slice(0, 10))}). Source officielle : ${GOUV_NL}.`, !en),
     deputesList: bloc('deputesRaw', en ? 'The rest of the Assembly' : 'Le reste de l’Assemblée',
       deputes.map((x) => `${ht(x[0])} — ${ht(x[1])} <span class="pr-meta">(${ht(x[3])})</span>`),
       en ? `The other ${deputes.length} MHAs. Official source: ${ASSNAT}.` : `Les ${deputes.length} autres député·e·s. Source officielle : ${ASSNAT}.`, !en),

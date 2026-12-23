@@ -15,8 +15,10 @@ function esc(s) {
 function main() {
   const data = JSON.parse(readFileSync(IN_PATH, 'utf-8'));
 
+  // La province ne publie aucun titre français : la page française montre le titre officiel anglais,
+  // tel quel, plutôt qu'un blanc (comme en Nouvelle-Écosse).
   const rows = data.ministers
-    .map((m) => `  {name:'${esc(m.name)}', role:'${esc(m.role)}', party:'${m.party ?? ''}', roleEn:'${esc(m.roleEn)}'},`)
+    .map((m) => `  {name:'${esc(m.name)}', role:'${esc(m.role ?? m.roleEn)}', party:'${m.party ?? ''}', roleEn:'${esc(m.roleEn)}'},`)
     .join('\n');
 
   const html = readFileSync(HTML_PATH, 'utf-8');

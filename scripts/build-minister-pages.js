@@ -105,7 +105,8 @@ export function construirePagesMinistres() {
     const [, riding, region, , assnatId, mandats] = d ?? [];
     const roles = String(m.role).split('·').map((r) => r.trim()).filter(Boolean);
     const rolesEn = String(m.roleEn || '').split('·').map((r) => r.trim()).filter(Boolean);
-    const rolesTxt = roles.map((r, i) => (i === 0 && /^premier ministre/i.test(r) ? r.toLowerCase() : r.charAt(0).toLowerCase() + r.slice(1)));
+    // Titres officiels en anglais, tels quels ; seul « Premier » se dit en français courant.
+    const rolesTxt = roles.map((r) => (r === 'Premier' ? 'premier ministre' : r));
     const joint = rolesTxt.length > 1 ? `${rolesTxt.slice(0, -1).join(', ')} et ${rolesTxt.at(-1)}` : rolesTxt[0];
     const [partiFr, partiEn] = PARTIS[m.party] ?? [m.party, m.party];
     const w = wiki[slug] ?? {};
@@ -133,10 +134,10 @@ export function construirePagesMinistres() {
     }
 
     const ligne = (lbl, val) => `<div class="m-row"><span class="m-label">${lbl}</span><span class="m-val">${val}</span></div>`;
-    const titreCourt = roles[0]?.length && `${m.name}, ${roles[0]}`.length <= 46 ? `${m.name}, ${roles[0]}` : `${m.name}, ministre`;
+    const titreCourt = roles[0] === 'Premier' ? `${m.name}, premier ministre` : `${m.name}, ministre`;
     const titre = `${titreCourt} — DossierNewfoundland`;
-    let desc = `${m.name} (${m.party}${riding ? `, ${riding}` : ''}) : ${roles[0]}. Ses fonctions, ses projets de loi, sa présence aux votes et sa biographie.`;
-    if (desc.length > 165) desc = `${m.name} : ${roles[0]}`.slice(0, 100).replace(/\s+\S*$/, '') + '. Fonctions, projets de loi, votes, biographie.';
+    let desc = `${m.name} (${m.party}${riding ? `, ${riding}` : ''}) : ${rolesTxt[0]}. Ses fonctions, ses projets de loi, sa présence aux votes et sa biographie.`;
+    if (desc.length > 165) desc = `${m.name} : ${rolesTxt[0]}`.replace(/^(.{0,100})\s.*$/, (tout, debut) => (tout.length > 100 ? debut : tout)) + '. Fonctions, projets de loi, votes, biographie.';
     if (desc.length < 120) desc += ' Gouvernement de Terre-Neuve-et-Labrador.';
     if (desc.length < 120) desc += ' Fiche à jour sur DossierNewfoundland.';
 
@@ -153,7 +154,7 @@ export function construirePagesMinistres() {
       <div class="min-colphoto">${photo}${(reseaux[slug] || []).length ? `<p class="min-reseaux">${reseaux[slug].map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${nomReseau(u)}" aria-label="${nomReseau(u)}">${ICONES_RESEAUX[nomReseau(u)] || nomReseau(u)}</a>`).join('')}</p>` : ''}</div>
       <div class="min-tete">
         <h1 class="hero-h1 hero-h1-md"><span class="hero-sujet">${chefsGouv[slug] ? deux(esc(chefsGouv[slug].fr), esc(chefsGouv[slug].en)) : deux('Ministre de Terre-Neuve-et-Labrador', 'Newfoundland and Labrador minister')}</span><span>${esc(m.name)}</span></h1>
-        <p class="view-hero-sub">${deux(`${esc(m.name)} est ${esc(joint)} dans le gouvernement Smith (au ${dateFr(auj)}).`, `${esc(m.name)} is a member of the Smith government’s Executive Council (as of ${dateEn(auj)}).`)}</p>
+        <p class="view-hero-sub">${deux(`${esc(m.name)} est ${esc(joint)} dans le gouvernement Wakeham (au ${dateFr(auj)}).`, `${esc(m.name)} is a member of the Wakeham government’s Executive Council (as of ${dateEn(auj)}).`)}</p>
         <button class="follow-btn" onclick="toggleFollow('${esc(m.name.replace(/'/g, "\\'"))}')" data-i18n="btn.follow">Suivre</button>
       </div>
     </div>
