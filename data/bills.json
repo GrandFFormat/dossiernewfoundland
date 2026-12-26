@@ -3,7 +3,7 @@
  "legislature": 51,
  "session": 1,
  "sessionLibelle": "1st Session – 2025--",
- "scrapedAt": "2026-12-25T17:29:17.033Z",
+ "scrapedAt": "2026-12-26T16:46:00.502Z",
  "avis": "Tableau « Progress of Bills » de la Chambre d’assemblée de T.-N.-L. Aucun titre français officiel : les titres français sont des traductions non officielles. L’état est déduit de la dernière étape datée quand statusDeduit vaut true.",
  "count": 44,
  "sansTexte": 2,
@@ -2265,5 +2265,5 @@
    "summaryEn": null
   }
  ],
- "textesLuLe": "2026-12-25T17:32:42.676Z"
+ "textesLuLe": "2026-12-26T16:49:26.577Z"
 }
