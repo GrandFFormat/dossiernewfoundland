@@ -381,18 +381,25 @@ function goToFederal(evt){
          (/feed.xml, réservé aux abonné·e·s) reprend les mêmes événements et reste vide aussi.
          Le balisage reste en place : build-section-pages exige le repère PRERENDU:newsList.
          Pour la remettre, retirer le seul mot hidden ci-dessous, une fois la source arrêtée. -->
-    <div class="band band-white bleed" id="band-actu" hidden="">
+    <div class="band band-white bleed" id="band-actu">
     <div class="actu-grid">
     <div>
     <!-- Le flux RSS (api/feed-data.xml) reprend exactement ces événements ; il est réservé aux
          abonné·e·s depuis le 21 oct. 2026 (adresse personnelle dans Mon dossier). -->
-    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">Journal</h2><div class="sub" data-i18n="h.quoideneuf.sub">What actually happened</div><p class="nb-fil" data-i18n="quoideneuf.fil">The latest motions in the House of Assembly, newest first. “In short” is our summary. Click a motion to see its official text and its source.</p></div></div>
+    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">Journal</h2><div class="sub" data-i18n="h.quoideneuf.sub">What actually happened</div><p class="nb-fil" data-i18n="quoideneuf.fil">Motions put to a recorded vote in the House of Assembly, newest first. “In short” is our summary. Click a motion to see its official text and its source.</p></div></div>
 
     <div id="body-quoideneuf">
     <div id="newsList"></div>
     <div class="prerendu" data-prerendu="newsItems">
       <ul aria-label="Journal of the House of Assembly">
-
+        <li><span class="pr-meta">November 18, 2026 —</span> Motion, defeated (19 for, 20 against): Urge the creation of an all-party committee to study the grocery industry and find ways to reduce food costs, including targeted supports and publicly owned grocery stores.</li>
+        <li><span class="pr-meta">November 4, 2026 —</span> Motion, carried (21 for, 15 against): Support the government’s commitment and applaud its efforts to date to reduce red tape and achieve an A grade on the Canadian Federation of Independent Business Red Tape Report Card.</li>
+        <li><span class="pr-meta">October 28, 2026 —</span> Motion, defeated (16 for, 21 against): Call for any final agreement on the Churchill River to be debated and voted on in the House before it is signed or becomes binding.</li>
+        <li><span class="pr-meta">September 17, 2026 —</span> Motion, carried (21 for, 18 against): Endorse the agreement between Newfoundland and Labrador Hydro, Hydro-Québec and Churchill Falls (Labrador) Corporation as well as the related Government of Canada commitments.</li>
+        <li><span class="pr-meta">September 14, 2026 —</span> Motion, carried (21 for, 17 against): Set the rules for the debate on the Churchill Falls agreement with Hydro-Québec, limited to four days, September 14 to 17, 2026.</li>
+        <li><span class="pr-meta">May 27, 2026 —</span> Motion, carried (22 for, 16 against): Pass the main motion on the provincial budget.</li>
+        <li><span class="pr-meta">April 22, 2026 —</span> Motion, carried (20 for, 17 against): Ask for a comparison of power rates with other jurisdictions and research on the idea of capping Newfoundland Power executive salaries and having shareholders pay for bonuses.</li>
+        <li><span class="pr-meta">April 22, 2026 —</span> Amendment, carried (20 for, 17 against): Replace the call to cap Newfoundland Power executive salaries by law with a comparison of power rates with other jurisdictions and research on the suggested changes.</li>
       </ul>
       <p class="pr-note">Official source: <a href="https://www.assembly.nl.ca/" rel="noopener">assembly.nl.ca</a>.</p>
     </div>

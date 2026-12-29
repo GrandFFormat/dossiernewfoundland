@@ -382,18 +382,25 @@ function goToFederal(evt){
          (/feed.xml, réservé aux abonné·e·s) reprend les mêmes événements et reste vide aussi.
          Le balisage reste en place : build-section-pages exige le repère PRERENDU:newsList.
          Pour la remettre, retirer le seul mot hidden ci-dessous, une fois la source arrêtée. -->
-    <div class="band band-white bleed" id="band-actu" hidden>
+    <div class="band band-white bleed" id="band-actu">
     <div class="actu-grid">
     <div>
     <!-- Le flux RSS (api/feed-data.xml) reprend exactement ces événements ; il est réservé aux
          abonné·e·s depuis le 21 oct. 2026 (adresse personnelle dans Mon dossier). -->
-    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">Journal</h2><div class="sub" data-i18n="h.quoideneuf.sub">Ce qui s’est vraiment passé</div><p class="nb-fil" data-i18n="quoideneuf.fil">Les dernières motions à la Chambre d’assemblée, de la plus récente à la plus ancienne. « En bref » est notre résumé. Cliquez sur une motion pour voir son texte officiel, en anglais, et sa source.</p></div></div>
+    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">Journal</h2><div class="sub" data-i18n="h.quoideneuf.sub">Ce qui s’est vraiment passé</div><p class="nb-fil" data-i18n="quoideneuf.fil">Les motions mises aux voix par vote nominatif à la Chambre d’assemblée, de la plus récente à la plus ancienne. « En bref » est notre résumé. Cliquez sur une motion pour voir son texte officiel, en anglais, et sa source.</p></div></div>
 
     <div id="body-quoideneuf">
     <div id="newsList"></div>
     <div class="prerendu" data-prerendu="newsItems">
       <ul aria-label="Journal de la Chambre d'assemblée">
-
+        <li><span class="pr-meta">18 novembre 2026 —</span> Motion, rejetée (19 pour, 20 contre) : Demander un comité de tous les partis pour étudier le secteur de l’épicerie et trouver des façons de réduire le coût des aliments, y compris des aides ciblées et des épiceries publiques.</li>
+        <li><span class="pr-meta">4 novembre 2026 —</span> Motion, adoptée (21 pour, 15 contre) : Appuyer l’engagement du gouvernement et saluer ses efforts à ce jour pour réduire la paperasse et obtenir la note A au bulletin de la Fédération canadienne de l’entreprise indépendante.</li>
+        <li><span class="pr-meta">28 octobre 2026 —</span> Motion, rejetée (16 pour, 21 contre) : Demander que toute entente finale sur le fleuve Churchill soit débattue et mise aux voix à la Chambre avant d’être signée ou de devenir exécutoire.</li>
+        <li><span class="pr-meta">17 septembre 2026 —</span> Motion, adoptée (21 pour, 18 contre) : Appuyer l’entente entre Newfoundland and Labrador Hydro, Hydro-Québec et Churchill Falls (Labrador) Corporation, ainsi que les engagements du gouvernement du Canada qui l’accompagnent.</li>
+        <li><span class="pr-meta">14 septembre 2026 —</span> Motion, adoptée (21 pour, 17 contre) : Fixer les règles du débat sur l’entente de Churchill Falls avec Hydro-Québec, limité à quatre jours, du 14 au 17 septembre 2026.</li>
+        <li><span class="pr-meta">27 mai 2026 —</span> Motion, adoptée (22 pour, 16 contre) : Adopter la motion principale sur le budget de la province.</li>
+        <li><span class="pr-meta">22 avril 2026 —</span> Motion, adoptée (20 pour, 17 contre) : Demander une comparaison des tarifs d’électricité avec ceux d’ailleurs et des recherches sur l’idée de plafonner les salaires de la direction de Newfoundland Power et de faire payer les primes par les actionnaires.</li>
+        <li><span class="pr-meta">22 avril 2026 —</span> Amendement, adopté (20 pour, 17 contre) : Remplacer la demande de plafonner par la loi les salaires de la direction de Newfoundland Power par une comparaison des tarifs d’électricité avec ceux d’ailleurs et des recherches sur ces changements.</li>
       </ul>
       <p class="pr-note">Source officielle : <a href="https://www.assembly.nl.ca/" rel="noopener">assembly.nl.ca</a>.</p>
     </div>

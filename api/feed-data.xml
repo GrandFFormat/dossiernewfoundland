@@ -4,9 +4,99 @@
     <title>DossierNewfoundland — Quoi de neuf</title>
     <link>https://dossiernewfoundland.ca/</link>
     <atom:link href="https://dossiernewfoundland.ca/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Les motions de la Chambre d'assemblée de Terre-Neuve-et-Labrador : inscrites au Feuilleton, adoptées, rejetées ou retirées. Site citoyen indépendant, données publiques officielles.</description>
+    <description>Les motions de la Chambre d'assemblée de Terre-Neuve-et-Labrador : mises aux voix par vote nominatif, adoptées ou rejetées. Site citoyen indépendant, données publiques officielles.</description>
     <language>fr-CA</language>
     <lastBuildDate>Tue, 29 Dec 2026 15:00:00 GMT</lastBuildDate>
-
+    <item>
+      <title>Motion, rejetée (19 pour, 20 contre) : Demander un comité de tous les partis pour étudier le secteur de l’épicerie et trouver des façons de réduire le coût des aliments, y compris des aides ciblées et des épiceries publiques.</title>
+      <link>https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-11-18.htm</link>
+      <guid isPermaLink="false">vote-2026-11-18-15</guid>
+      <pubDate>Wed, 18 Nov 2026 15:30:00 GMT</pubDate>
+      <description>Motion, rejetée (19 pour, 20 contre) : Demander un comité de tous les partis pour étudier le secteur de l’épicerie et trouver des façons de réduire le coût des aliments, y compris des aides ciblées et des épiceries publiques.</description>
+    </item>
+    <item>
+      <title>Motion, adoptée (21 pour, 15 contre) : Appuyer l’engagement du gouvernement et saluer ses efforts à ce jour pour réduire la paperasse et obtenir la note A au bulletin de la Fédération canadienne de l’entreprise indépendante.</title>
+      <link>https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-11-04.htm</link>
+      <guid isPermaLink="false">vote-2026-11-04-14</guid>
+      <pubDate>Wed, 04 Nov 2026 15:30:00 GMT</pubDate>
+      <description>Motion, adoptée (21 pour, 15 contre) : Appuyer l’engagement du gouvernement et saluer ses efforts à ce jour pour réduire la paperasse et obtenir la note A au bulletin de la Fédération canadienne de l’entreprise indépendante.</description>
+    </item>
+    <item>
+      <title>Motion, rejetée (16 pour, 21 contre) : Demander que toute entente finale sur le fleuve Churchill soit débattue et mise aux voix à la Chambre avant d’être signée ou de devenir exécutoire.</title>
+      <link>https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-10-28.htm</link>
+      <guid isPermaLink="false">vote-2026-10-28-13</guid>
+      <pubDate>Wed, 28 Oct 2026 15:30:00 GMT</pubDate>
+      <description>Motion, rejetée (16 pour, 21 contre) : Demander que toute entente finale sur le fleuve Churchill soit débattue et mise aux voix à la Chambre avant d’être signée ou de devenir exécutoire.</description>
+    </item>
+    <item>
+      <title>Motion, adoptée (21 pour, 18 contre) : Appuyer l’entente entre Newfoundland and Labrador Hydro, Hydro-Québec et Churchill Falls (Labrador) Corporation, ainsi que les engagements du gouvernement du Canada qui l’accompagnent.</title>
+      <link>https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-09-17.htm</link>
+      <guid isPermaLink="false">vote-2026-09-17-12</guid>
+      <pubDate>Thu, 17 Sep 2026 15:30:00 GMT</pubDate>
+      <description>Motion, adoptée (21 pour, 18 contre) : Appuyer l’entente entre Newfoundland and Labrador Hydro, Hydro-Québec et Churchill Falls (Labrador) Corporation, ainsi que les engagements du gouvernement du Canada qui l’accompagnent.</description>
+    </item>
+    <item>
+      <title>Motion, adoptée (21 pour, 17 contre) : Fixer les règles du débat sur l’entente de Churchill Falls avec Hydro-Québec, limité à quatre jours, du 14 au 17 septembre 2026.</title>
+      <link>https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-09-14.htm</link>
+      <guid isPermaLink="false">vote-2026-09-14-11</guid>
+      <pubDate>Mon, 14 Sep 2026 15:30:00 GMT</pubDate>
+      <description>Motion, adoptée (21 pour, 17 contre) : Fixer les règles du débat sur l’entente de Churchill Falls avec Hydro-Québec, limité à quatre jours, du 14 au 17 septembre 2026.</description>
+    </item>
+    <item>
+      <title>Motion, adoptée (22 pour, 16 contre) : Adopter la motion principale sur le budget de la province.</title>
+      <link>https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-05-27.htm</link>
+      <guid isPermaLink="false">vote-2026-05-27-10</guid>
+      <pubDate>Wed, 27 May 2026 15:30:00 GMT</pubDate>
+      <description>Motion, adoptée (22 pour, 16 contre) : Adopter la motion principale sur le budget de la province.</description>
+    </item>
+    <item>
+      <title>Motion, adoptée (20 pour, 17 contre) : Demander une comparaison des tarifs d’électricité avec ceux d’ailleurs et des recherches sur l’idée de plafonner les salaires de la direction de Newfoundland Power et de faire payer les primes par les actionnaires.</title>
+      <link>https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-04-22.htm</link>
+      <guid isPermaLink="false">vote-2026-04-22-8</guid>
+      <pubDate>Wed, 22 Apr 2026 15:30:00 GMT</pubDate>
+      <description>Motion, adoptée (20 pour, 17 contre) : Demander une comparaison des tarifs d’électricité avec ceux d’ailleurs et des recherches sur l’idée de plafonner les salaires de la direction de Newfoundland Power et de faire payer les primes par les actionnaires.</description>
+    </item>
+    <item>
+      <title>Amendement, adopté (20 pour, 17 contre) : Remplacer la demande de plafonner par la loi les salaires de la direction de Newfoundland Power par une comparaison des tarifs d’électricité avec ceux d’ailleurs et des recherches sur ces changements.</title>
+      <link>https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-04-22.htm</link>
+      <guid isPermaLink="false">vote-2026-04-22-7</guid>
+      <pubDate>Wed, 22 Apr 2026 15:30:00 GMT</pubDate>
+      <description>Amendement, adopté (20 pour, 17 contre) : Remplacer la demande de plafonner par la loi les salaires de la direction de Newfoundland Power par une comparaison des tarifs d’électricité avec ceux d’ailleurs et des recherches sur ces changements.</description>
+    </item>
+    <item>
+      <title>Motion, adoptée (24 pour, 12 contre) : Affirmer que les manquements du gouvernement précédent ont nettement aggravé les problèmes de logement et appuyer les efforts du gouvernement actuel, dont l’élaboration d’un plan d’action sur le logement.</title>
+      <link>https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-04-01.htm</link>
+      <guid isPermaLink="false">vote-2026-04-01-6</guid>
+      <pubDate>Wed, 01 Apr 2026 15:30:00 GMT</pubDate>
+      <description>Motion, adoptée (24 pour, 12 contre) : Affirmer que les manquements du gouvernement précédent ont nettement aggravé les problèmes de logement et appuyer les efforts du gouvernement actuel, dont l’élaboration d’un plan d’action sur le logement.</description>
+    </item>
+    <item>
+      <title>Amendement, rejeté (17 pour, 21 contre) : Modifier le projet de loi 5 pour baisser la taxe sur l’essence de 7,5 à 6,5 cents le litre.</title>
+      <link>https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-03-30.htm</link>
+      <guid isPermaLink="false">vote-2026-03-30-5</guid>
+      <pubDate>Mon, 30 Mar 2026 15:30:00 GMT</pubDate>
+      <description>Amendement, rejeté (17 pour, 21 contre) : Modifier le projet de loi 5 pour baisser la taxe sur l’essence de 7,5 à 6,5 cents le litre.</description>
+    </item>
+    <item>
+      <title>Motion, rejetée (17 pour, 22 contre) : Demander au gouvernement de cesser immédiatement ce que la motion décrit comme le paiement de personnel politique avec les fonds du régime public d’assurance maladie (MCP).</title>
+      <link>https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-03-18.htm</link>
+      <guid isPermaLink="false">vote-2026-03-18-3</guid>
+      <pubDate>Wed, 18 Mar 2026 15:30:00 GMT</pubDate>
+      <description>Motion, rejetée (17 pour, 22 contre) : Demander au gouvernement de cesser immédiatement ce que la motion décrit comme le paiement de personnel politique avec les fonds du régime public d’assurance maladie (MCP).</description>
+    </item>
+    <item>
+      <title>Amendement, rejeté (16 pour, 21 contre) : Ajouter une mention de l’Accord sur la santé (Health Accord NL) à la motion qui appuie le gouvernement dans ses mesures pour les personnes aînées.</title>
+      <link>https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-03-11.htm</link>
+      <guid isPermaLink="false">vote-2026-03-11-2</guid>
+      <pubDate>Wed, 11 Mar 2026 15:30:00 GMT</pubDate>
+      <description>Amendement, rejeté (16 pour, 21 contre) : Ajouter une mention de l’Accord sur la santé (Health Accord NL) à la motion qui appuie le gouvernement dans ses mesures pour les personnes aînées.</description>
+    </item>
+    <item>
+      <title>Motion, rejetée (14 pour, 23 contre) : Demander au gouvernement de s’engager à construire un nouvel hôpital provincial moderne.</title>
+      <link>https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-03-04.htm</link>
+      <guid isPermaLink="false">vote-2026-03-04-1</guid>
+      <pubDate>Wed, 04 Mar 2026 15:30:00 GMT</pubDate>
+      <description>Motion, rejetée (14 pour, 23 contre) : Demander au gouvernement de s’engager à construire un nouvel hôpital provincial moderne.</description>
+    </item>
   </channel>
 </rss>

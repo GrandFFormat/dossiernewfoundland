@@ -1322,3 +1322,6 @@ html[lang] #view-apercu #apercuBills .ch-stage{font-size:13.5px;}
 html[lang] #view-apercu #apercuBills .ch-share :is(span, button){font-size:14px;}
 /* Sans Journal (aucune motion publiée), les deux boîtes gardent leur distance avec les cartes. */
 html[lang] #view-apercu:not(:has(#band-actu:not([hidden]))) .nb-recents-cote{margin-top:44px;}
+
+/* Le Journal en thème sombre (28 déc. 2026) : la source était en noir sur rouge, peu lisible. */
+html[data-theme="dark"][lang] #band-actu .nb-motion-corps p.nb-motion-source { background: #ffce00; }
