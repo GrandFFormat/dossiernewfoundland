@@ -1,11 +1,17 @@
 {
- "luLe": "2026-12-31",
- "derniereLectureSure": "2026-12-31",
+ "luLe": "2027-01-01",
+ "derniereLectureSure": "2027-01-01",
  "aveugle": false,
  "registres": [
   {
    "an": 2026,
    "url": "https://www.assembly.nl.ca/legislation/sr/annualregs/2026/regs_2026.htm",
+   "lu": true,
+   "erreur": null
+  },
+  {
+   "an": 2027,
+   "url": "https://www.assembly.nl.ca/legislation/sr/annualregs/2027/regs_2027.htm",
    "lu": true,
    "erreur": null
   }
